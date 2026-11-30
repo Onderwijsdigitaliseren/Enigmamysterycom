@@ -11,10 +11,10 @@ var MW=window.MW,$=function(s){return document.querySelector(s)},$$=function(s){
 var me=document.currentScript,GID=(me&&me.dataset.game)||"",L=(document.documentElement.lang||"en").slice(0,2)==="nl"?"nl":"en";
 var X={nl:{where:"Waar speel je?",len:"Lengte",ser:"Serie",edit:"Aanpassen",editX:"Klaar",start:"Start de zaak",
     newH:"Nieuw hier?",newT:"Speel eerst gratis de proefronde: een korte zaak op een getekende kaart, zodat je ziet hoe het werkt.",trial:"▶ Gratis proefronde",trialS:"Proefronde",
-    how:"Hoe werkt het?",need:"Eén ticket per zaak, niet per persoon. Speel je met meer? Dan vult iedereen dezelfde code in op zijn eigen telefoon, of jullie spelen samen op één telefoon. Laadt de kaart niet, dan speel je verder op de plattegrond.",close:"Sluiten",moreB:"Meer"},
+    how:"Hoe werkt het?",need:"Eén ticket per zaak, niet per persoon. Speel je met meer? Dan vult iedereen dezelfde code in op zijn eigen telefoon, of jullie spelen samen op één telefoon. Laadt de kaart niet, dan speel je verder op de plattegrond.",needFree:"Deze wandeling is gratis, je hebt geen ticket nodig. Speel je met meer? Dan opent iedereen de wandeling op zijn eigen telefoon, of jullie spelen samen op één telefoon. Laadt de kaart niet, dan speel je verder op de plattegrond.",close:"Sluiten",moreB:"Meer"},
   en:{where:"Where are you playing?",len:"Length",ser:"Series",edit:"Change",editX:"Done",start:"Start the case",
     newH:"New here?",newT:"Play the free practice round first: a short case on a drawn map, so you can see how it works.",trial:"▶ Free practice round",trialS:"Practice round",
-    how:"How does it work?",need:"One ticket per case, not per person. Playing with more? Everyone enters the same code on their own phone, or you play together on one phone. If the map won't load, you carry on with the street plan.",close:"Close",moreB:"More"}}[L];
+    how:"How does it work?",need:"One ticket per case, not per person. Playing with more? Everyone enters the same code on their own phone, or you play together on one phone. If the map won't load, you carry on with the street plan.",needFree:"This walk is free, you don't need a ticket. Playing with more? Everyone opens the walk on their own phone, or you play together on one phone. If the map won't load, you carry on with the street plan.",close:"Close",moreB:"More"}}[L];
 
 function css(){if(document.getElementById("mwStartCss"))return;var s=document.createElement("style");s.id="mwStartCss";s.textContent=
   ".mwSum{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.35;text-align:left;opacity:.9}"+
@@ -68,7 +68,7 @@ function build(){var home=$("#home"),wrap=home&&home.querySelector(".wrap"),go=$
   ["#bRandom","#bCode","#bGrp","#bEcho","#bBookHome","#bArch","#bScare","#bWipe"].forEach(function(id){var b=$(id);if(b){b.classList.add("ghost","sm");b.classList.remove("red");links.appendChild(b)}});
   if(how)how.hidden=true;
   howB.onclick=function(){var items=how?[].slice.call(how.querySelectorAll("li")).map(function(li){return "<li>"+li.innerHTML+"</li>"}).join(""):"";
-    sheetFn()('<h2>'+X.how+'</h2>'+(items?'<ol class="mwHow">'+items+'</ol>':'')+'<p class="mwNeed">'+X.need+'</p>'+(safe?'<p class="mwSafe">'+safe.textContent+'</p>':'')+'<button type="button" class="btn ghost dk" id="mwHowX">'+X.close+'</button>');
+    sheetFn()('<h2>'+X.how+'</h2>'+(items?'<ol class="mwHow">'+items+'</ol>':'')+'<p class="mwNeed">'+(MW&&MW.pro&&MW.pro.alwaysFree&&MW.pro.alwaysFree(GID)?X.needFree:X.need)+'</p>'+(safe?'<p class="mwSafe">'+safe.textContent+'</p>':'')+'<button type="button" class="btn ghost dk" id="mwHowX">'+X.close+'</button>');
     document.getElementById("mwHowX").onclick=function(){closeFn()()}};
   sum.querySelector("button").onclick=function(){set.hidden=!set.hidden;this.setAttribute("aria-expanded",!set.hidden);this.textContent=set.hidden?X.edit+" ▾":X.editX+" ▴"};
   set.addEventListener("click",function(){setTimeout(refresh,0)});

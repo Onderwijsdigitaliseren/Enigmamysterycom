@@ -27,7 +27,7 @@ window.MW_CATALOG={
           desc:"You hold the last message. Follow the route: camera stills, texts, statements, objects. Was it abduction, flight or a disappearance by choice, and who knows more?"},
       nl:{slug:"nl/de-verdwijning.html", title:"De Verdwijning", tag:"Iemand is verdwenen. De laatste acht sporen liggen in jouw buurt.",
           desc:"Jij hebt het laatste bericht. Volg de route: camerabeelden, berichten, verklaringen, voorwerpen. Ontvoerd, gevlucht of vrijwillig verdwenen, en wie weet er meer?"}},
-    {id:"lb", cat:"missing", status:"live", access:"trial", minutes:"40–75", km:"2–3", group:false,
+    {id:"lb", cat:"missing", status:"live", access:"free", minutes:"40–75", km:"2–3", group:false,
       en:{slug:"the-last-bus.html", title:"The Last Bus", tag:"Phone, travel card and camera say: got home. Home says: no.",
           desc:"Someone takes the last bus home and never walks in the door. Eight leads from the last hour, and one by one the certainties fall away. Where did the journey really go, and why was nobody allowed to know?"},
       nl:{slug:"nl/de-laatste-bus.html", title:"De Laatste Bus", tag:"Telefoon, OV-kaart en camera zeggen: thuisgekomen. Thuis zegt: nee.",
