@@ -58,6 +58,12 @@ window.MW_CATALOG={
           desc:"A two-hour trail around your own streets. Open ten puzzle chests in 3D, win the game inside each one, and catch the shades of the gamemaker's last evening with your camera. Who loosened his stairs?"},
       nl:{slug:"nl/de-erfenis-van-de-spellenmaker.html", title:"De Erfenis van de Spellenmaker", tag:"Tien kisten, tien spellen, vijf erfgenamen.",
           desc:"Een speurtocht van twee uur door je eigen buurt. Open tien kisten in 3D, win het spel dat erin ligt (legpuzzel, kaarten, knikkers, mahjong, kogelbaan en meer) en vang met je camera de schimmen van de laatste avond van de spellenmaker. Wie zaagde aan zijn trap?"}},
+    /* De hond kwam alleen thuis: veertien stops, weinig puzzels; gratis tot CFG.gratis.hw in platform.js, daarna ticket */
+    {id:"hw", cat:"murder", status:"new", access:"trial", minutes:"60–90", km:"2–3", group:false,
+      en:{slug:"the-dog-came-home-alone.html", title:"The Dog Came Home Alone", tag:"His tracker knows where he was. You walk it again.",
+          desc:"Hanneke walked her dog every evening. On Tuesday Woof came home alone. Walk the fourteen stops of his tracker in your own streets: traces, witnesses and camera footage, hardly any puzzles. Outdoors, indoors as a workout or on the sofa."},
+      nl:{slug:"nl/de-hond-kwam-alleen-thuis.html", title:"De hond kwam alleen thuis", tag:"Zijn tracker weet waar hij was. Jij loopt het na.",
+          desc:"Hanneke liet elke avond haar hond uit. Dinsdag kwam Woef alleen thuis. Loop de veertien stops van zijn tracker na in je eigen buurt: sporen, getuigen en camerabeelden, bijna geen puzzels. Buiten, binnen als workout of op de bank."}},
     /* gate: de kaart linkt al naar het spel; dat vraagt zelf om een testcode zolang status "soon" is (NL en EN) */
     {id:"ds", cat:"move", status:"soon", gate:true, access:"free", minutes:"8–30", km:"1–10", group:false,
       en:{slug:"double-play.html", title:"Double Play", tag:"An art heist in eight episodes, for your workouts.",

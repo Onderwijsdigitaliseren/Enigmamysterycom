@@ -27,14 +27,14 @@ var CFG={
     dagen:61,
     url:{ // Ko-fi-product per wandeling; leeg = nog geen koopknop
       mw:"https://ko-fi.com/s/5962b8e3ad", vz:"https://ko-fi.com/s/1df0bd2f41", lb:"https://ko-fi.com/s/a673905cde", td:"https://ko-fi.com/s/7770091c97",
-      cc:"https://ko-fi.com/s/89746daae5", ng:"https://ko-fi.com/s/130f0d8b44", og:"https://ko-fi.com/s/5abf04c0a1", fj:"", sm:"https://ko-fi.com/s/00499b72a2",
+      cc:"https://ko-fi.com/s/89746daae5", ng:"https://ko-fi.com/s/130f0d8b44", og:"https://ko-fi.com/s/5abf04c0a1", fj:"", sm:"https://ko-fi.com/s/00499b72a2", hw:"",
       alle:"https://ko-fi.com/s/dc0dfbafe5" // tijdelijk: algemeen teamticket (oude groepspas-product) tot de producten per wandeling er zijn
     }
   },
   /* GRATIS PERIODE per wandeling: tot dit moment (Nederlandse tijd) speelt iedereen de hele wandeling zonder ticket.
      Wie in die periode begint, mag zijn speurtocht daarna afmaken. Na de datum geldt weer het teamticket.
      "altijd" = deze wandeling is blijvend gratis (geen ticket, geen koopknop). */
-  gratis:{sm:"2026-11-16T23:59:59+01:00",lb:"altijd"},
+  gratis:{sm:"2026-11-16T23:59:59+01:00",hw:"2027-01-05T23:59:59+01:00",lb:"altijd"},
   kofi:"https://ko-fi.com/s/dc0dfbafe5", // Ko-fi-knop op de hub; zet hier je Ko-fi-pagina (bijv. https://ko-fi.com/<jouwnaam>) als je die liever toont
   salt:"moordwandeling|",            // zout voor code-hashes; NIET wijzigen, anders werken bestaande codes niet meer
   codes:"codes.json"                 // één codes.json voor het hele platform (relatief aan de site-root)
