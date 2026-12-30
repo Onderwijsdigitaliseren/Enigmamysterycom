@@ -24,7 +24,7 @@ function who(k){return D.SUS.filter(function(s){return s.k===k})[0]}
 function first(n){return String(n).split(" ")[0]}
 /* beelden: games/hond/img/. Per stop één sfeerbeeld, per persoon een portret; taalonafhankelijk (tekst in beeld komt uit D.ART) */
 var IMG=MW.root+"games/hond/img/",STIMG=["01-voordeur","02-schutting","03-brievenbus","04-bankje","05-buurtkastje","06-lantaarnpaal","07-deurbel","08-hek","09-parkeerhaven","10-vijver","11-struiken","12-pleintje","13-bushokje","14-thuis"],
-  POR={H:"hanneke",S:"sanne",R:"ruud",M:"marleen",D:"daan",P:"petra",B:"brands",W:"woef"};
+  POR={H:"hanneke",S:"sanne",R:"ruud",M:"marleen",D:"daan",P:"petra",B:"brands",W:"mos"};
 function stPic(c){return'<img class="stPic" src="'+IMG+'st-'+STIMG[c]+'.webp" alt="" width="1200" height="800" decoding="async">'}
 function av(k){var s=who(k);return POR[k]?'<img class="av" src="'+IMG+'por-'+POR[k]+'.webp" alt="" width="96" height="96" decoding="async">':'<span class="av">'+esc(s?s.n.charAt(0):"?")+'</span>'}
 function preload(c){if(c<N){var i=new Image();i.src=IMG+'st-'+STIMG[c]+'.webp'}}
