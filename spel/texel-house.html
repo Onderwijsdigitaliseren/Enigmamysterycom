@@ -1,11 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="gf-pro" content="1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Texel House · Huisje Texel | Enigma Mystery</title>
-<meta name="description" content="A murder story told as a phone screen. Een moordverhaal als telefoonscherm.">
 <link rel="canonical" href="https://www.enigmamystery.com/spel/texel-house.html">
 <meta property="og:site_name" content="Enigma Mystery">
 <meta property="og:title" content="Texel House · Huisje Texel – Enigma Mystery">
@@ -13,130 +11,931 @@
 <meta property="og:url" content="https://www.enigmamystery.com/spel/texel-house.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
+<meta name="description" content="Interactive murder story told as a phone screen. Tap to read the next message. Who do you trust?">
 <style>
-:root{--nacht:#0a0d12;--papier:#e9dfc9;--papier2:#dfd3b8;--inkt:#2b2620;--inktzwak:#5a5044;--rood:#a83a2b;--roodd:#7e2b20;--goud:#c9a45c;--tekst:#d8d2c4}
+:root{
+  --bg:#07131a;--bezel:#0f2029;--paper:#0b1b23;--line:#163340;
+  --them:#133c45;--them-tx:#e6f0f0;--me:#d6b57a;--me-tx:#1b1408;
+  --sys:#7f98a0;--accent:#ff9a5a;--sand:#d6b57a;--danger:#ff5e5e;
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
-  background:radial-gradient(120% 90% at 50% -10%,#1b2433 0%,#10151f 45%,#07090d 100%) fixed;
-  color:var(--tekst);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
-.taal{position:fixed;top:calc(10px + env(safe-area-inset-top));right:14px;display:flex;gap:2px;font-family:"Courier New",monospace;font-size:12px;letter-spacing:.12em}
-.taal button{background:none;border:1px solid transparent;color:#8d8778;padding:6px 8px;cursor:pointer;font:inherit;letter-spacing:inherit}
-.taal button[aria-pressed="true"]{color:var(--goud);border-color:#3a3324}
-.reeks{font-family:Georgia,"Times New Roman",serif;letter-spacing:.24em;font-size:11px;color:var(--goud);text-transform:uppercase;margin:0 0 14px;text-align:center}
-.map{position:relative;width:100%;max-width:440px;background:linear-gradient(175deg,var(--papier),var(--papier2));color:var(--inkt);
-  padding:30px 26px 24px;border-radius:2px;box-shadow:0 1px 0 #fff6 inset,0 24px 60px #000b,0 2px 0 #b9ac8e;transform:rotate(-.4deg)}
-.map:before{content:"";position:absolute;left:26px;top:-13px;width:120px;height:14px;background:var(--papier2);border-radius:4px 4px 0 0;box-shadow:0 1px 0 #fff6 inset}
-.stempel{position:absolute;right:18px;top:20px;transform:rotate(9deg);border:3px double var(--rood);color:var(--rood);
-  font-family:"Courier New",monospace;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;padding:5px 9px 4px;opacity:.82;mix-blend-mode:multiply}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:25px;line-height:1.2;margin:0 110px 10px 0;letter-spacing:.01em;text-wrap:balance}
-.teaser{font-size:14.5px;color:var(--inktzwak);margin:0 0 18px}
-.lead{font-size:15px;margin:0 0 18px;padding-top:16px;border-top:1px dashed #a89c80}
-label{display:block;font-family:"Courier New",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--inktzwak);margin-bottom:6px}
-input{width:100%;font-family:"Courier New",monospace;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--inkt);
-  background:#fff7;border:1px solid #9d9072;border-radius:2px;padding:12px 12px;outline-offset:2px}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--rood);outline-offset:2px}
-.open{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:2px;background:var(--rood);color:#f6eee0;font-family:Georgia,serif;font-size:16.5px;letter-spacing:.06em;cursor:pointer}
-.open:hover{background:var(--roodd)}
-.open[disabled]{opacity:.6;cursor:progress}
-.melding{min-height:1.5em;margin:10px 0 0;font-size:14px;color:var(--roodd)}
-.koop{display:block;margin-top:14px;text-align:center;min-height:46px;line-height:44px;border:1px solid var(--inkt);border-radius:2px;color:var(--inkt);text-decoration:none;font-family:Georgia,serif;font-size:15.5px;letter-spacing:.04em}
-.koop:hover{background:#0000000f}
-.klein{font-size:12.5px;color:var(--inktzwak);margin:12px 0 0;text-align:center}
-.terug{margin-top:22px;color:#a39c8c;font-size:14px;text-decoration:none;border-bottom:1px solid #4a4436;padding-bottom:1px}
-.terug:hover{color:var(--goud)}
-.wacht .map,.wacht .terug,.wacht .taal{display:none}
-.bezig{display:none;font-family:Georgia,serif;font-style:italic;color:#a39c8c}
-.wacht .bezig{display:block}
-@media (max-width:380px){h1{font-size:22px;margin-right:0;margin-top:44px}.map{padding:26px 20px 20px}}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--them-tx);font-family:var(--font);overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#phone{position:relative;width:100%;height:100%;max-width:430px;max-height:900px;background:var(--paper);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:520px) and (min-height:760px){
+  body{background:radial-gradient(ellipse at 50% 20%,#102a35,#040b10 70%)}
+  #phone{height:92vh;max-height:860px;border-radius:38px;border:10px solid var(--bezel);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  #phone:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:var(--bezel);border-radius:14px;z-index:30}
+}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:var(--paper)}
+.screen.on{display:flex}
+.topbar{padding:env(safe-area-inset-top,0) 0 0;padding-top:max(env(safe-area-inset-top,0px),14px)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);min-height:58px;background:linear-gradient(#0e2731,#0b1b23)}
+.bar .back{width:44px;height:44px;border:0;background:transparent;color:var(--sand);font-size:26px;cursor:pointer;border-radius:12px}
+.bar .back:active{background:rgba(255,255,255,.06)}
+.bar .name{font-weight:700;font-size:17px;flex:1;line-height:1.15}
+.bar .name small{display:block;font-weight:400;font-size:12px;color:var(--sys)}
+.avatar{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#07131a;letter-spacing:.5px}
+.langbtn{border:1px solid var(--line);background:transparent;color:var(--sand);border-radius:10px;padding:8px 10px;font-weight:700;font-size:12px;cursor:pointer;letter-spacing:1px}
+/* home */
+#home{background:radial-gradient(ellipse at 50% 0%,#17444e 0%,#07131a 60%)}
+#home .hero{padding:28px 22px 10px;text-align:center}
+#home h1{font-family:var(--serif);font-weight:400;font-size:40px;margin:70px 0 4px;letter-spacing:1px;color:#f3e7cf;line-height:1}
+#home .sub{color:var(--sys);font-size:14px;letter-spacing:3px;text-transform:uppercase}
+#home .blurb{color:#c7d6d9;font-size:15px;line-height:1.45;margin:18px 0 8px;font-family:var(--serif);font-style:italic}
+.eplist{flex:1;overflow:auto;padding:8px 16px 24px}
+.ep{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;color:inherit;text-align:left;width:100%;font:inherit}
+.ep .n{font-family:var(--serif);font-size:30px;color:var(--sand);width:34px;text-align:center;flex:none}
+.ep .t{flex:1}
+.ep .t b{display:block;font-size:16px}
+.ep .t span{color:var(--sys);font-size:12px}
+.ep.lock{opacity:.55}
+.ep .st{font-size:12px;color:var(--sand);white-space:nowrap}
+.ep .st.done{color:#8fd3a7}
+.foot{padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--sys);font-size:12px}
+.foot a{color:var(--sand)}
+/* chat list */
+.list{flex:1;overflow:auto}
+.row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;min-height:68px}
+.row:active{background:rgba(255,255,255,.04)}
+.row .mid{flex:1;min-width:0}
+.row .mid b{display:block;font-size:16px}
+.row .mid span{display:block;color:var(--sys);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.row .r{text-align:right;flex:none}
+.row .r time{display:block;font-size:11px;color:var(--sys)}
+.badge{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--accent);color:#1b1408;font-size:12px;font-weight:700;text-align:center;padding:0 6px;margin-top:4px}
+.row.dim{opacity:.35}
+/* chat */
+.prog{height:4px;background:var(--line);position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--sand);width:0;transition:width .3s}
+.msgs{flex:1;overflow:auto;padding:12px 12px 20px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.msgs::after{content:"";display:block;height:70px}
+.m{max-width:82%;display:flex;flex-direction:column;animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.m .who{font-size:11px;color:var(--sand);margin:6px 0 2px 10px;font-weight:700}
+.m .b{padding:9px 13px;border-radius:18px;background:var(--them);color:var(--them-tx);font-size:16px;line-height:1.3;word-wrap:break-word;position:relative;white-space:pre-wrap}
+.m .b time{display:block;font-size:10px;color:rgba(255,255,255,.5);text-align:right;margin-top:3px}
+.m.them{align-self:flex-start}.m.them .b{border-bottom-left-radius:6px}
+.m.me{align-self:flex-end}.m.me .b{background:var(--me);color:var(--me-tx);border-bottom-right-radius:6px}
+.m.me .b time{color:rgba(0,0,0,.45)}
+.m.sys{align-self:center;max-width:90%}
+.m.sys .b{background:rgba(255,255,255,.06);color:var(--sys);font-size:12px;text-align:center;border-radius:12px;padding:6px 12px}
+.m.gapl .b{background:transparent;color:var(--sys);opacity:.7;font-size:11px;letter-spacing:1px;animation:none}
+.m.day .b{background:transparent;color:var(--sand);font-family:var(--serif);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.voice{display:flex;align-items:center;gap:10px}
+.voice .pl{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.m.me .voice .pl{background:rgba(0,0,0,.14)}
+.voice .wave{flex:1;height:22px;display:flex;align-items:center;gap:2px}
+.voice .wave i{display:block;width:3px;border-radius:2px;background:rgba(255,255,255,.55)}
+.m.me .voice .wave i{background:rgba(0,0,0,.4)}
+.voice .dur{font-size:12px;opacity:.75;flex:none}
+.tr{font-style:italic;opacity:.92;margin-top:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:7px;font-size:15px}
+.m.me .tr{border-color:rgba(0,0,0,.15)}
+.np{font-size:12px;color:var(--accent);margin-top:6px;font-weight:700}
+.fw{font-size:11px;opacity:.6;font-style:italic;margin-bottom:4px}
+.m .b.call{background:transparent;border:1px solid var(--danger);color:var(--danger);font-weight:700;font-size:14px}
+.m .b.loc{padding:0;overflow:hidden}
+.m .b.loc svg{display:block;width:240px;height:140px}
+.m .b.loc div{padding:7px 12px;font-size:14px}
+.m .b.img{padding:4px}
+.m .b.img svg{display:block;width:240px;height:160px;border-radius:14px}
+.m .b.img .cap{padding:6px 8px 2px;font-size:13px;opacity:.85}
+.m .b.news{background:#1a2a30;border-left:4px solid var(--accent)}
+.m .b.news b{display:block;font-size:12px;letter-spacing:2px;color:var(--accent);margin-bottom:4px}
+.typing{align-self:flex-start;background:var(--them);border-radius:18px;border-bottom-left-radius:6px;padding:12px 16px;display:flex;gap:4px;animation:pop .2s}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9fb9bf;animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.tapbar{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#0b1b23;display:flex;flex-direction:column;gap:8px}
+.tap{width:100%;min-height:52px;border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--sys);font:inherit;font-size:14px;cursor:pointer;letter-spacing:.5px}
+.tap:active{background:rgba(255,255,255,.1)}
+.tap.soft{border-style:dashed;font-size:13px}
+.taprow{display:flex;gap:8px}
+.mode{width:52px;min-height:52px;border-radius:26px;border:1px solid var(--sand);background:transparent;color:var(--sand);font-size:18px;cursor:pointer;flex:none}
+.tap.hot{background:var(--sand);color:var(--me-tx);font-weight:700;border-color:transparent}
+.choice{width:100%;min-height:52px;border-radius:26px;border:2px solid var(--sand);background:transparent;color:#f3e7cf;font:inherit;font-size:15px;cursor:pointer;padding:10px 16px;text-align:left}
+.choice:active{background:rgba(214,181,122,.18)}
+.toast{position:absolute;left:10px;right:10px;top:max(env(safe-area-inset-top,0px),16px);background:#1d3a44;border:1px solid var(--sand);border-radius:16px;padding:10px 14px;display:none;gap:10px;align-items:center;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;animation:drop .25s ease-out}
+@keyframes drop{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+.toast.on{display:flex}
+.toast .tx{flex:1;min-width:0}
+.toast .tx b{display:block;font-size:14px}
+.toast .tx span{display:block;font-size:13px;color:#cfdde0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* episode end */
+#end{background:radial-gradient(ellipse at 50% 100%,#17444e 0%,#07131a 60%);justify-content:center;align-items:center;text-align:center;padding:24px}
+#end .card{width:100%;max-width:340px}
+#end h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 6px;color:#f3e7cf}
+#end .lead{color:var(--sys);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+#end p{color:#c7d6d9;font-size:15px;line-height:1.5}
+#end .chose{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px;font-family:var(--serif);font-style:italic;margin:16px 0}
+.btn{display:block;width:100%;min-height:52px;border-radius:26px;border:0;background:var(--sand);color:var(--me-tx);font:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:10px;text-decoration:none;line-height:52px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--sand);font-weight:400}
+.btn.ko{background:#ff9a5a}
+.small{color:var(--sys);font-size:12px;margin-top:12px}
+canvas{display:none}
 </style>
 </head>
-<body class="wacht">
-<div class="taal" role="group" aria-label="Language"><button type="button" data-l="nl">NL</button><button type="button" data-l="en">EN</button></div>
-<p class="reeks" data-t="reeks"></p>
-<p class="bezig" data-t="bezig"></p>
-<main class="map">
-  <div class="stempel" data-t="stempel" aria-hidden="true"></div>
-  <h1 id="gfTitel"></h1>
-  <p class="teaser" id="gfTeaser"></p>
-  <p class="lead" data-t="lead"></p>
-  <form id="gfForm" autocomplete="off">
-    <label for="gfCode" data-t="label"></label>
-    <input id="gfCode" name="code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" required>
-    <button class="open" type="submit" data-t="knop"></button>
-    <p class="melding" id="gfMelding" role="status" aria-live="polite"></p>
-  </form>
-  <a class="koop" id="gfKoop" rel="noopener" data-t="koop"></a>
-  <p class="klein" data-t="klein"></p>
-</main>
-<a class="terug" id="gfTerug" data-t="terug"></a>
-<noscript><p style="color:#d8d2c4;text-align:center">JavaScript is needed to open this file. / JavaScript is nodig om dit dossier te openen.</p></noscript>
-<script type="application/json" id="gfpro">{"v":1,"lang":"en","title":"Texel House · Huisje Texel","teaser":"A weekend on Texel, told as a phone. Who do you trust?","kofi":"https://ko-fi.com/s/67649bac70","hub":"../en/games/#archief-2","salt":"snFihujCtUmjM+eLz3kzdg==","it":150000,"keys":["QeeaSsCMQDmp1vBS/paJaH0yYxnTaweBQs72DFDwtony4OjDHNVl+P2RIE+Z5fTAfwZQW4uODvt99zlx","RbSvFgPyNZYMvbFdq6Q64X5arzWrcJ5EWeHMWdBBoYGaGIYCvkpkRgCPTNLOZn9YgfGDrA3ipVL6k3yI","dzyAuUnhc5LVlHbZ4rT3Q3baA9bpsalxhayDERQ4wYTWEN6DIQhGVtC3oKFxUTfNUag1vdr21GcPzCu3","ck4h1WY/wehZSKpZ6V5W45LHbJTgHHPUXawmuwyHV9ipDNqT8xJGRGPZXrlniYlY7pY1/sVMD/xfoXhV","FrkuBdIYKXz2/ROfWAYSIoXMdHkeZn9uJoxBoZaCQ0Flv9sKWpDYb3W+N/fKAq1AwqDgE6EpE6rHjAsw","qm8aA8H/WVgOkVcQx6uEN9yTY+sEFe/zEu2qg94vleKRbNVxU3kf7B75VMAkg/icoebJLOAHRXRfKuSM","CP/uYymhVpLzgfgXbtLe8PLi0hAosB9kDGIjv0sxhrGWHtGL4yV5PxWAe4DtGDefkSaWZxc8hJr3t2wi","Msi6zGy7We9+xBqIlNzg1+pf9YKxswkDshSMfJ2Zs89y+tMPhTAQdKwjSrfyaXad6v3sKOg4J47XfhhP","BHtv2bBPBMZLB+jFUBtyP+DI+dmAW190cSmYigNLzZYiBoF5yfFSjovUCx+rB8JgvNOdydFj5QUCacee","FMIiBQZjHpkT5/qUddxHPD4E4Jl88jLJq3UMN0LLdsQgyIIp1BeeTiUR0TU2PB62YAEO3pIX9KIbHP4W"],"z":1,"data":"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"}</script>
+<body>
+<div id="phone">
+
+<section id="home" class="screen on">
+  <div class="bar topbar" style="background:transparent;border:0;justify-content:flex-end"><button class="langbtn" data-lang>NL</button></div>
+  <div class="hero">
+    <h1 id="hTitle">Texel House</h1>
+    <div class="sub" id="hSub">a chat mystery</div>
+    <p class="blurb" id="hBlurb"></p>
+  </div>
+  <div class="eplist" id="eplist"></div>
+  <div class="foot" id="hFoot"></div>
+</section>
+
+<section id="chats" class="screen">
+  <div class="bar topbar">
+    <button class="back" id="toHome">‹</button>
+    <div class="name" id="clTitle"></div>
+    <button class="langbtn" data-lang>NL</button>
+  </div>
+  <div class="list" id="chatlist"></div>
+</section>
+
+<section id="chat" class="screen">
+  <div class="bar topbar">
+    <button class="back" id="toList">‹</button>
+    <div class="avatar" id="cAv"></div>
+    <div class="name" id="cName"></div>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="tapbar" id="tapbar"></div>
+  <div class="toast" id="toast"><div class="avatar" id="tAv"></div><div class="tx"><b id="tName"></b><span id="tText"></span></div></div>
+</section>
+
+<section id="end" class="screen">
+  <div class="card">
+    <div class="lead" id="eLead"></div>
+    <h2 id="eTitle"></h2>
+    <div class="chose" id="eChose"></div>
+    <p id="eText"></p>
+    <button class="btn" id="eShare"></button>
+    <button class="btn ghost" id="eNext"></button>
+    <a class="btn ko" id="eKofi" target="_blank" rel="noopener" style="display:none"></a>
+    <button class="btn ghost" id="eHome"></button>
+    <div class="small" id="eSmall"></div>
+  </div>
+</section>
+
+<canvas id="cv" width="1080" height="1350"></canvas>
+</div>
+
 <script>
-(function(){
-"use strict";
-var P=JSON.parse(document.getElementById("gfpro").textContent),KEY="gf_pro_code";
-var T={
- en:{reeks:"Enigma Mystery · Pro file",stempel:"Sealed",lead:"This file is sealed. It opens with a Pro pass: one pass unlocks the whole archive.",label:"Pass code",knop:"Open the file",koop:"Get the Pro pass",klein:"Your code is remembered on this device.",terug:"Back to the archive",bezig:"Opening the file…",fout:"That code doesn’t open this file. Check for typos and try again.",oud:"Your saved code no longer works. Enter your current code.",geen:"This browser can’t open sealed files. Try a recent Chrome, Safari, Firefox or Edge."},
- nl:{reeks:"Enigma Mystery · Pro-dossier",stempel:"Verzegeld",lead:"Dit dossier is verzegeld. Het gaat open met een Pro-pas: één pas opent het hele archief.",label:"Pascode",knop:"Open het dossier",koop:"Haal de Pro-pas",klein:"Je code wordt op dit apparaat onthouden.",terug:"Terug naar het archief",bezig:"Dossier wordt geopend…",fout:"Die code opent dit dossier niet. Controleer op typfouten en probeer opnieuw.",oud:"Je bewaarde code werkt niet meer. Vul je huidige code in.",geen:"Deze browser kan verzegelde dossiers niet openen. Probeer een recente Chrome, Safari, Firefox of Edge."}
+/* ============ DATA ============ */
+const KOFI="";
+const SITE="www.enigmamystery.com";
+const SAVEKEY="cf_texel_v1";
+
+const UI={
+ en:{sub:"a chat mystery",blurb:"Six friends. A rented house on Texel. On Sunday morning Mara doesn't come back from the beach.\nYou are Jesse. This is your phone.",
+  foot:"Messages arrive by themselves. Every episode is ready for you.",chats:"Chats",tap:"Tap for the next message",open:"Open chat",ep:"Episode",locked:"Tomorrow",free:"Play",done:"Played",cont:"Continue",
+  endLead:"End of episode",share:"Share this episode",next:"Next episode",nextTomorrow:"Next episode unlocks tomorrow",kofi:"Continue now",home:"Episodes",
+  chose:"You chose:",shareTxt:"I'm reading Texel House, a murder story told as a phone. ",shareQ:"— you?",replay:"Play again",
+  lastseen:"last seen Sat 01:12",ilsesub:"Mara's co-founder",group:"Jesse, Mara, Fleur, Dan, Pim, Rosa",voice:"Voice message",notplayed:"Not played yet",fw:"Forwarded",missed:"Missed call",loc:"Shared a location",
+  theEnd:"The end.",newMsg:"New message",you:"You",deleted:"You deleted this message",autoHint:"Messages arrive by themselves · tap to hurry",reply:"Reply in",pause:"Pause",play:"Play"},
+ nl:{sub:"een chatmysterie",blurb:"Zes vrienden. Een huurhuis op Texel. Zondagochtend komt Mara niet terug van het strand.\nJij bent Jesse. Dit is je telefoon.",
+  foot:"Berichten komen vanzelf binnen. Alle afleveringen staan voor je klaar.",chats:"Chats",tap:"Tik voor het volgende bericht",open:"Open chat",ep:"Aflevering",locked:"Morgen",free:"Spelen",done:"Gespeeld",cont:"Verder",
+  endLead:"Einde aflevering",share:"Deel deze aflevering",next:"Volgende aflevering",nextTomorrow:"Volgende aflevering komt morgen vrij",kofi:"Direct verder",home:"Afleveringen",
+  chose:"Jij koos:",shareTxt:"Ik lees Huisje Texel, een moordverhaal als telefoonscherm. ",shareQ:"— jij?",replay:"Opnieuw spelen",
+  lastseen:"laatst gezien za 01:12",ilsesub:"Mara's compagnon",group:"Jesse, Mara, Fleur, Dan, Pim, Rosa",voice:"Spraakbericht",notplayed:"Nog niet afgespeeld",fw:"Doorgestuurd",missed:"Gemiste oproep",loc:"Locatie gedeeld",
+  theEnd:"Einde.",newMsg:"Nieuw bericht",you:"Jij",deleted:"Je hebt dit bericht verwijderd",autoHint:"Berichten komen vanzelf · tik om te versnellen",reply:"Antwoord in",pause:"Pauze",play:"Afspelen"}
 };
-var lang=P.lang==="nl"?"nl":"en",melding=null;
-function $(i){return document.getElementById(i)}
-function tekst(){
-  var t=T[lang];document.documentElement.lang=lang;
-  [].forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=t[e.getAttribute("data-t")]});
-  [].forEach.call(document.querySelectorAll(".taal button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===lang)});
-  $("gfMelding").textContent=melding?t[melding]:"";
-}
-function get(){try{return localStorage.getItem(KEY)||""}catch(e){return""}}
-function set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}
-function norm(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
-function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-async function ontsleutel(code){
-  var S=crypto.subtle,enc=new TextEncoder();
-  var basis=await S.importKey("raw",enc.encode(norm(code)),"PBKDF2",false,["deriveKey"]);
-  var kek=await S.deriveKey({name:"PBKDF2",salt:b64(P.salt),iterations:P.it,hash:"SHA-256"},basis,{name:"AES-GCM",length:256},false,["decrypt"]);
-  var ck=null;
-  for(var i=0;i<P.keys.length&&!ck;i++){
-    var w=b64(P.keys[i]);
-    try{ck=await S.decrypt({name:"AES-GCM",iv:w.subarray(0,12)},kek,w.subarray(12))}catch(e){}
-  }
-  if(!ck)return null;
-  var k=await S.importKey("raw",ck,"AES-GCM",false,["decrypt"]);
-  var d=b64(P.data),plat=await S.decrypt({name:"AES-GCM",iv:d.subarray(0,12)},k,d.subarray(12));
-  if(P.z)plat=await new Response(new Blob([plat]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-  return new TextDecoder().decode(plat);
-}
-async function probeer(code,stil){
-  var html=null;
-  try{html=await ontsleutel(code)}catch(e){html=null}
-  if(html==null)return false;
-  set(norm(code));
-  try{var u=new URL(location.href);if(u.searchParams.has("code")){u.searchParams.delete("code");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}
-  document.open();document.write(html);document.close();
-  return true;
-}
-function toon(m){melding=m||null;document.body.classList.remove("wacht");tekst();if(!("ontouchstart" in window))$("gfCode").focus()}
-$("gfTitel").textContent=P.title;$("gfTeaser").textContent=P.teaser||"";if(!P.teaser)$("gfTeaser").style.display="none";
-$("gfKoop").href=P.kofi;$("gfTerug").href=P.hub;
-[].forEach.call(document.querySelectorAll(".taal button"),function(b){b.onclick=function(){lang=b.getAttribute("data-l");tekst()}});
-$("gfForm").onsubmit=async function(e){
-  e.preventDefault();var k=document.querySelector(".open");k.disabled=true;$("gfMelding").textContent="";
-  var ok=await probeer($("gfCode").value);
-  if(!ok){k.disabled=false;melding="fout";tekst();$("gfCode").select()}
+const TITLE={en:"Texel House",nl:"Huisje Texel"};
+const CHATS={
+ grp:{en:"Texel House 🏠",nl:"Huisje Texel 🏠",col:"#d6b57a",ini:"T",group:true},
+ fleur:{en:"Fleur",nl:"Fleur",col:"#9fd0c7",ini:"F"},
+ dan:{en:"Dan",nl:"Dan",col:"#e0a07a",ini:"D"},
+ pim:{en:"Pim",nl:"Pim",col:"#b7c4a0",ini:"P"},
+ rosa:{en:"Rosa",nl:"Rosa",col:"#c9a6d3",ini:"R"},
+ ilse:{en:"Ilse",nl:"Ilse",col:"#9fb4ff",ini:"I",sub:"ilsesub"},
+ mara:{en:"Mara",nl:"Mara",col:"#f0d58c",ini:"M",sub:"lastseen"},
+ news:{en:"Island News",nl:"Texel Nieuws",col:"#ff9a5a",ini:"N"},
+ police:{en:"Police Texel",nl:"Politie Texel",col:"#8fb4ff",ini:"P"}
 };
-tekst();
-(async function(){
-  if(!(window.crypto&&crypto.subtle)||(P.z&&typeof DecompressionStream==="undefined")){toon("geen");return}
-  var q="";try{q=new URL(location.href).searchParams.get("code")||""}catch(e){}
-  var bewaard=get();
-  if(q&&await probeer(q))return;
-  if(bewaard&&await probeer(bewaard))return;
-  if(bewaard&&!q)set("");
-  toon(q?"fout":(bewaard?"oud":null));
-})();
-})();
+const EPS=[
+ null,
+ {en:"Nobody's seen Mara",nl:"Niemand heeft Mara gezien"},
+ {en:"Deleted",nl:"Verwijderd"},
+ {en:"Friday",nl:"Vrijdag"},
+ {en:"The parking lot",nl:"Het parkeerterrein"},
+ {en:"The account",nl:"De rekening"},
+ {en:"Thirty-eight seconds",nl:"Achtendertig seconden"},
+ {en:"The last message",nl:"Het laatste bericht"},
+ {en:"After",nl:"Daarna"}
+];
+const NEP=8, KEYEP=6;
+const SVG={
+ car:`<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#0a1419"/><rect y="105" width="240" height="55" fill="#1a2328"/><rect x="20" y="60" width="200" height="4" fill="#243238"/><circle cx="40" cy="30" r="14" fill="#f7e6b3" opacity=".9"/><path d="M60 110 l12-26 h70 l18 26z" fill="#6b7a80"/><rect x="55" y="108" width="120" height="22" rx="6" fill="#7b8a90"/><circle cx="80" cy="132" r="9" fill="#111"/><circle cx="150" cy="132" r="9" fill="#111"/><rect x="70" y="86" width="26" height="18" fill="#cfd9dc" opacity=".7"/><rect x="104" y="86" width="30" height="18" fill="#cfd9dc" opacity=".7"/><rect x="150" y="10" width="78" height="26" rx="4" fill="#000" opacity=".6"/><text x="189" y="29" text-anchor="middle" font-family="monospace" font-size="16" fill="#ff9a5a">SAT 20:15</text><text x="12" y="150" font-family="monospace" font-size="10" fill="#9fb9bf">CAM 2 · LOT</text></svg>`,
+ loc:`<svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="140" fill="#0f2a33"/><path d="M0 95 Q60 70 120 90 T240 80 V140 H0z" fill="#17404a"/><path d="M0 110 Q70 95 140 115 T240 105 V140 H0z" fill="#1d5160" opacity=".8"/><path d="M60 20 Q80 60 95 95" stroke="#d6b57a" stroke-width="3" fill="none" stroke-dasharray="4 4"/><circle cx="95" cy="95" r="14" fill="#ff5e5e" opacity=".3"/><circle cx="95" cy="95" r="6" fill="#ff5e5e"/><text x="110" y="100" font-family="sans-serif" font-size="11" fill="#e6f0f0">De Koog</text></svg>`
+};
+
+/* f: who · c: chat · k: kind (text|voice|img|call|loc|sys|day|news|choice) · d: delay ms · t: time */
+const M=[
+/* ===== EPISODE 1 ===== */
+{e:1,c:"grp",k:"day",en:"Sunday",nl:"Zondag"},
+{e:1,f:"Pim",c:"grp",t:"07:12",d:1400,en:"Morning all. Anyone up? Mara's bed is empty.",nl:"Goedemorgen. Iemand wakker? Mara's bed is leeg."},
+{e:1,f:"Pim",c:"grp",t:"07:13",d:1200,en:"Her jacket's on the hook. Phone goes straight to voicemail.",nl:"Haar jas hangt aan de haak. Telefoon gaat meteen naar voicemail."},
+{e:1,f:"Fleur",c:"grp",t:"07:31",d:1000,en:"shes probably on the beach haha. she said sunrise thing",nl:"ze is vast op het strand haha. ze had het over zonsopgang"},
+{e:1,f:"Dan",c:"grp",t:"07:33",d:1600,en:"She said that to you? She didn't say anything to me.",nl:"Zei ze dat tegen jou? Tegen mij zei ze niks."},
+{e:1,f:"Dan",c:"grp",t:"07:33",d:800,en:"Not that she would.",nl:"Niet dat ze dat zou doen."},
+{e:1,f:"Fleur",c:"grp",t:"07:34",d:700,en:"dan. not now",nl:"dan. niet nu"},
+{e:1,f:"Pim",c:"grp",t:"07:40",d:1500,en:"Jesse, you up? You were the last one with her last night.",nl:"Jesse, ben je wakker? Jij was gisteravond het laatst bij haar."},
+{e:1,c:"grp",k:"choice",ch:[{en:"Just woke up. What's going on?",nl:"Net wakker. Wat is er?"},{en:"Coming down now.",nl:"Ik kom eraan."}]},
+{e:1,f:"Pim",c:"grp",t:"07:41",d:1300,en:"Nobody's seen Mara since the bonfire. I'm walking to the dune path.",nl:"Niemand heeft Mara gezien sinds het vuur. Ik loop naar het duinpad."},
+{e:1,f:"Fleur",c:"fleur",t:"07:42",d:900,en:"jess",nl:"jess"},
+{e:1,f:"Fleur",c:"fleur",t:"07:42",d:1300,en:"did she say anything to u last night? after i went up",nl:"zei ze nog iets tegen je gisteren? nadat ik naar boven ging"},
+{e:1,c:"fleur",t:"07:43",k:"choice",ch:[{en:"She was still at the fire when I went in. Around one?",nl:"Ze zat nog bij het vuur toen ik naar binnen ging. Rond één uur?"},{en:"No. I went in before her. Why?",nl:"Nee. Ik ging eerder naar binnen dan zij. Hoezo?"}]},
+{e:1,f:"Fleur",c:"fleur",t:"07:43",d:900,en:"ok x",nl:"ok x"},
+{e:1,f:"Rosa",c:"grp",t:"07:50",d:2200,k:"voice",dur:"0:21",en:"Hi everyone, it's Rosa. I got in late last night, I'm in the attic room. Is Mara really not there? I'll be down in five.",nl:"Hoi allemaal, Rosa hier. Ik was gisteren laat binnen, ik lig op zolder. Is Mara er echt niet? Ik kom over vijf minuten."},
+{e:1,f:"Dan",c:"grp",t:"07:52",d:1200,en:"Rosa? When did you get here?",nl:"Rosa? Wanneer ben jij gekomen?"},
+{e:1,f:"Rosa",c:"grp",t:"07:53",d:1800,k:"voice",dur:"0:09",en:"Last boat. Quarter to midnight or so. You were all at the fire, I didn't want to barge in.",nl:"Laatste boot. Kwart voor twaalf ongeveer. Jullie zaten bij het vuur, ik wilde niet storen."},
+{e:1,f:"Pim",c:"grp",t:"08:04",d:2800,en:"I'm at the top of the dune stairs.",nl:"Ik sta boven aan de duintrap."},
+{e:1,f:"Pim",c:"grp",t:"08:04",d:900,en:"Call me. Someone. Now.",nl:"Bel me. Iemand. Nu."},
+{e:1,f:"Pim",c:"pim",t:"08:05",d:600,k:"call"},
+{e:1,f:"Pim",c:"pim",t:"08:05",d:1200,k:"call"},
+{e:1,c:"grp",t:"08:06",k:"choice",ch:[{en:"Pim what is it",nl:"Pim wat is er"},{en:"Pim?? Answer",nl:"Pim?? Zeg iets"}]},
+{e:1,f:"Pim",c:"grp",t:"08:09",d:3200,en:"Don't come down the stairs.",nl:"Kom niet de trap af."},
+{e:1,f:"Pim",c:"grp",t:"08:09",d:1400,en:"I've called 112. It's Mara.",nl:"Ik heb 112 gebeld. Het is Mara."},
+{e:1,f:"Fleur",c:"grp",t:"08:10",d:900,en:"what do u mean its mara",nl:"hoezo het is mara"},
+{e:1,f:"Dan",c:"grp",t:"08:10",d:600,en:"PIM",nl:"PIM"},
+{e:1,f:"Pim",c:"grp",t:"08:11",d:2600,en:"She's at the bottom. She's not breathing. I'm with her. Please stay in the house.",nl:"Ze ligt onderaan. Ze ademt niet. Ik ben bij haar. Blijf alsjeblieft in het huis."},
+{e:1,f:"Dan",c:"dan",t:"08:14",d:1200,en:"Jesse I'm going down there",nl:"Jesse ik ga naar beneden"},
+{e:1,f:"Dan",c:"dan",t:"08:14",d:700,en:"I don't care what he says",nl:"Kan me niet schelen wat hij zegt"},
+{e:1,c:"dan",t:"08:15",k:"choice",ch:[{en:"Dan. Stay. Let them do their job.",nl:"Dan. Blijf. Laat ze hun werk doen."},{en:"Go. But don't touch anything.",nl:"Ga maar. Maar raak niks aan."}]},
+{e:1,f:"Dan",c:"dan",t:"08:15",d:1100,en:"You don't get to tell me that.",nl:"Dat heb jij niet te bepalen."},
+{e:1,f:"Dan",c:"dan",t:"08:16",d:1800,en:"Sorry. Sorry. I'm just",nl:"Sorry. Sorry. Ik ben gewoon"},
+{e:1,f:"Dan",c:"dan",t:"08:16",d:1500,en:"ok",nl:"ok"},
+{e:1,f:"Rosa",c:"rosa",t:"08:20",d:2400,k:"voice",dur:"0:33",en:"Jess. Jess, is it true? Pim's not picking up. I'm standing in the kitchen and I can hear the sirens. I can't go out there. Please tell me what's happening.",nl:"Jess. Jess, is het waar? Pim neemt niet op. Ik sta in de keuken en ik hoor de sirenes. Ik kan niet naar buiten. Zeg me alsjeblieft wat er is."},
+{e:1,c:"rosa",t:"08:21",k:"choice",ch:[{en:"Rosa, I'm so sorry. Pim found her at the bottom of the dune stairs. The ambulance is there.",nl:"Rosa, het spijt me zo. Pim heeft haar onder aan de duintrap gevonden. De ambulance is er."},{en:"I don't know yet. Stay in the kitchen, I'm coming to you.",nl:"Ik weet het nog niet. Blijf in de keuken, ik kom naar je toe."}]},
+{e:1,f:"Rosa",c:"rosa",t:"08:23",d:2600,k:"voice",dur:"0:06",en:"…okay. Okay. I'm going to sit down.",nl:"…oké. Oké. Ik ga even zitten."},
+{e:1,f:"Pim",c:"grp",t:"08:48",d:2400,en:"Police are here. They want everyone in the living room. Nobody leave.",nl:"De politie is er. Iedereen naar de woonkamer. Niemand weggaan."},
+{e:1,f:"Pim",c:"grp",t:"08:48",d:1600,en:"They're saying she fell. Last night. The stairs were wet.",nl:"Ze zeggen dat ze gevallen is. Vannacht. De trap was nat."},
+{e:1,f:"Fleur",c:"grp",t:"08:50",d:1100,en:"she fell?? she knew those stairs",nl:"gevallen?? ze kende die trap"},
+{e:1,f:"Dan",c:"grp",t:"08:51",d:1200,en:"She was drunk. We were all drunk.",nl:"Ze was dronken. We waren allemaal dronken."},
+{e:1,f:"Fleur",c:"grp",t:"08:51",d:900,en:"she had two glasses dan",nl:"ze had twee glazen dan"},
+{e:1,f:"Pim",c:"grp",t:"08:52",d:1500,en:"Please. Not in here. They can see us typing.",nl:"Alsjeblieft. Niet hier. Ze zien ons typen."},
+{e:1,f:"Island News",c:"news",t:"09:02",d:1200,k:"news",en:"Woman (30) found dead at dune stairs near De Koog. Police on scene.",nl:"Vrouw (30) dood aangetroffen bij duintrap De Koog. Politie ter plaatse."},
+{e:1,c:"mara",t:"09:05",k:"choice",ch:[{en:"Mara.",nl:"Mara."},{en:"please just type something",nl:"typ alsjeblieft gewoon iets"}]},
+{e:1,c:"mara",k:"sys",d:1600,en:"Delivered",nl:"Afgeleverd"},
+{e:1,f:"Fleur",c:"fleur",t:"09:14",d:1300,en:"jess the police want to talk to each of us alone",nl:"jess de politie wil ons allemaal apart spreken"},
+{e:1,f:"Fleur",c:"fleur",t:"09:14",d:1100,en:"what do i say about friday",nl:"wat zeg ik over vrijdag"},
+{e:1,c:"fleur",t:"09:15",k:"choice",ch:[{en:"What about Friday?",nl:"Wat is er met vrijdag?"},{en:"Just tell them the truth.",nl:"Zeg gewoon de waarheid."}]},
+{e:1,f:"Fleur",c:"fleur",t:"09:16",d:2600,en:"nothing. forget it. later",nl:"niks. laat maar. later"},
+{e:1,f:"Rosa",c:"rosa",t:"09:19",d:3400,k:"voice",dur:"0:41",en:"Jess. I need to tell you something and I need you to keep it between us for now. I couldn't sleep last night. Around one I opened the attic window for air. The wind was coming off the sea. And I heard voices on the dune path. Two of them. One was Mara. … She wasn't alone out there, Jess.",nl:"Jess. Ik moet je iets vertellen en ik wil dat het voorlopig tussen ons blijft. Ik kon vannacht niet slapen. Rond één uur zette ik het zolderraam open voor lucht. De wind kwam van zee. En ik hoorde stemmen op het duinpad. Twee. Eén was Mara. … Ze was daar niet alleen, Jess."},
+
+/* ===== EPISODE 2 ===== */
+{e:2,c:"grp",k:"day",en:"Sunday · later",nl:"Zondag · later"},
+{e:2,f:"Pim",c:"grp",t:"10:12",d:1400,en:"Police are done with me. They'll call each of us in. Be honest, it's fine.",nl:"De politie is klaar met mij. Ze roepen ons één voor één. Wees eerlijk, dat is prima."},
+{e:2,f:"Dan",c:"grp",t:"10:20",d:1500,en:"Honest. Sure. Did you tell them about the fight?",nl:"Eerlijk. Tuurlijk. Heb je verteld over de ruzie?"},
+{e:2,f:"Pim",c:"grp",t:"10:21",d:1700,en:"They asked. I said you two argued at the barbecue. That's all.",nl:"Ze vroegen ernaar. Ik zei dat jullie ruzie hadden bij de barbecue. Meer niet."},
+{e:2,f:"Dan",c:"grp",t:"10:21",d:700,en:"Great.",nl:"Lekker."},
+{e:2,f:"Dan",c:"grp",t:"10:21",d:900,en:"So I'm the story now.",nl:"Dus ik ben nu het verhaal."},
+{e:2,f:"Fleur",c:"grp",t:"10:22",d:900,en:"nobody said that",nl:"dat zegt niemand"},
+{e:2,f:"Dan",c:"dan",t:"10:30",d:1600,en:"Jesse. You were there. She was the one shouting, not me.",nl:"Jesse. Jij was erbij. Zij schreeuwde, niet ik."},
+{e:2,f:"Dan",c:"dan",t:"10:30",d:1800,en:"I asked her why she'd been so weird all week and she bit my head off.",nl:"Ik vroeg waarom ze de hele week zo raar deed en ze vloog me aan."},
+{e:2,f:"Dan",c:"dan",t:"10:31",d:1100,en:"That's it. That's the whole fight.",nl:"Dat was het. Dat was de hele ruzie."},
+{e:2,f:"Dan",c:"dan",t:"10:31",d:1400,en:"Do you believe me?",nl:"Geloof je me?"},
+{e:2,c:"dan",k:"choice",ch:[{en:"Yes.",nl:"Ja."},{en:"I don't know what to believe right now.",nl:"Ik weet nu niet meer wat ik moet geloven."}]},
+{e:2,f:"Dan",c:"dan",t:"10:33",d:1500,en:"Okay. That's more than the others gave me.",nl:"Oké. Dat is meer dan ik van de rest kreeg."},
+{e:2,f:"Pim",c:"grp",t:"11:05",d:1400,en:"Rosa, is the grey car yours? It's blocking the shed, I need to get the bikes out for the police.",nl:"Rosa, is die grijze auto van jou? Hij blokkeert de schuur, ik moet de fietsen eruit halen voor de politie."},
+{e:2,c:"grp",k:"sys",d:1800,en:"Pim deleted a message",nl:"Pim heeft een bericht verwijderd"},
+{e:2,f:"Dan",c:"grp",t:"11:06",d:900,en:"Pim?",nl:"Pim?"},
+{e:2,f:"Pim",c:"grp",t:"11:07",d:1300,en:"Wrong chat, sorry. Ignore.",nl:"Verkeerde chat, sorry. Negeer maar."},
+{e:2,f:"Fleur",c:"fleur",t:"11:10",d:1000,en:"wrong chat lol there is no other chat",nl:"verkeerde chat lol er is geen andere chat"},
+{e:2,c:"fleur",t:"11:10",k:"choice",ch:[{en:"Did you see what it said?",nl:"Heb je gezien wat erin stond?"},{en:"Ask him. You're closer to him.",nl:"Vraag het hem. Jij staat dichter bij hem."}]},
+{e:2,f:"Fleur",c:"fleur",t:"11:11",d:1100,en:"no, it was gone when i opened it",nl:"nee, het was al weg toen ik keek"},
+{e:2,f:"Rosa",c:"rosa",t:"11:30",d:2600,k:"voice",dur:"0:19",en:"Jess, the police asked me when I arrived. I told them the last boat. In bed by midnight. I didn't mention the voices. Not yet. I want to understand it first. Please don't either.",nl:"Jess, de politie vroeg wanneer ik aankwam. Ik heb de laatste boot gezegd. Voor twaalven in bed. De stemmen heb ik niet genoemd. Nog niet. Ik wil het eerst zelf begrijpen. Doe jij het ook niet, alsjeblieft."},
+{e:2,c:"rosa",t:"11:31",k:"choice",ch:[{en:"Rosa, you have to tell them.",nl:"Rosa, je moet het ze vertellen."},{en:"Okay. But not for long.",nl:"Oké. Maar niet lang."}]},
+{e:2,f:"Rosa",c:"rosa",t:"11:34",d:2200,k:"voice",dur:"0:12",en:"I will. Tomorrow. Today I just want to be her sister.",nl:"Doe ik. Morgen. Vandaag wil ik gewoon haar zus zijn."},
+{e:2,f:"Police Texel",c:"police",t:"12:40",d:1200,k:"news",en:"Police Texel: We will contact you today for a statement regarding last night. Please remain at the address.",nl:"Politie Texel: Wij nemen vandaag contact met u op voor een verklaring over afgelopen nacht. Blijft u op het adres."},
+{e:2,f:"Pim",c:"grp",t:"13:15",d:1500,en:"They took her phone. And they want the back door key. It wasn't on the hook this morning.",nl:"Ze hebben haar telefoon meegenomen. En ze willen de sleutel van de achterdeur. Die hing vanochtend niet aan de haak."},
+{e:2,f:"Fleur",c:"grp",t:"13:16",d:900,en:"i put it back last night???",nl:"ik heb hem gisteravond teruggehangen???"},
+{e:2,f:"Dan",c:"grp",t:"13:16",d:900,en:"You were outside?",nl:"Was jij buiten?"},
+{e:2,f:"Fleur",c:"grp",t:"13:17",d:1400,en:"i went out for air. 10 min. then i locked it and went up",nl:"even frisse lucht. 10 min. toen op slot gedaan en naar boven"},
+{e:2,f:"Pim",c:"grp",t:"13:18",d:1600,en:"I locked the back door at half one. It was already unlocked when I got there.",nl:"Ik heb de achterdeur om half twee op slot gedaan. Hij was al open toen ik erbij kwam."},
+{e:2,f:"Dan",c:"grp",t:"13:18",d:1000,en:"So who went out after Fleur.",nl:"Dus wie ging er na Fleur naar buiten."},
+{e:2,f:"Fleur",c:"grp",t:"13:19",d:800,en:"or before me",nl:"of vóór mij"},
+{e:2,f:"Dan",c:"grp",t:"13:19",d:900,en:"Convenient.",nl:"Handig."},
+{e:2,f:"Fleur",c:"fleur",t:"13:20",d:1000,en:"hes going to pin this on me",nl:"hij gaat dit op mij schuiven"},
+{e:2,f:"Fleur",c:"fleur",t:"13:20",d:1100,en:"jess i wasnt even near the dunes",nl:"jess ik was niet eens bij de duinen"},
+{e:2,c:"fleur",t:"13:21",k:"choice",ch:[{en:"I know. Where were you?",nl:"Weet ik. Waar was je dan?"},{en:"Then tell Dan that. Not me.",nl:"Zeg dat dan tegen Dan. Niet tegen mij."}]},
+{e:2,f:"Fleur",c:"fleur",t:"13:21",d:1300,en:"on the deck. on the phone",nl:"op het terras. aan de telefoon"},
+{e:2,c:"fleur",t:"13:22",k:"choice",ch:[{en:"With who?",nl:"Met wie?"},{en:"At one in the morning?",nl:"Om één uur 's nachts?"}]},
+{e:2,f:"Fleur",c:"fleur",t:"13:24",d:3600,en:"work thing. not now",nl:"iets van werk. niet nu"},
+{e:2,f:"Pim",c:"pim",t:"14:02",d:1400,en:"Jesse, can I ask you something privately.",nl:"Jesse, mag ik je iets vragen, onder ons."},
+{e:2,f:"Pim",c:"pim",t:"14:02",d:1500,en:"The message I deleted. It was about Rosa's car.",nl:"Het bericht dat ik verwijderde. Ging over Rosa's auto."},
+{e:2,f:"Pim",c:"pim",t:"14:03",d:2000,en:"I went to the shop at eight last night for ice. Her car was already in the lot.",nl:"Ik ging gisteravond om acht uur ijs halen. Haar auto stond toen al op het parkeerterrein."},
+{e:2,f:"Pim",c:"pim",t:"14:03",d:1300,en:"She says she arrived at quarter to twelve.",nl:"Zij zegt kwart voor twaalf."},
+{e:2,c:"pim",t:"14:04",k:"choice",ch:[{en:"Why delete it?",nl:"Waarom verwijderd dan?"},{en:"Send me that photo.",nl:"Stuur me die foto."}]},
+{e:2,f:"Pim",c:"pim",t:"14:05",d:2200,en:"She messaged me straight away. 'My sister died twelve hours ago, don't make this about my car.'",nl:"Ze appte me meteen. 'Mijn zus is twaalf uur dood, maak hier geen ding van mijn auto van.'"},
+{e:2,f:"Pim",c:"pim",t:"14:05",d:1400,en:"She's right. Isn't she?",nl:"Ze heeft gelijk. Toch?"},
+{e:2,c:"pim",k:"choice",ch:[{en:"She's right. Leave it.",nl:"Ze heeft gelijk. Laat maar."},{en:"Keep the screenshot anyway.",nl:"Bewaar die screenshot wel."}]},
+{e:2,f:"Pim",c:"pim",t:"14:07",d:1500,en:"Okay. I've still got it. Just in case.",nl:"Oké. Ik heb hem nog. Voor de zekerheid."},
+{e:2,f:"Dan",c:"grp",t:"16:40",d:1500,en:"They've just taken Fleur in for a second interview.",nl:"Ze hebben Fleur net voor een tweede gesprek meegenomen."},
+{e:2,f:"Dan",c:"grp",t:"16:40",d:1100,en:"Nobody else got a second one.",nl:"Niemand anders kreeg een tweede."},
+{e:2,f:"Rosa",c:"grp",t:"16:42",d:1900,k:"voice",dur:"0:08",en:"Dan. Enough. Please.",nl:"Dan. Genoeg. Alsjeblieft."},
+{e:2,f:"Island News",c:"news",t:"17:30",d:1200,k:"news",en:"Police: death at De Koog dune stairs 'not yet explained'. Residents asked for footage.",nl:"Politie: dood bij duintrap De Koog 'nog niet verklaard'. Omwonenden gevraagd om beelden."},
+{e:2,f:"Fleur",c:"fleur",t:"18:12",d:1200,en:"im back",nl:"ben terug"},
+{e:2,f:"Fleur",c:"fleur",t:"18:12",d:1000,en:"jess",nl:"jess"},
+{e:2,f:"Fleur",c:"fleur",t:"18:13",d:2000,en:"i need to tell u something before the police do",nl:"ik moet je iets vertellen voordat de politie het doet"},
+{e:2,f:"Fleur",c:"fleur",t:"18:13",d:1600,en:"about friday. about mara and me",nl:"over vrijdag. over mara en mij"},
+{e:2,f:"Fleur",c:"fleur",t:"18:14",d:2400,en:"can u come to the deck. now. alone",nl:"kun je naar het terras komen. nu. alleen"},
+
+/* ===== EPISODE 3 ===== */
+{e:3,c:"fleur",k:"day",en:"Sunday · evening",nl:"Zondag · avond"},
+{e:3,c:"fleur",t:"18:20",k:"choice",ch:[{en:"Coming.",nl:"Ik kom."},{en:"Give me five minutes.",nl:"Geef me vijf minuten."}]},
+{e:3,f:"Fleur",c:"fleur",t:"19:05",d:1600,en:"ok im writing it down so u have it. show the police if u want",nl:"ok ik zet het op papier zodat je het hebt. laat het de politie maar zien als je wilt"},
+{e:3,f:"Fleur",c:"fleur",t:"19:05",d:1500,en:"mara's startup. i had access to the client list",nl:"mara's startup. ik had toegang tot de klantenlijst"},
+{e:3,f:"Fleur",c:"fleur",t:"19:06",d:1800,en:"i sent it to someone at Northwave. for a job. in august",nl:"ik heb hem naar iemand bij Northwave gestuurd. voor een baan. in augustus"},
+{e:3,f:"Fleur",c:"fleur",t:"19:06",d:2000,en:"she found out friday. she called me. she was so calm it was worse",nl:"ze kwam er vrijdag achter. ze belde me. ze was zo kalm dat het erger was"},
+{e:3,f:"Fleur",c:"fleur",t:"19:07",d:1700,en:"she said we'd talk on texel. that she'd decide this weekend",nl:"ze zei dat we het op texel zouden bespreken. dat ze dit weekend zou beslissen"},
+{e:3,f:"Fleur",c:"fleur",t:"19:07",d:1800,en:"that's what the deck call was. northwave. telling them it was off",nl:"dat was dat telefoontje op het terras. northwave. zeggen dat het niet doorging"},
+{e:3,f:"Fleur",c:"fleur",t:"19:08",d:1600,en:"i lied to the police this morning. i told them everything in the second interview",nl:"ik heb vanochtend tegen de politie gelogen. in het tweede gesprek heb ik alles verteld"},
+{e:3,c:"fleur",k:"choice",ch:[{en:"Why didn't you tell me.",nl:"Waarom heb je mij niks gezegd."},{en:"Thank you for telling me.",nl:"Dank je dat je het vertelt."}]},
+{e:3,f:"Fleur",c:"fleur",t:"19:10",d:1700,en:"because u'd look at me like that. like now",nl:"omdat je me zo zou aankijken. zoals nu"},
+{e:3,f:"Fleur",c:"fleur",t:"19:10",d:2100,en:"i didnt hurt her jess. i'd have let her burn me first",nl:"ik heb haar niks gedaan jess. ik had me liever door haar laten afbranden"},
+{e:3,f:"Dan",c:"dan",t:"19:40",d:1200,en:"What did Fleur want.",nl:"Wat wilde Fleur."},
+{e:3,c:"dan",t:"19:41",k:"choice",ch:[{en:"Not mine to tell.",nl:"Niet aan mij om te vertellen."},{en:"She was honest with me. That's all I'll say.",nl:"Ze was eerlijk tegen me. Meer zeg ik niet."}]},
+{e:3,f:"Dan",c:"dan",t:"19:41",d:900,en:"So it's bad.",nl:"Dus het is erg."},
+{e:3,f:"Dan",c:"dan",t:"19:43",d:2200,en:"You know what Mara said to me at the barbecue? Before the shouting.",nl:"Weet je wat Mara tegen me zei bij de barbecue? Voor het schreeuwen."},
+{e:3,f:"Dan",c:"dan",t:"19:43",d:1800,en:"'Everyone here wants something from me.' I thought she meant me.",nl:"'Iedereen hier wil iets van me.' Ik dacht dat ze mij bedoelde."},
+{e:3,f:"Pim",c:"grp",t:"20:15",d:1500,en:"Police have left for tonight. There's soup. Please come down. All of us.",nl:"De politie is weg voor vannacht. Er is soep. Kom alsjeblieft beneden. Allemaal."},
+{e:3,f:"Rosa",c:"grp",t:"20:17",d:1800,k:"voice",dur:"0:11",en:"I'll be down. Thank you, Pim. For today.",nl:"Ik kom. Dank je, Pim. Voor vandaag."},
+{e:3,f:"Fleur",c:"grp",t:"20:18",d:800,en:"coming",nl:"kom"},
+{e:3,f:"Dan",c:"grp",t:"20:18",d:900,en:"👍",nl:"👍"},
+{e:3,c:"dan",k:"day",en:"Monday",nl:"Maandag"},
+{e:3,f:"Pim",c:"grp",t:"00:02",d:1400,en:"Going to bed. Front door locked. Back door locked. Keys are with me tonight.",nl:"Ik ga naar bed. Voordeur op slot. Achterdeur op slot. Sleutels liggen vannacht bij mij."},
+{e:3,f:"Dan",c:"dan",t:"00:15",d:1100,en:"Can't sleep.",nl:"Kan niet slapen."},
+{e:3,f:"Dan",c:"dan",t:"00:15",d:1700,en:"Keep thinking about the back door. Someone came in after me.",nl:"Blijf aan die achterdeur denken. Er kwam iemand binnen na mij."},
+{e:3,f:"Dan",c:"dan",t:"00:16",d:2300,en:"I was in the kitchen around two. The door opened. Wet footsteps, sand. Went straight up.",nl:"Ik stond rond twee uur in de keuken. De deur ging open. Natte voetstappen, zand. Meteen naar boven."},
+{e:3,c:"dan",t:"00:16",k:"choice",ch:[{en:"Who?",nl:"Wie?"},{en:"Did you tell the police?",nl:"Heb je dat de politie verteld?"}]},
+{e:3,f:"Dan",c:"dan",t:"00:17",d:2000,en:"Didn't look. I thought it was Fleur. Long hair. I was in no state to talk to her.",nl:"Niet gekeken. Ik dacht Fleur. Lang haar. Ik was niet in de stemming om met haar te praten."},
+{e:3,f:"Dan",c:"dan",t:"00:17",d:1500,en:"But Fleur says she was in bed by half one.",nl:"Maar Fleur zegt dat ze om half twee in bed lag."},
+{e:3,c:"dan",t:"00:18",k:"choice",ch:[{en:"Rosa has long hair too.",nl:"Rosa heeft ook lang haar."},{en:"You're sure it wasn't Rosa?",nl:"Weet je zeker dat het Rosa niet was?"}]},
+{e:3,f:"Dan",c:"dan",t:"00:18",d:1300,en:"Rosa was in bed. She said.",nl:"Rosa lag in bed. Zei ze."},
+{e:3,f:"Dan",c:"dan",t:"00:19",d:1200,en:"Everyone 'said'.",nl:"Iedereen 'zei'."},
+{e:3,f:"Fleur",c:"fleur",t:"00:21",d:1000,en:"u awake",nl:"ben je wakker"},
+{e:3,f:"Fleur",c:"fleur",t:"00:21",d:1900,en:"i keep seeing her at the fire. laughing at dans stupid hat",nl:"ik zie haar steeds bij het vuur. lachen om dans stomme hoed"},
+{e:3,f:"Fleur",c:"fleur",t:"00:22",d:1800,en:"who goes to the beach alone at one. in october",nl:"wie gaat er in z'n eentje naar het strand om één uur. in oktober"},
+{e:3,c:"fleur",t:"00:22",k:"choice",ch:[{en:"Someone who needed to think.",nl:"Iemand die moest nadenken."},{en:"Someone who was meeting someone.",nl:"Iemand die met iemand had afgesproken."}]},
+{e:3,f:"Fleur",c:"fleur",t:"00:23",d:1700,en:"or someone who was running from someone",nl:"of iemand die voor iemand wegliep"},
+{e:3,f:"Fleur",c:"fleur",t:"00:23",d:1100,en:"night x",nl:"slaap lekker x"},
+{e:3,f:"Pim",c:"pim",t:"00:26",d:2200,en:"Can't sleep either. There's something I need to show you tomorrow. Not tonight.",nl:"Ik kan ook niet slapen. Ik moet je morgen iets laten zien. Niet vannacht."},
+{e:3,f:"Pim",c:"pim",t:"00:26",d:2600,en:"Lock your door, Jesse. I don't know why I'm saying that.",nl:"Doe je deur op slot, Jesse. Ik weet niet waarom ik dat zeg."},
+
+/* ===== EPISODE 4 ===== */
+{e:4,c:"pim",k:"day",en:"Monday",nl:"Maandag"},
+{e:4,f:"Pim",c:"pim",t:"07:31",d:1800,k:"img",svg:"car",en:"Parking lot cam, Saturday 20:15.",nl:"Camera parkeerterrein, zaterdag 20:15."},
+{e:4,f:"Pim",c:"pim",t:"07:31",d:1700,en:"That's what I couldn't show you last night. Her car. Quarter past eight.",nl:"Dit kon ik je gisteravond niet laten zien. Haar auto. Kwart over acht."},
+{e:4,f:"Pim",c:"pim",t:"07:32",d:2200,en:"The police asked everyone for footage. I haven't sent this. I wanted to look you in the eye first.",nl:"De politie vroeg iedereen om beelden. Dit heb ik niet gestuurd. Ik wilde je eerst aankijken."},
+{e:4,c:"pim",t:"07:33",k:"choice",ch:[{en:"Send it. Today.",nl:"Stuur het. Vandaag."},{en:"Ask Rosa first. She deserves that.",nl:"Vraag het Rosa eerst. Dat verdient ze."}]},
+{e:4,f:"Pim",c:"pim",t:"07:34",d:1500,en:"I'll give her until noon. Then it goes.",nl:"Ik geef haar tot twaalf uur. Dan gaat het weg."},
+{e:4,f:"Pim",c:"grp",t:"08:05",d:1300,en:"Police at nine. Second round. Everyone.",nl:"Politie om negen uur. Tweede ronde. Iedereen."},
+{e:4,f:"Dan",c:"grp",t:"08:06",d:1400,en:"Second round for everyone or second round for me.",nl:"Tweede ronde voor iedereen of tweede ronde voor mij."},
+{e:4,f:"Fleur",c:"grp",t:"08:06",d:900,en:"for everyone dan. read",nl:"voor iedereen dan. lezen"},
+{e:4,f:"Rosa",c:"grp",t:"08:10",d:2000,k:"voice",dur:"0:12",en:"I'll be there. I've asked if I can see her today. They said after the autopsy.",nl:"Ik ben er. Ik heb gevraagd of ik haar vandaag mag zien. Ze zeiden na de sectie."},
+{e:4,f:"Dan",c:"grp",t:"08:11",d:900,en:"Autopsy.",nl:"Sectie."},
+{e:4,f:"Dan",c:"grp",t:"08:11",d:1300,en:"So they don't think she fell.",nl:"Dus ze denken niet dat ze gevallen is."},
+{e:4,f:"Pim",c:"grp",t:"08:12",d:1200,en:"They always do one. Please.",nl:"Die doen ze altijd. Alsjeblieft."},
+{e:4,f:"Fleur",c:"fleur",t:"09:40",d:2400,en:"ok police done. they had the northwave call log. 00:52 to 01:31. on the deck. im CLEAR for the dunes",nl:"ok politie klaar. ze hadden de northwave-bellog. 00:52 tot 01:31. op het terras. ik ben VRIJ voor de duinen"},
+{e:4,f:"Fleur",c:"fleur",t:"09:41",d:1600,en:"still a thief tho. they made sure i knew that",nl:"nog steeds een dief. dat hebben ze me goed laten weten"},
+{e:4,c:"fleur",t:"09:42",k:"choice",ch:[{en:"You're not a thief. You made one bad call.",nl:"Je bent geen dief. Je hebt één stomme keuze gemaakt."},{en:"Mara didn't think so either. She was going to decide.",nl:"Mara dacht dat ook niet. Ze zou het nog beslissen."}]},
+{e:4,f:"Fleur",c:"fleur",t:"09:43",d:1900,en:"she decided friday. she just didnt tell me what",nl:"ze had vrijdag al beslist. ze zei alleen niet wat"},
+{e:4,f:"Dan",c:"dan",t:"10:30",d:1500,en:"They asked me about the kitchen. Two o'clock. The wet footsteps.",nl:"Ze vroegen me naar de keuken. Twee uur. De natte voetstappen."},
+{e:4,f:"Dan",c:"dan",t:"10:31",d:2300,en:"I told them. Long hair. Went straight up. Then they asked which door the stairs reach first.",nl:"Heb ik verteld. Lang haar. Meteen naar boven. Toen vroegen ze welke deur je boven als eerste tegenkomt."},
+{e:4,f:"Dan",c:"dan",t:"10:31",d:1800,en:"The attic stairs are right there, Jesse. First door.",nl:"De zoldertrap is daar meteen, Jesse. Eerste deur."},
+{e:4,c:"dan",t:"10:32",k:"choice",ch:[{en:"Rosa's room.",nl:"Rosa's kamer."},{en:"Don't say that to anyone else yet.",nl:"Zeg dat nog tegen niemand anders."}]},
+{e:4,f:"Dan",c:"dan",t:"10:33",d:1300,en:"I didn't. I'm saying it to you.",nl:"Doe ik niet. Ik zeg het tegen jou."},
+{e:4,f:"Ilse",c:"ilse",t:"11:15",d:2200,en:"Hi, is this Jesse? I got your number from Mara's sister. I'm Ilse, Mara's co-founder.",nl:"Hoi, is dit Jesse? Ik heb je nummer van Mara's zus. Ik ben Ilse, Mara's compagnon."},
+{e:4,f:"Ilse",c:"ilse",t:"11:15",d:1500,en:"I'm so sorry. I can't believe I'm typing this.",nl:"Het spijt me zo. Ik kan niet geloven dat ik dit typ."},
+{e:4,f:"Ilse",c:"ilse",t:"11:16",d:2400,en:"Mara was going to call me Sunday evening. About a fraud report. Did she say anything to you?",nl:"Mara zou me zondagavond bellen. Over een fraudemelding. Heeft ze jou iets gezegd?"},
+{e:4,c:"ilse",t:"11:17",k:"choice",ch:[{en:"Nothing. What fraud?",nl:"Niks. Welke fraude?"},{en:"Who gave you my number exactly?",nl:"Wie gaf je mijn nummer precies?"}]},
+{e:4,f:"Ilse",c:"ilse",t:"11:18",d:2600,en:"Rosa. She called me this morning to say Mara had passed. Then she asked if Mara had sent me anything. Documents.",nl:"Rosa. Ze belde vanochtend om te zeggen dat Mara er niet meer is. Toen vroeg ze of Mara me iets gestuurd had. Documenten."},
+{e:4,f:"Ilse",c:"ilse",t:"11:18",d:1400,en:"She hadn't. But she was going to.",nl:"Dat had ze niet. Maar ze ging het wel doen."},
+{e:4,f:"Rosa",c:"rosa",t:"11:50",d:3600,k:"voice",dur:"0:44",en:"Jess. Pim's shown you the photo, hasn't he. … Yes. I was there at eight. I sat in that car for three hours. I rehearsed what I'd say to her. I couldn't do it. I went in when I heard you'd all gone to the fire and I went to bed. That's the whole truth. I'm not proud of any of it.",nl:"Jess. Pim heeft je de foto laten zien, hè. … Ja. Ik was er om acht uur. Ik heb drie uur in die auto gezeten. Ik oefende wat ik tegen haar zou zeggen. Het lukte niet. Ik ging naar binnen toen ik hoorde dat jullie bij het vuur zaten en ik ging naar bed. Dat is de hele waarheid. Ik ben er niet trots op."},
+{e:4,c:"rosa",t:"11:51",k:"choice",ch:[{en:"Why not say that yesterday?",nl:"Waarom zei je dat gisteren niet?"},{en:"Three hours. And you never came to the fire?",nl:"Drie uur. En je kwam niet naar het vuur?"}]},
+{e:4,f:"Rosa",c:"rosa",t:"11:52",d:2300,k:"voice",dur:"0:09",en:"Because 'I sat in my car for three hours' sounds exactly like what it sounds like.",nl:"Omdat 'ik heb drie uur in mijn auto gezeten' precies klinkt zoals het klinkt."},
+{e:4,f:"Rosa",c:"rosa",t:"11:53",d:2400,k:"voice",dur:"0:15",en:"I've told Pim he can send it. I'd rather they hear it from the photo than from Dan.",nl:"Ik heb Pim gezegd dat hij het mag sturen. Liever van de foto dan van Dan."},
+{e:4,f:"Pim",c:"grp",t:"12:05",d:1800,en:"I've sent the police the parking footage. Rosa knows. That's all I'll say.",nl:"Ik heb de politie de parkeerbeelden gestuurd. Rosa weet het. Meer zeg ik niet."},
+{e:4,f:"Dan",c:"grp",t:"12:06",d:900,en:"What footage.",nl:"Welke beelden."},
+{e:4,f:"Fleur",c:"grp",t:"12:06",d:700,en:"pim",nl:"pim"},
+{e:4,f:"Rosa",c:"grp",t:"12:08",d:2600,k:"voice",dur:"0:19",en:"My car was here at eight on Saturday. I sat in it. I didn't come in until late. I've told the police. Now you all know.",nl:"Mijn auto stond hier zaterdag om acht uur. Ik zat erin. Ik kwam pas laat binnen. Ik heb het de politie verteld. Nu weten jullie het ook."},
+{e:4,f:"Dan",c:"grp",t:"12:09",d:1700,en:"Three hours in a car. Forty metres from your sister.",nl:"Drie uur in een auto. Veertig meter van je zus."},
+{e:4,f:"Dan",c:"grp",t:"12:09",d:1200,en:"While we were drinking with her.",nl:"Terwijl wij met haar zaten te drinken."},
+{e:4,f:"Rosa",c:"grp",t:"12:10",d:2000,k:"voice",dur:"0:06",en:"Yes, Dan. While you were shouting at her.",nl:"Ja, Dan. Terwijl jij tegen haar schreeuwde."},
+{e:4,f:"Pim",c:"grp",t:"12:10",d:1100,en:"Enough. Both of you.",nl:"Genoeg. Allebei."},
+{e:4,f:"Island News",c:"news",t:"13:30",d:1500,k:"news",en:"De Koog: police appeal for anyone on the dune path between midnight and 02:00 on Saturday night.",nl:"De Koog: politie zoekt mensen die zaterdagnacht tussen 0.00 en 2.00 uur op het duinpad waren."},
+{e:4,f:"Fleur",c:"fleur",t:"14:15",d:1900,en:"jess. dan thinks its rosa now. yesterday it was me. tomorrow its u",nl:"jess. dan denkt nu dat het rosa is. gisteren was ik het. morgen ben jij het"},
+{e:4,f:"Fleur",c:"fleur",t:"14:15",d:1800,en:"u were the last one with her. he said that out loud. in the kitchen",nl:"jij was het laatst bij haar. dat zei hij hardop. in de keuken"},
+{e:4,c:"fleur",t:"14:16",k:"choice",ch:[{en:"Let him. I've got nothing to hide.",nl:"Laat hem. Ik heb niks te verbergen."},{en:"What exactly did he say?",nl:"Wat zei hij precies?"}]},
+{e:4,f:"Fleur",c:"fleur",t:"14:17",d:1800,en:"that u 'went in at one' and nobody saw u after",nl:"dat jij 'om één uur naar binnen ging' en niemand je daarna zag"},
+{e:4,f:"Fleur",c:"fleur",t:"14:17",d:1600,en:"i saw u. ur light was on. im saying that if they ask",nl:"ik zag je. je licht was aan. dat zeg ik als ze het vragen"},
+{e:4,f:"Dan",c:"dan",t:"16:40",d:1500,en:"Mara's car. Did anyone check Mara's car.",nl:"Mara's auto. Heeft iemand in Mara's auto gekeken."},
+{e:4,f:"Dan",c:"dan",t:"16:40",d:1200,en:"Keys were in her jacket. I'm going.",nl:"Sleutels zaten in haar jas. Ik ga."},
+{e:4,c:"dan",t:"16:41",k:"choice",ch:[{en:"Don't. That's the police's job.",nl:"Niet doen. Dat is werk voor de politie."},{en:"Take photos of everything.",nl:"Maak overal foto's van."}]},
+{e:4,f:"Dan",c:"dan",t:"16:52",d:3200,en:"Glove box. A letter from the bank. Addressed to Mara. Opened.",nl:"Dashboardkastje. Een brief van de bank. Aan Mara. Opengemaakt."},
+{e:4,f:"Dan",c:"dan",t:"16:53",d:2400,en:"'Re: unauthorised transfer, €38,000, estate account.' Dated Thursday.",nl:"'Betreft: ongeautoriseerde overboeking, € 38.000, nalatenschapsrekening.' Gedateerd donderdag."},
+{e:4,f:"Dan",c:"dan",t:"16:53",d:1400,en:"Estate account. Their mother's.",nl:"Nalatenschapsrekening. Van hun moeder."},
+{e:4,f:"Dan",c:"dan",t:"16:54",d:2000,en:"Jesse. Who else has access to a dead woman's account.",nl:"Jesse. Wie heeft er nog meer toegang tot de rekening van een dode vrouw."},
+{e:4,f:"Ilse",c:"ilse",t:"18:35",d:2200,en:"Jesse, I found Mara's draft email to me. Saturday 17:10. Never sent.",nl:"Jesse, ik heb Mara's conceptmail aan mij gevonden. Zaterdag 17:10. Nooit verzonden."},
+{e:4,f:"Ilse",c:"ilse",t:"18:36",d:3000,en:"'Someone in this house has been taking from me for months. I'm going to say it to her face tomorrow. Then the bank.'",nl:"'Iemand in dit huis steelt al maanden van me. Morgen zeg ik het haar in haar gezicht. Daarna de bank.'"},
+{e:4,f:"Ilse",c:"ilse",t:"18:36",d:2600,en:"'Her', Jesse. She wrote 'her'.",nl:"'Haar', Jesse. Ze schreef 'haar'."},
+
+/* ===== EPISODE 5 ===== */
+{e:5,c:"ilse",k:"day",en:"Monday · evening",nl:"Maandag · avond"},
+{e:5,c:"ilse",t:"19:02",k:"choice",ch:[{en:"Send that to the police. Tonight.",nl:"Stuur dat naar de politie. Vanavond."},{en:"Don't forward it to anyone else yet.",nl:"Stuur het nog naar niemand anders."}]},
+{e:5,f:"Ilse",c:"ilse",t:"19:03",d:2200,en:"I already have. They asked me not to contact the house. I'm telling you anyway.",nl:"Al gedaan. Ze vroegen me geen contact op te nemen met het huis. Ik zeg het je toch."},
+{e:5,f:"Ilse",c:"ilse",t:"19:03",d:1500,en:"Be careful who you show things to.",nl:"Kijk uit aan wie je dingen laat zien."},
+{e:5,f:"Pim",c:"grp",t:"19:30",d:2600,en:"Detective's back. She's asked Rosa to come to the station in Den Burg. Not here. Rosa's getting her coat.",nl:"De rechercheur is terug. Ze heeft Rosa gevraagd mee te komen naar het bureau in Den Burg. Niet hier. Rosa pakt haar jas."},
+{e:5,f:"Fleur",c:"grp",t:"19:30",d:900,en:"the station??",nl:"het bureau??"},
+{e:5,f:"Dan",c:"grp",t:"19:31",d:1100,en:"The glove box.",nl:"Het dashboardkastje."},
+{e:5,f:"Pim",c:"grp",t:"19:31",d:900,en:"Dan. Not now.",nl:"Dan. Niet nu."},
+{e:5,f:"Rosa",c:"rosa",t:"19:40",d:3200,k:"voice",dur:"0:26",en:"Jess. They're driving me to Den Burg. I'm not under arrest, they said that twice, which is how I know what it means. Whatever Dan found, I'm going to tell you myself tonight. All of it. Wait for me.",nl:"Jess. Ze rijden me naar Den Burg. Ik ben niet aangehouden, zeiden ze twee keer, en daardoor weet ik wat het betekent. Wat Dan ook gevonden heeft, ik vertel het je vanavond zelf. Alles. Wacht op me."},
+{e:5,f:"Dan",c:"dan",t:"20:15",d:1400,en:"Pim says the police have Mara's phone open.",nl:"Pim zegt dat de politie Mara's telefoon open heeft."},
+{e:5,f:"Pim",c:"pim",t:"20:20",d:2200,en:"Jesse. They showed me one message to confirm a date. Mara to Rosa, Friday 22:14.",nl:"Jesse. Ze lieten me één bericht zien om een datum te bevestigen. Mara aan Rosa, vrijdag 22:14."},
+{e:5,f:"Pim",c:"pim",t:"20:21",d:3000,en:"'I know about the 38k. The bank says fraud. Mum's signature. We talk Sunday or I go to them Monday.'",nl:"'Ik weet van de 38k. De bank zegt fraude. Mams handtekening. Zondag praten we of ik ga maandag naar ze toe.'"},
+{e:5,f:"Pim",c:"pim",t:"20:21",d:1800,en:"Monday. Today. She never got to go.",nl:"Maandag. Vandaag. Ze is nooit gegaan."},
+{e:5,c:"pim",t:"20:22",k:"choice",ch:[{en:"Rosa knew the deadline.",nl:"Rosa kende de deadline."},{en:"This doesn't prove she went to the beach.",nl:"Dit bewijst niet dat ze naar het strand ging."}]},
+{e:5,f:"Pim",c:"pim",t:"20:23",d:2000,en:"No. It proves she had until Sunday night. That's all I keep thinking.",nl:"Nee. Het bewijst dat ze tot zondagnacht had. Daar blijf ik aan denken."},
+{e:5,f:"Fleur",c:"fleur",t:"20:40",d:1700,en:"jess rosa called ilse this morning asking about DOCUMENTS",nl:"jess rosa belde ilse vanochtend om naar DOCUMENTEN te vragen"},
+{e:5,f:"Fleur",c:"fleur",t:"20:40",d:1200,en:"ilse just told me. she's scared",nl:"ilse zei het me net. ze is bang"},
+{e:5,f:"Fleur",c:"fleur",t:"20:41",d:2200,en:"rosa was cleaning up. before the body was cold. sorry. sorry. but she was",nl:"rosa was aan het opruimen. voor het lichaam koud was. sorry. sorry. maar zo is het"},
+{e:5,c:"fleur",t:"20:42",k:"choice",ch:[{en:"Or she was a sister trying to understand.",nl:"Of ze was een zus die het wilde begrijpen."},{en:"I know. I saw it too.",nl:"Weet ik. Ik zag het ook."}]},
+{e:5,f:"Fleur",c:"fleur",t:"20:43",d:1800,en:"u always give people the nice version. mara did that too",nl:"jij geeft mensen altijd de lieve versie. mara ook"},
+{e:5,f:"Rosa",c:"grp",t:"22:31",d:2800,en:"I'm back. I'm typing because I can't say it out loud.",nl:"Ik ben terug. Ik typ het, want hardop lukt niet."},
+{e:5,f:"Rosa",c:"grp",t:"22:32",d:3600,en:"Mum died in March. Mara and I share the estate account. In June I moved 38,000 out of it. For my flat. I was going to put it back.",nl:"Mam is in maart overleden. Mara en ik delen de erfenisrekening. In juni heb ik er 38.000 afgehaald. Voor mijn flat. Ik zou het terugstorten."},
+{e:5,f:"Rosa",c:"grp",t:"22:33",d:2600,en:"Mara found out on Friday. The bank wrote to her. She texted me: we talk Sunday, in person.",nl:"Mara kwam er vrijdag achter. De bank schreef haar. Ze appte me: zondag praten we, in het echt."},
+{e:5,f:"Rosa",c:"grp",t:"22:33",d:1600,en:"That's why I came. Not for the weekend. For that.",nl:"Daarom kwam ik. Niet voor het weekend. Daarvoor."},
+{e:5,f:"Rosa",c:"grp",t:"22:34",d:2800,en:"I signed mum's name on the form. There. Now you've heard it from me and not from Dan's glove box.",nl:"Ik heb mams naam op het formulier gezet. Zo. Nu hebben jullie het van mij en niet uit Dans dashboardkastje."},
+{e:5,f:"Dan",c:"grp",t:"22:35",d:1200,en:"Mum's name.",nl:"Mams naam."},
+{e:5,f:"Fleur",c:"grp",t:"22:35",d:800,en:"rosa",nl:"rosa"},
+{e:5,f:"Pim",c:"grp",t:"22:35",d:1400,en:"Rosa. Thank you. I mean that.",nl:"Rosa. Dank je. Ik meen het."},
+{e:5,f:"Rosa",c:"grp",t:"22:36",d:2800,en:"And before anyone types it: I did not go to the beach. I sat in a car, then I lay in a bed. That's my whole Saturday.",nl:"En voordat iemand het typt: ik ben niet naar het strand gegaan. Ik zat in een auto, daarna lag ik in een bed. Dat is mijn hele zaterdag."},
+{e:5,f:"Rosa",c:"grp",t:"22:37",d:3000,en:"Fleur was outside at one. Pim deletes messages. Dan was in the kitchen at two. Everyone in this house was awake.",nl:"Fleur was om één uur buiten. Pim verwijdert berichten. Dan stond om twee uur in de keuken. Iedereen in dit huis was wakker."},
+{e:5,f:"Rosa",c:"grp",t:"22:37",d:1500,en:"Except Jesse. Apparently.",nl:"Behalve Jesse. Blijkbaar."},
+{e:5,f:"Dan",c:"grp",t:"22:38",d:900,en:"Don't.",nl:"Niet doen."},
+{e:5,f:"Dan",c:"dan",t:"22:40",d:1500,en:"She just put you on the list. Did you see that.",nl:"Ze zette jou net op de lijst. Zag je dat."},
+{e:5,f:"Dan",c:"dan",t:"22:40",d:1700,en:"Jesse. I'm not asking. But where were you at one.",nl:"Jesse. Ik vraag het niet. Maar waar was je om één uur."},
+{e:5,c:"dan",t:"22:41",k:"choice",ch:[{en:"In bed. Phone on silent. I wish I hadn't been.",nl:"In bed. Telefoon op stil. Was ik maar niet."},{en:"Are you seriously asking me that.",nl:"Vraag je me dat nu serieus."}]},
+{e:5,f:"Dan",c:"dan",t:"22:42",d:1300,en:"Okay. Okay. Sorry.",nl:"Oké. Oké. Sorry."},
+{e:5,f:"Dan",c:"dan",t:"22:42",d:2000,en:"Everyone keeps saying 'in bed'. Mara's the only one we know wasn't.",nl:"Iedereen zegt steeds 'in bed'. Mara is de enige van wie we weten dat ze het niet was."},
+{e:5,f:"Rosa",c:"rosa",t:"23:05",d:3600,k:"voice",dur:"0:31",en:"Jess. I'm sorry for that line about you. Dan had me cornered and I swung at the nearest person. … I asked Ilse about documents because I wanted to know how much Mara had already sent out. That's not cleaning up. That's being terrified. … You're the only one I haven't lied to. Please remember that tomorrow.",nl:"Jess. Sorry voor die zin over jou. Dan dreef me in een hoek en ik sloeg naar de dichtstbijzijnde. … Ik vroeg Ilse naar documenten omdat ik wilde weten hoeveel Mara al had verstuurd. Dat is geen opruimen. Dat is doodsbang zijn. … Jij bent de enige tegen wie ik niet gelogen heb. Onthoud dat morgen alsjeblieft."},
+{e:5,c:"rosa",t:"23:06",k:"choice",ch:[{en:"I'll remember.",nl:"Ik onthoud het."},{en:"You lied to me about the boat.",nl:"Je hebt tegen mij gelogen over de boot."}]},
+{e:5,f:"Rosa",c:"rosa",t:"23:07",d:2000,k:"voice",dur:"0:05",en:"Yes. Once. Goodnight, Jess.",nl:"Ja. Eén keer. Welterusten, Jess."},
+{e:5,f:"Fleur",c:"fleur",t:"23:30",d:1400,en:"cant sleep. thinking about ur phone",nl:"kan niet slapen. denk aan je telefoon"},
+{e:5,f:"Fleur",c:"fleur",t:"23:30",d:2000,en:"mara ALWAYS sent u voice memos when she was upset. always. since uni",nl:"mara stuurde je ALTIJD spraakberichten als ze overstuur was. altijd. sinds de studie"},
+{e:5,f:"Fleur",c:"fleur",t:"23:31",d:1300,en:"have u actually looked",nl:"heb je eigenlijk wel gekeken"},
+{e:5,c:"fleur",t:"23:31",k:"choice",ch:[{en:"I looked. Nothing since the fire.",nl:"Ik heb gekeken. Niks sinds het vuur."},{en:"My phone was on silent all night.",nl:"Mijn telefoon stond de hele nacht op stil."}]},
+{e:5,f:"Fleur",c:"fleur",t:"23:32",d:1600,en:"look again. properly. scroll up",nl:"kijk nog eens. goed. scroll omhoog"},
+{e:5,c:"mara",t:"23:36",k:"choice",ch:[{en:"I keep reading our chat.",nl:"Ik blijf onze chat lezen."},{en:"I miss you already.",nl:"Ik mis je nu al."}]},
+{e:5,c:"mara",k:"sys",d:1800,en:"↑ Older messages",nl:"↑ Oudere berichten"},
+{e:5,f:"Mara",c:"mara",t:"Sat 18:30",d:1200,en:"Jess!! bring the marshmallows you absolute hero 🔥",nl:"Jess!! neem de marshmallows mee held dat je bent 🔥"},
+{e:5,f:"Mara",c:"mara",t:"Sat 23:50",d:1600,en:"where'd you go?? come back to the fire",nl:"waar ben je?? kom terug naar het vuur"},
+{e:5,f:"Mara",c:"mara",t:"Sat 01:09",d:3600,k:"voice",dur:"0:38",np:true},
+{e:5,c:"mara",k:"sys",d:2400,en:"Received Saturday 01:09 · Your phone was on silent",nl:"Ontvangen zaterdag 01:09 · Je telefoon stond op stil"},
+
+/* ===== EPISODE 6 ===== */
+{e:6,c:"mara",k:"day",en:"Monday · 23:41",nl:"Maandag · 23:41"},
+{e:6,c:"mara",k:"sys",d:800,en:"▶ Playing",nl:"▶ Afspelen"},
+{e:6,f:"Mara",c:"mara",t:"Sat 01:09",d:4200,k:"voice",dur:"0:38",en:"Jess? Are you awake? It's— [wind] —she's here. She knows I saw the— [wind] —account. I'm going down to the beach, I need to think. Don't let her— [wind] —If she comes down the stairs, Jess, don't— [end]",nl:"Jess? Ben je wakker? Het is— [wind] —ze is hier. Ze weet dat ik de— [wind] —rekening heb gezien. Ik ga naar het strand, ik moet nadenken. Laat haar niet— [wind] —Als ze de trap afkomt, Jess, niet— [einde]"},
+{e:6,c:"mara",t:"23:44",k:"choice",ch:[{en:"I'm so sorry. I'm so sorry I didn't hear it.",nl:"Het spijt me zo. Het spijt me zo dat ik het niet gehoord heb."},{en:"I'm going to find out who she is.",nl:"Ik ga uitzoeken wie ze is."}]},
+{e:6,f:"me",c:"dan",t:"23:50",k:"voice",fw:true,dur:"0:38",en:"Mara sent me this at 01:09. I never heard it. Listen.",nl:"Mara stuurde me dit om 01:09. Ik heb het nooit gehoord. Luister."},
+{e:6,f:"Dan",c:"dan",t:"23:53",d:2600,en:"Play it again.",nl:"Nog een keer."},
+{e:6,f:"Dan",c:"dan",t:"23:55",d:2400,en:"'She's here.' 'She knows I saw the account.'",nl:"'Ze is hier.' 'Ze weet dat ik de rekening heb gezien.'"},
+{e:6,f:"Dan",c:"dan",t:"23:55",d:1600,en:"The ACCOUNT. Jesse. That's Rosa's account.",nl:"De REKENING. Jesse. Dat is Rosa's rekening."},
+{e:6,f:"Dan",c:"dan",t:"23:56",d:1800,en:"'Don't let her—'. She was running from her.",nl:"'Laat haar niet—'. Ze liep voor haar weg."},
+{e:6,c:"dan",t:"23:57",k:"choice",ch:[{en:"Or from Fleur. 'She' is two people.",nl:"Of voor Fleur. 'Ze' zijn twee mensen."},{en:"Don't send this to anyone yet.",nl:"Stuur dit nog naar niemand."}]},
+{e:6,f:"Dan",c:"dan",t:"23:58",d:1900,en:"Too late. Fleur has it. She deserves to hear it.",nl:"Te laat. Fleur heeft het. Ze verdient het om het te horen."},
+{e:6,c:"fleur",k:"day",en:"Tuesday",nl:"Dinsdag"},
+{e:6,f:"Fleur",c:"fleur",t:"07:30",d:1500,en:"dan sent me the memo. jess.",nl:"dan heeft me het bericht gestuurd. jess."},
+{e:6,f:"Fleur",c:"fleur",t:"07:30",d:1400,en:"'she' could be me. i know. i KNOW.",nl:"'ze' kan ik zijn. weet ik. WEET IK."},
+{e:6,f:"Fleur",c:"fleur",t:"07:31",d:2600,en:"but ive got the northwave log. 00:52 to 01:31. on the deck. i was literally on a call while she was walking",nl:"maar ik heb de northwave-log. 00:52 tot 01:31. op het terras. ik zat letterlijk te bellen terwijl zij liep"},
+{e:6,f:"Fleur",c:"fleur",t:"07:31",d:1500,en:"and i dont know anything about an account. rosa does",nl:"en ik weet niks van een rekening. rosa wel"},
+{e:6,f:"Ilse",c:"ilse",t:"07:50",d:2200,en:"Jesse, Dan told me there's a voice message. Please send it to me too. I'll have it transcribed properly.",nl:"Jesse, Dan vertelde dat er een spraakbericht is. Stuur het mij ook. Ik laat het netjes uitschrijven."},
+{e:6,c:"ilse",t:"07:51",k:"choice",ch:[{en:"No. It goes to the police, not around.",nl:"Nee. Het gaat naar de politie, niet rond."},{en:"I'll think about it.",nl:"Ik denk erover na."}]},
+{e:6,f:"Ilse",c:"ilse",t:"07:52",d:2600,en:"Understood. For what it's worth: 'the account' is the only thing in Mara's life that was about one person.",nl:"Begrepen. Voor wat het waard is: 'de rekening' is het enige in Mara's leven dat over één persoon ging."},
+{e:6,f:"Pim",c:"grp",t:"08:10",d:1800,en:"Police are back at nine. They want to go through everyone's phones with us. One at a time.",nl:"De politie is er om negen uur weer. Ze willen met ons door ieders telefoon. Eén voor één."},
+{e:6,f:"Pim",c:"grp",t:"08:11",d:1400,en:"Rosa's already downstairs. She hasn't slept.",nl:"Rosa is al beneden. Ze heeft niet geslapen."},
+{e:6,f:"Rosa",c:"rosa",t:"08:30",d:3400,k:"voice",dur:"0:31",en:"Dan says there's a memo. From her. To you. … Jess. The police will take thirty-eight seconds of wind and build me a whole night out of it. 'She.' 'Account.' You know what they'll hear. … I'm asking you one thing. Delete it. Let her last words stay hers. Please.",nl:"Dan zegt dat er een bericht is. Van haar. Aan jou. … Jess. De politie maakt van achtendertig seconden wind een hele nacht. 'Ze.' 'Rekening.' Je weet wat ze gaan horen. … Ik vraag je één ding. Verwijder het. Laat haar laatste woorden van haar blijven. Alsjeblieft."},
+{e:6,f:"Rosa",c:"rosa",t:"08:33",d:2800,k:"voice",dur:"0:18",en:"You don't owe me anything. I know that. But you owe her something, and it isn't a recording of wind in a police file. It's her voice. Keep it hers.",nl:"Je bent mij niks schuldig. Weet ik. Maar haar ben je iets schuldig, en dat is geen opname van wind in een politiedossier. Het is haar stem. Hou die van haar."},
+{e:6,f:"Fleur",c:"fleur",t:"08:40",d:1200,en:"dont delete anything",nl:"verwijder niks"},
+{e:6,f:"Fleur",c:"fleur",t:"08:40",d:2000,en:"send it to me. my brother does audio for a living. he can pull the voice out of the wind",nl:"stuur het naar mij. mijn broer doet audio voor zijn werk. hij haalt de stem uit de wind"},
+{e:6,f:"Fleur",c:"fleur",t:"08:41",d:1500,en:"i know u have no reason to trust me right now",nl:"ik weet dat je nu geen reden hebt om mij te vertrouwen"},
+{e:6,f:"Fleur",c:"fleur",t:"08:41",d:2200,en:"but mara called ME on friday. not rosa. think about that",nl:"maar mara belde MIJ vrijdag. niet rosa. denk daar eens over na"},
+{e:6,f:"Dan",c:"dan",t:"08:50",d:2200,en:"Whatever you do, do it before nine. After nine it's evidence and they decide.",nl:"Wat je ook doet, doe het voor negen uur. Na negen uur is het bewijs en beslissen zij."},
+{e:6,f:"Pim",c:"grp",t:"09:05",d:1600,en:"They're here. Phones on the table in five minutes.",nl:"Ze zijn er. Over vijf minuten telefoons op tafel."},
+{e:6,f:"Rosa",c:"rosa",t:"09:08",d:2600,k:"voice",dur:"0:05",en:"Jess. Please.",nl:"Jess. Alsjeblieft."},
+{e:6,f:"Fleur",c:"fleur",t:"09:09",d:1300,en:"jess. clock",nl:"jess. de klok"},
+{e:6,c:"fleur",t:"09:11",k:"choice",key:true,ch:[{en:"Delete the memo. For Mara.",nl:"Verwijder het bericht. Voor Mara.",go:"b7",who:"Rosa",cm:"rosa",tx:{en:"It's done. I deleted it.",nl:"Gedaan. Ik heb het verwijderd."}},{en:"Send it to Fleur.",nl:"Stuur het naar Fleur.",go:"a7",who:"Fleur",cm:"fleur",tx:{en:"Here. Don't lose it.",nl:"Hier. Raak het niet kwijt."}}]},
+
+/* ===== EPISODE 7A — trusted Fleur ===== */
+{e:7,id:"a7",b:"a",c:"fleur",k:"day",en:"Tuesday · 09:13",nl:"Dinsdag · 09:13"},
+{e:7,b:"a",f:"me",c:"fleur",t:"09:13",k:"voice",fw:true,dur:"0:38",en:"Here. Don't lose it.",nl:"Hier. Raak het niet kwijt."},
+{e:7,b:"a",f:"Fleur",c:"fleur",t:"09:14",d:1300,en:"thank u. sending it to sam now. hold on",nl:"dank je. stuur het nu naar sam. hou vol"},
+{e:7,b:"a",f:"Pim",c:"grp",t:"09:40",d:1600,en:"They've done mine and Dan's. Rosa's next. She's asked for a glass of water three times.",nl:"Die van mij en Dan zijn gedaan. Rosa is nu. Ze heeft drie keer om een glas water gevraagd."},
+{e:7,b:"a",f:"Dan",c:"dan",t:"10:05",d:1300,en:"Rosa's been in there forty minutes.",nl:"Rosa zit er al veertig minuten."},
+{e:7,b:"a",f:"Fleur",c:"fleur",t:"11:48",d:2200,en:"sam's done. jess. listen to this.",nl:"sam is klaar. jess. luister hiernaar."},
+{e:7,b:"a",f:"Fleur",c:"fleur",t:"11:48",d:4500,k:"voice",fw:true,dur:"0:38",en:"Jess? Are you awake? It's Rosa. She's here. She knows I saw the account. I'm going down to the beach, I need to think. Don't let her follow me. If she comes down the stairs, Jess, don't let her—",nl:"Jess? Ben je wakker? Het is Rosa. Ze is hier. Ze weet dat ik de rekening heb gezien. Ik ga naar het strand, ik moet nadenken. Laat haar me niet volgen. Als ze de trap afkomt, Jess, laat haar niet—"},
+{e:7,b:"a",c:"fleur",t:"11:50",k:"choice",ch:[{en:"It's Rosa.",nl:"Het is Rosa."},{en:"Play it again. I need to be sure.",nl:"Nog een keer. Ik moet het zeker weten."}]},
+{e:7,b:"a",f:"Fleur",c:"fleur",t:"11:50",d:1200,en:"its rosa.",nl:"het is rosa."},
+{e:7,b:"a",f:"me",c:"dan",t:"11:52",k:"voice",fw:true,dur:"0:38",en:"Cleaned version. Listen to the first line.",nl:"Opgeschoonde versie. Luister naar de eerste zin."},
+{e:7,b:"a",f:"Dan",c:"dan",t:"11:53",d:2600,en:"'Don't let her follow me.'",nl:"'Laat haar me niet volgen.'"},
+{e:7,b:"a",f:"Dan",c:"dan",t:"11:53",d:1500,en:"She followed her.",nl:"Ze is haar gevolgd."},
+{e:7,b:"a",f:"Dan",c:"dan",t:"11:54",d:1800,en:"Jesse we tell the police NOW. Not the group.",nl:"Jesse we gaan NU naar de politie. Niet naar de groep."},
+{e:7,b:"a",f:"Fleur",c:"fleur",t:"11:55",d:2000,en:"sam says cleaned file + original go straight to the detective. im sending it. with the timestamps",nl:"sam zegt: schoon bestand + origineel direct naar de rechercheur. ik stuur het nu. met de tijdstempels"},
+{e:7,b:"a",f:"Pim",c:"grp",t:"12:30",d:1600,en:"Rosa's come out. Gone up to the attic. The detective wants to talk to you, Jesse. Kitchen.",nl:"Rosa is klaar. Naar zolder gegaan. De rechercheur wil jou spreken, Jesse. Keuken."},
+{e:7,b:"a",c:"grp",t:"12:31",k:"choice",ch:[{en:"Coming.",nl:"Ik kom."},{en:"Give me a minute.",nl:"Geef me een minuut."}]},
+{e:7,b:"a",f:"Rosa",c:"rosa",t:"12:34",d:3000,k:"voice",dur:"0:17",en:"Jess. What did you give them. … What did you give them.",nl:"Jess. Wat heb je ze gegeven. … Wat heb je ze gegeven."},
+{e:7,b:"a",c:"rosa",t:"12:35",k:"choice",ch:[{en:"Her last words.",nl:"Haar laatste woorden."},{en:"You know what.",nl:"Dat weet je."}]},
+{e:7,b:"a",f:"Rosa",c:"rosa",t:"12:40",d:3200,k:"voice",dur:"0:03",en:"[silence]",nl:"[stilte]"},
+{e:7,b:"a",f:"Rosa",c:"rosa",t:"12:51",d:4200,k:"voice",dur:"0:52",en:"She was going to take it to the bank. Fraud, she said. Mum's signature. I only wanted her to wait. I went down after her to make her wait. She wouldn't stop walking. She said 'you're not my sister anymore' and turned on the stairs and I— … I reached for her sleeve, Jess. I reached for her sleeve.",nl:"Ze zou ermee naar de bank gaan. Fraude, zei ze. Mams handtekening. Ik wilde alleen dat ze wachtte. Ik ging haar achterna om haar te laten wachten. Ze bleef doorlopen. Ze zei 'je bent mijn zus niet meer' en draaide zich om op de trap en ik— … Ik greep naar haar mouw, Jess. Ik greep naar haar mouw."},
+{e:7,b:"a",f:"Rosa",c:"rosa",t:"12:53",d:1200,k:"call"},
+{e:7,b:"a",f:"Rosa",c:"rosa",t:"12:53",d:1200,k:"call"},
+{e:7,b:"a",f:"Pim",c:"grp",t:"13:10",d:1700,en:"Where's Rosa? The attic's empty. Her car's gone.",nl:"Waar is Rosa? De zolder is leeg. Haar auto is weg."},
+{e:7,b:"a",f:"Dan",c:"grp",t:"13:11",d:800,en:"Jesse??",nl:"Jesse??"},
+{e:7,b:"a",c:"grp",t:"13:11",k:"choice",ch:[{en:"She's on the memo. It's her. I've given them everything.",nl:"Ze staat op het bericht. Zij is het. Ik heb ze alles gegeven."},{en:"Call the police. Now. I'll explain.",nl:"Bel de politie. Nu. Ik leg het uit."}]},
+{e:7,b:"a",f:"Fleur",c:"grp",t:"13:12",d:1000,en:"oh god",nl:"o god"},
+{e:7,b:"a",c:"grp",k:"sys",d:2400,en:"Rosa left the group",nl:"Rosa heeft de groep verlaten"},
+{e:7,b:"a",f:"Pim",c:"grp",t:"13:40",d:1500,en:"Police have called it in. The ferry's been told.",nl:"De politie heeft het doorgegeven. De boot is ingelicht."},
+{e:7,b:"a",f:"Island News",c:"news",t:"15:05",d:1800,k:"news",en:"Police stop woman (33) at Texel ferry in connection with dune stairs death.",nl:"Politie houdt vrouw (33) aan bij veerboot Texel in verband met dood bij duintrap."},
+{e:7,b:"a",f:"Ilse",c:"ilse",t:"15:20",d:2000,en:"I just saw the news. Thank you. She'd have hated the fuss. She'd have wanted the truth.",nl:"Ik zag net het nieuws. Dank je. Ze had de ophef verschrikkelijk gevonden. Ze had de waarheid gewild."},
+{e:7,b:"a",f:"Dan",c:"dan",t:"15:30",d:2000,en:"Thank you. For hearing her.",nl:"Dank je. Dat je haar gehoord hebt."},
+{e:7,b:"a",f:"Fleur",c:"fleur",t:"16:02",d:1500,en:"im going home tomorrow. northwave's off. all of it.",nl:"ik ga morgen naar huis. northwave gaat niet door. niks ervan."},
+{e:7,b:"a",f:"Fleur",c:"fleur",t:"16:02",d:1800,en:"come by sometime. we'll talk about her. the good stuff",nl:"kom een keer langs. dan praten we over haar. de goede dingen"},
+{e:7,b:"a",f:"Fleur",c:"fleur",t:"16:03",d:1200,en:"x",nl:"x"},
+{e:7,b:"a",c:"mara",t:"16:28",k:"choice",ch:[{en:"I heard you. Too late, but I heard you.",nl:"Ik heb je gehoord. Te laat, maar ik heb je gehoord."},{en:"I should have picked up.",nl:"Ik had moeten opnemen."}]},
+{e:7,b:"a",f:"me",c:"mara",t:"16:29",en:"I'm sorry, Mar.",nl:"Sorry, Mar."},
+{e:7,b:"a",c:"mara",k:"sys",d:2600,en:"Delivered",nl:"Afgeleverd",end:true},
+
+/* ===== EPISODE 7B — trusted Rosa ===== */
+{e:7,id:"b7",b:"b",c:"rosa",k:"day",en:"Tuesday · 09:13",nl:"Dinsdag · 09:13"},
+{e:7,b:"b",f:"me",c:"rosa",t:"09:13",en:"It's done. I deleted it.",nl:"Gedaan. Ik heb het verwijderd."},
+{e:7,b:"b",c:"mara",k:"sys",d:1200,en:"You deleted a voice message from Mara",nl:"Je hebt een spraakbericht van Mara verwijderd"},
+{e:7,b:"b",f:"Rosa",c:"rosa",t:"09:14",d:2200,k:"voice",dur:"0:06",en:"Thank you. Thank you, Jess. I won't forget this.",nl:"Dank je. Dank je, Jess. Dit vergeet ik niet."},
+{e:7,b:"b",f:"Fleur",c:"fleur",t:"09:30",d:1200,en:"did u send it",nl:"heb je het gestuurd"},
+{e:7,b:"b",c:"fleur",t:"09:31",k:"choice",ch:[{en:"No. It's gone.",nl:"Nee. Het is weg."},{en:"I did what Rosa asked.",nl:"Ik heb gedaan wat Rosa vroeg."}]},
+{e:7,b:"b",f:"Fleur",c:"fleur",t:"09:31",d:1400,en:"gone",nl:"weg"},
+{e:7,b:"b",f:"Fleur",c:"fleur",t:"09:31",d:1100,en:"jesse what did u do",nl:"jesse wat heb je gedaan"},
+{e:7,b:"b",f:"Fleur",c:"fleur",t:"09:32",d:1300,en:"WHAT DID U DO",nl:"WAT HEB JE GEDAAN"},
+{e:7,b:"b",f:"Dan",c:"dan",t:"10:15",d:1300,en:"Fleur says you deleted the memo.",nl:"Fleur zegt dat je het bericht hebt verwijderd."},
+{e:7,b:"b",f:"Dan",c:"dan",t:"10:15",d:1100,en:"Tell me that's a joke.",nl:"Zeg dat dat een grap is."},
+{e:7,b:"b",c:"dan",t:"10:16",k:"choice",ch:[{en:"Rosa asked. It was her sister.",nl:"Rosa vroeg het. Het was haar zus."},{en:"I know. I know.",nl:"Ik weet het. Ik weet het."}]},
+{e:7,b:"b",f:"Dan",c:"dan",t:"10:16",d:1500,en:"It was MARA'S voice. Not Rosa's.",nl:"Het was MARA'S stem. Niet die van Rosa."},
+{e:7,b:"b",f:"Pim",c:"grp",t:"12:40",d:1700,en:"Police have everyone's phones until this evening. They've asked about a voice memo. Jesse, they'll want you.",nl:"De politie houdt ieders telefoon tot vanavond. Ze vroegen naar een spraakbericht. Jesse, ze willen jou spreken."},
+{e:7,b:"b",f:"Rosa",c:"rosa",t:"12:45",d:2400,k:"voice",dur:"0:13",en:"If they ask, say the memo was wind. That's not a lie. It was.",nl:"Als ze het vragen, zeg dan dat het bericht wind was. Dat is geen leugen. Dat was het."},
+{e:7,b:"b",f:"Dan",c:"grp",t:"13:30",d:1800,en:"Rosa. Say it again for the group. Three hours in the car, then bed. And Mara walked to the beach alone.",nl:"Rosa. Zeg het nog eens voor de groep. Drie uur in de auto, toen bed. En Mara liep alleen naar het strand."},
+{e:7,b:"b",f:"Rosa",c:"grp",t:"13:33",d:2400,k:"voice",dur:"0:11",en:"I've told Jesse. I've told the police. I've told you. I'm not doing this in a group chat.",nl:"Ik heb het Jesse verteld. En de politie. En jullie. Ik ga dit niet in een groepsapp doen."},
+{e:7,b:"b",f:"Fleur",c:"grp",t:"13:35",d:2800,en:"jesse. she sat in her car for 3 hours and went to bed. mara went to the beach alone. and u deleted the only thing mara said",nl:"jesse. ze zat 3 uur in haar auto en ging naar bed. mara ging alleen naar het strand. en jij hebt het enige wat mara zei verwijderd"},
+{e:7,b:"b",f:"Fleur",c:"fleur",t:"13:36",d:1300,en:"im done. im going home tonight",nl:"ik ben er klaar mee. ik ga vanavond naar huis"},
+{e:7,b:"b",f:"Pim",c:"pim",t:"16:50",d:2400,en:"Jesse. They asked me about the memo. I said I'd never heard it. That's true. Was there one?",nl:"Jesse. Ze vroegen me naar het spraakbericht. Ik zei dat ik het nooit gehoord had. Dat is waar. Was er een?"},
+{e:7,b:"b",f:"Pim",c:"pim",t:"16:51",d:2200,en:"Dan says you deleted it. I'm not judging. I just need to know what we're in.",nl:"Dan zegt dat je het gewist hebt. Ik oordeel niet. Ik wil alleen weten waar we in zitten."},
+{e:7,b:"b",c:"pim",t:"16:52",k:"choice",ch:[{en:"There was one. It's gone. That's on me.",nl:"Er was er een. Hij is weg. Dat is mijn schuld."},{en:"It was thirty-eight seconds of wind, Pim.",nl:"Het was achtendertig seconden wind, Pim."}]},
+{e:7,b:"b",f:"Pim",c:"pim",t:"16:53",d:1600,en:"Okay. Lock your door tonight. I mean it this time.",nl:"Oké. Doe je deur vannacht op slot. Deze keer meen ik het."},
+{e:7,b:"b",f:"Dan",c:"dan",t:"17:02",d:1200,en:"Where's Rosa.",nl:"Waar is Rosa."},
+{e:7,b:"b",f:"Dan",c:"dan",t:"17:02",d:1300,en:"Jesse. Where. Is. Rosa.",nl:"Jesse. Waar. Is. Rosa."},
+{e:7,b:"b",f:"Rosa",c:"rosa",t:"21:30",d:3600,k:"voice",dur:"0:38",en:"Jess. I'm at the stairs. I came to say goodbye to her, properly, before they close everything off. I can't do it alone. Come. Just us. Don't tell the others, they'll make it ugly. Please. You're the only one who's been kind.",nl:"Jess. Ik sta bij de trap. Ik kwam afscheid van haar nemen, echt, voordat ze alles afzetten. Alleen lukt het niet. Kom. Alleen wij. Zeg het niet tegen de rest, die maken het lelijk. Alsjeblieft. Jij bent de enige die lief is geweest."},
+{e:7,b:"b",f:"Rosa",c:"rosa",t:"21:31",d:1500,k:"loc",en:"Dune stairs · De Koog",nl:"Duintrap · De Koog"},
+{e:7,b:"b",c:"rosa",t:"21:33",k:"choice",ch:[{en:"On my way.",nl:"Ik kom eraan."},{en:"Should I bring Dan?",nl:"Zal ik Dan meenemen?"}]},
+{e:7,b:"b",f:"Rosa",c:"rosa",t:"21:33",d:1900,k:"voice",dur:"0:04",en:"No. Just you.",nl:"Nee. Alleen jij."},
+{e:7,b:"b",c:"grp",k:"sys",d:1400,en:"You shared your live location with Texel House 🏠",nl:"Je deelt je livelocatie met Huisje Texel 🏠"},
+{e:7,b:"b",f:"Fleur",c:"fleur",t:"21:48",d:1300,en:"jesse where r u. ur bike's gone",nl:"jesse waar ben je. je fiets is weg"},
+{e:7,b:"b",f:"Fleur",c:"fleur",t:"21:48",d:1200,en:"dan says rosas car is gone too",nl:"dan zegt dat rosa's auto ook weg is"},
+{e:7,b:"b",f:"Fleur",c:"fleur",t:"21:49",d:900,en:"JESSE",nl:"JESSE"},
+{e:7,b:"b",f:"Dan",c:"dan",t:"21:50",d:2200,en:"'Monday or I go to them.' She was going to the bank yesterday. Rosa's known that since Friday.",nl:"'Maandag of ik ga naar ze toe.' Ze ging gisteren naar de bank. Rosa weet dat al sinds vrijdag."},
+{e:7,b:"b",f:"Dan",c:"dan",t:"21:50",d:1500,en:"And you're walking to her in the dark.",nl:"En jij loopt in het donker naar haar toe."},
+{e:7,b:"b",f:"Dan",c:"dan",t:"21:51",d:1000,en:"Jesse answer your phone",nl:"Jesse neem je telefoon op"},
+{e:7,b:"b",f:"Dan",c:"dan",t:"21:51",d:900,k:"call"},
+{e:7,b:"b",f:"Fleur",c:"fleur",t:"21:52",d:900,k:"call"},
+{e:7,b:"b",f:"Dan",c:"dan",t:"21:53",d:900,k:"call"},
+{e:7,b:"b",c:"rosa",t:"22:04",k:"choice",ch:[{en:"I'm at the top. Where are you?",nl:"Ik sta boven. Waar ben je?"},{en:"I'm here. I can't see you.",nl:"Ik ben er. Ik zie je niet."}]},
+{e:7,b:"b",f:"Rosa",c:"rosa",t:"22:07",d:5200,en:"Below you. Mind the third step, it's wet.",nl:"Onder je. Let op de derde tree, die is nat."},
+{e:7,b:"b",f:"Rosa",c:"rosa",t:"22:08",d:3000,en:"I'm coming up. Stay there.",nl:"Ik kom naar boven. Blijf daar.",end:true},
+
+/* ===== EPISODE 8A — a week later ===== */
+{e:8,id:"a8",b:"a",c:"grp",k:"day",en:"A week later · Monday",nl:"Een week later · maandag"},
+{e:8,b:"a",c:"grp",k:"sys",d:1500,en:"Pim changed the group name to “Mara 🕯”",nl:"Pim heeft de groepsnaam gewijzigd in “Mara 🕯”"},
+{e:8,b:"a",f:"Pim",c:"grp",t:"09:10",d:2800,en:"Service is at two. Crematorium Den Helder. Ilse's done the flowers. Rosa's lawyer has asked for ten minutes before. With us. Not her.",nl:"De dienst is om twee uur. Crematorium Den Helder. Ilse heeft de bloemen gedaan. Rosa's advocaat vraagt tien minuten vooraf. Met ons. Niet met haar."},
+{e:8,b:"a",f:"Dan",c:"grp",t:"09:12",d:1100,en:"Ten minutes for what.",nl:"Tien minuten waarvoor."},
+{e:8,b:"a",f:"Pim",c:"grp",t:"09:12",d:1900,en:"A letter. She wrote it in custody. He'll read it out if we agree.",nl:"Een brief. In voorarrest geschreven. Hij leest hem voor als wij dat goed vinden."},
+{e:8,b:"a",f:"Fleur",c:"grp",t:"09:13",d:1600,en:"i dont want to hear her voice. even on paper",nl:"ik wil haar stem niet horen. ook niet op papier"},
+{e:8,b:"a",f:"Dan",c:"grp",t:"09:14",d:1500,en:"I do. I want to hear what it costs her.",nl:"Ik wel. Ik wil horen wat het haar kost."},
+{e:8,b:"a",f:"Pim",c:"grp",t:"09:15",d:1500,en:"Jesse decides. He's the one she wrote to.",nl:"Jesse beslist. Hij is degene aan wie ze schreef."},
+{e:8,b:"a",c:"grp",t:"09:16",k:"choice",ch:[{en:"We hear it. Then we bury her sister.",nl:"We horen het aan. Daarna nemen we afscheid van haar zus."},{en:"Not today. Today is Mara's.",nl:"Niet vandaag. Vandaag is van Mara."}]},
+{e:8,b:"a",f:"Pim",c:"grp",t:"09:17",d:1300,en:"Okay. Two o'clock. Dark clothes, she'd have rolled her eyes.",nl:"Oké. Twee uur. Donkere kleren, ze had met haar ogen gerold."},
+{e:8,b:"a",f:"Pim",c:"pim",t:"13:40",d:2200,en:"The lawyer gave me this for you. Whatever we decided. I'm typing it over, the handwriting's bad.",nl:"De advocaat gaf me dit voor jou. Wat we ook besloten hebben. Ik typ het over, het handschrift is slecht."},
+{e:8,b:"a",f:"Pim",c:"pim",t:"13:41",d:3200,en:"'Jesse. I told you on the first morning that she wasn't alone out there. That part was true. I was the other voice.'",nl:"'Jesse. Ik zei je op de eerste ochtend dat ze daar niet alleen was. Dat was waar. Ik was de andere stem.'"},
+{e:8,b:"a",f:"Pim",c:"pim",t:"13:41",d:3600,en:"'I went down to make her wait one day. One day. She said I wasn't her sister anymore and turned on the wet step. I reached for her sleeve.'",nl:"'Ik ging naar beneden om haar één dag te laten wachten. Eén dag. Ze zei dat ik haar zus niet meer was en draaide zich om op de natte tree. Ik greep naar haar mouw.'"},
+{e:8,b:"a",f:"Pim",c:"pim",t:"13:42",d:3000,en:"'I had three hours in a car to find a better sentence than that. I never did. Rosa.'",nl:"'Ik had drie uur in een auto om een betere zin te vinden. Die heb ik nooit gevonden. Rosa.'"},
+{e:8,b:"a",c:"pim",t:"13:43",k:"choice",ch:[{en:"Keep it for the police.",nl:"Bewaar het voor de politie."},{en:"Burn it after today.",nl:"Verbrand het na vandaag."}]},
+{e:8,b:"a",f:"Pim",c:"pim",t:"13:44",d:2000,en:"It's a copy. The original's already evidence. She knew that when she wrote it.",nl:"Het is een kopie. Het origineel is al bewijs. Dat wist ze toen ze het schreef."},
+{e:8,b:"a",f:"Island News",c:"news",t:"14:05",d:1800,k:"news",en:"Woman (33) charged over sister's death at De Koog; prosecutor cites 'altered timeline'.",nl:"Vrouw (33) aangeklaagd voor dood zus bij De Koog; OM spreekt van 'aangepaste tijdlijn'."},
+{e:8,b:"a",f:"Ilse",c:"ilse",t:"16:30",d:2000,en:"Thank you for today. The music was right. She'd have hated the lilies.",nl:"Dank je voor vandaag. De muziek klopte. De lelies had ze verschrikkelijk gevonden."},
+{e:8,b:"a",f:"Ilse",c:"ilse",t:"16:31",d:3000,en:"The fraud report went in on Friday. In her name. The firm's hers now, on paper. I'll run it the way she'd have shouted at me to.",nl:"De fraudemelding is vrijdag ingediend. Op haar naam. Het bedrijf is nu van haar, op papier. Ik run het zoals zij me zou hebben toegeschreeuwd."},
+{e:8,b:"a",f:"Fleur",c:"fleur",t:"18:10",d:1800,en:"i told northwave to delete everything. in writing. cc'd ilse",nl:"ik heb northwave gezegd alles te wissen. schriftelijk. ilse in cc"},
+{e:8,b:"a",f:"Fleur",c:"fleur",t:"18:11",d:2400,en:"mara decided friday what to do with me. i'll never know what. so im deciding for her",nl:"mara besliste vrijdag wat ze met me ging doen. ik zal nooit weten wat. dus ik beslis het voor haar"},
+{e:8,b:"a",c:"fleur",t:"18:12",k:"choice",ch:[{en:"She'd have forgiven you. She was already halfway.",nl:"Ze zou je vergeven hebben. Ze was al halverwege."},{en:"She'd have made you earn it.",nl:"Ze zou het je hebben laten verdienen."}]},
+{e:8,b:"a",f:"Fleur",c:"fleur",t:"18:13",d:1300,en:"yeah. that one. x",nl:"ja. die. x"},
+{e:8,b:"a",f:"Dan",c:"dan",t:"21:00",d:2200,en:"I shouted at her the last night she was alive. I'll carry that.",nl:"Ik heb tegen haar geschreeuwd op haar laatste avond. Dat draag ik mee."},
+{e:8,b:"a",f:"Dan",c:"dan",t:"21:00",d:1800,en:"But you listened to her. Late. But you did.",nl:"Maar jij hebt naar haar geluisterd. Laat. Maar je hebt het gedaan."},
+{e:8,b:"a",f:"Dan",c:"dan",t:"21:02",d:2400,en:"Texel next year? Same house. I think she'd want us to not let it win.",nl:"Texel volgend jaar? Zelfde huis. Ik denk dat ze zou willen dat we het niet laten winnen."},
+{e:8,b:"a",c:"dan",t:"21:03",k:"choice",ch:[{en:"Same house. Different stairs.",nl:"Zelfde huis. Andere trap."},{en:"Ask me in spring.",nl:"Vraag het me in het voorjaar."}]},
+{e:8,b:"a",f:"Dan",c:"dan",t:"21:04",d:1100,en:"Deal.",nl:"Deal."},
+{e:8,b:"a",c:"rosa",k:"sys",d:1800,en:"This number is no longer in use",nl:"Dit nummer is niet meer in gebruik"},
+{e:8,b:"a",c:"mara",t:"23:40",k:"choice",ch:[{en:"Goodnight, Mar. Still talking to you, apparently.",nl:"Welterusten, Mar. Ik praat nog steeds tegen je, blijkbaar."},{en:"I played it one more time tonight. Just the first second. 'Jess?'",nl:"Ik heb het vanavond nog één keer afgespeeld. Alleen de eerste seconde. 'Jess?'"}]},
+{e:8,b:"a",c:"mara",k:"sys",d:2600,en:"Delivered",nl:"Afgeleverd",end:true},
+
+/* ===== EPISODE 8B — the morning after ===== */
+{e:8,id:"b8",b:"b",c:"rosa",k:"day",en:"Wednesday · 06:50",nl:"Woensdag · 06:50"},
+{e:8,b:"b",f:"Dan",c:"dan",t:"22:10",d:500,k:"call"},
+{e:8,b:"b",f:"Fleur",c:"fleur",t:"22:12",d:500,k:"call"},
+{e:8,b:"b",f:"Pim",c:"pim",t:"23:05",d:500,k:"call"},
+{e:8,b:"b",f:"Rosa",c:"rosa",t:"03:12",d:4200,k:"voice",dur:"0:38",en:"Jess. I don't know if you'll hear this. I didn't push you. I didn't push her. I reached for a sleeve both times and both times the step was wet. … I'll keep saying that. It's the only sentence I have. … Delete this one too.",nl:"Jess. Ik weet niet of je dit hoort. Ik heb jou niet geduwd. Ik heb haar niet geduwd. Ik greep beide keren naar een mouw en beide keren was de tree nat. … Dat blijf ik zeggen. Het is de enige zin die ik heb. … Wis deze ook maar."},
+{e:8,b:"b",f:"Dan",c:"dan",t:"06:52",d:1600,en:"You're awake. The nurse said your phone just lit up.",nl:"Je bent wakker. De zuster zei dat je telefoon net oplichtte."},
+{e:8,b:"b",f:"Dan",c:"dan",t:"06:52",d:1100,en:"Don't type. Just read.",nl:"Niet typen. Alleen lezen."},
+{e:8,b:"b",f:"Dan",c:"dan",t:"06:53",d:2600,en:"You shared your location with the group at 21:35 when you left. You probably didn't notice. I did.",nl:"Je deelde je locatie met de groep om 21:35 toen je wegging. Je had het vast niet door. Ik wel."},
+{e:8,b:"b",f:"Dan",c:"dan",t:"06:54",d:2200,en:"We got to the top of the stairs at 22:19. Fleur, me, Pim behind with a torch.",nl:"We stonden om 22:19 boven aan de trap. Fleur, ik, Pim erachter met een zaklamp."},
+{e:8,b:"b",f:"Dan",c:"dan",t:"06:55",d:2600,en:"You were on the fourth step down. Rosa was below you. She had your sleeve.",nl:"Jij stond op de vierde tree. Rosa stond onder je. Ze had je mouw vast."},
+{e:8,b:"b",f:"Dan",c:"dan",t:"06:55",d:2800,en:"I'll never know which way she was pulling. Neither will you. The police have decided for us.",nl:"Ik zal nooit weten welke kant ze op trok. Jij ook niet. De politie heeft voor ons beslist."},
+{e:8,b:"b",c:"dan",t:"06:57",k:"choice",ch:[{en:"She was pulling me down.",nl:"Ze trok me naar beneden."},{en:"I think she was holding on.",nl:"Ik denk dat ze me vasthield."}]},
+{e:8,b:"b",f:"Dan",c:"dan",t:"06:58",d:2800,en:"Say that to the detective. Not to me. I know what I saw and I'm not arguing with you from a hospital chair.",nl:"Zeg dat tegen de rechercheur. Niet tegen mij. Ik weet wat ik zag en ik ga niet vanaf een ziekenhuisstoel met je discussiëren."},
+{e:8,b:"b",f:"Dan",c:"dan",t:"06:59",d:2400,en:"Concussion, two ribs, a wrist. You fell three steps. Mara fell nineteen.",nl:"Hersenschudding, twee ribben, een pols. Jij viel drie treden. Mara negentien."},
+{e:8,b:"b",f:"Fleur",c:"fleur",t:"07:10",d:1300,en:"ur alive. ok. ok.",nl:"je leeft. ok. ok."},
+{e:8,b:"b",f:"Fleur",c:"fleur",t:"07:11",d:2200,en:"i screamed at u for an hour last night in my head. now im just going to say it once",nl:"ik heb gisteravond een uur in mijn hoofd tegen je geschreeuwd. nu zeg ik het één keer"},
+{e:8,b:"b",f:"Fleur",c:"fleur",t:"07:12",d:3000,en:"u deleted her voice and walked to her killer in the dark because she asked nicely",nl:"je hebt haar stem gewist en bent in het donker naar haar moordenaar gelopen omdat ze het lief vroeg"},
+{e:8,b:"b",c:"fleur",t:"07:13",k:"choice",ch:[{en:"I know.",nl:"Weet ik."},{en:"She was Mara's sister. I couldn't see past that.",nl:"Ze was Mara's zus. Daar kon ik niet doorheen kijken."}]},
+{e:8,b:"b",f:"Fleur",c:"fleur",t:"07:14",d:1900,en:"neither could mara. thats the whole story isnt it",nl:"mara ook niet. dat is het hele verhaal toch"},
+{e:8,b:"b",f:"Fleur",c:"fleur",t:"07:14",d:1300,en:"get better. then we talk. x",nl:"word beter. dan praten we. x"},
+{e:8,b:"b",f:"Pim",c:"grp",t:"08:30",d:3400,en:"Update for everyone, once. Rosa was taken off the 06:30 ferry at Den Helder. She's being held. Jesse's in hospital, awake, talking. I'm driving back to the house to lock it up.",nl:"Eén update voor iedereen. Rosa is bij Den Helder van de boot van 06:30 gehaald. Ze zit vast. Jesse ligt in het ziekenhuis, wakker, praat. Ik rij terug naar het huis om het af te sluiten."},
+{e:8,b:"b",f:"Pim",c:"grp",t:"08:31",d:1600,en:"The group stays. I'm not deleting it. It's hers.",nl:"De groep blijft. Ik verwijder hem niet. Hij is van haar."},
+{e:8,b:"b",f:"Island News",c:"news",t:"09:40",d:1800,k:"news",en:"Woman (33) detained at Texel ferry after second incident at De Koog dune stairs.",nl:"Vrouw (33) aangehouden bij veerboot Texel na tweede incident bij duintrap De Koog."},
+{e:8,b:"b",f:"Ilse",c:"ilse",t:"10:15",d:3000,en:"Jesse. The detective says the memo's gone, but there's a 38-second gap in your cloud backup log at 01:09 on Saturday. Gaps are evidence too, she said.",nl:"Jesse. De rechercheur zegt dat het spraakbericht weg is, maar dat er een gat van 38 seconden in je cloudback-uplog staat om 01:09 zaterdag. Gaten zijn ook bewijs, zei ze."},
+{e:8,b:"b",f:"Ilse",c:"ilse",t:"10:16",d:2200,en:"And Dan recorded Rosa's voice messages to him. All of them. Including last night's.",nl:"En Dan heeft Rosa's spraakberichten aan hem opgenomen. Allemaal. Ook die van gisteravond."},
+{e:8,b:"b",c:"ilse",t:"10:17",k:"choice",ch:[{en:"Good.",nl:"Goed."},{en:"I still wish I'd kept it.",nl:"Ik wou nog steeds dat ik het bewaard had."}]},
+{e:8,b:"b",f:"Ilse",c:"ilse",t:"10:17",d:1600,en:"So does she. That's the point.",nl:"Zij ook. Dat is precies het punt."},
+{e:8,b:"b",c:"rosa",t:"10:20",k:"choice",ch:[{en:"I'm keeping this one.",nl:"Deze bewaar ik."},{en:"You don't get a reply.",nl:"Je krijgt geen antwoord."}]},
+{e:8,b:"b",c:"rosa",k:"sys",d:2000,en:"Not delivered",nl:"Niet afgeleverd"},
+{e:8,b:"b",c:"mara",t:"11:00",k:"choice",ch:[{en:"I should have listened to you.",nl:"Ik had naar je moeten luisteren."},{en:"Three steps, Mar. You'd have laughed.",nl:"Drie treden, Mar. Je had gelachen."}]},
+{e:8,b:"b",c:"mara",k:"sys",d:2600,en:"Delivered",nl:"Afgeleverd",end:true}
+];
+
+
+/* ============ ENGINE ============ */
+let L=(location.hash.replace("#","")==="nl"||(localStorage.getItem("lr_lang")==="nl"&&!location.hash))?"nl":"en";
+const $=s=>document.querySelector(s);
+const T=k=>UI[L][k];
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(SAVEKEY)||"null");if(s&&s.v===1)return s;}catch(e){}
+ return {v:1,ep:0,idx:0,rev:[],unread:{},choices:{},done:{},doneDay:{},force:{},branch:null,cur:null};}
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify(S));}catch(e){}}
+function today(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function br(){ return S.branch?S.branch[0]:"a"; }
+function epStart(n){ if(n>=7){const id=br()+n;return M.findIndex(m=>m.id===id);} return M.findIndex(m=>m.e===n); }
+function epMsgs(n){ if(n>=7){const b=br();return M.filter(m=>m.e===n&&m.b===b);} return M.filter(m=>m.e===n); }
+function unlocked(n){ return true; if(n<=2)return true; if(S.force[n])return true; const d=S.doneDay[n-1]; if(!d)return false; return d!==today(); }
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$("#"+id).classList.add("on");}
+function esc(s){return (s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function av(c){const ch=CHATS[c];return `<div class="avatar" style="background:${ch.col}">${ch.ini}</div>`;}
+function txt(m){return m[L]||m.en||"";}
+
+/* --- home --- */
+function renderHome(){
+ $("#hTitle").textContent=TITLE[L];$("#hSub").textContent=T("sub");$("#hBlurb").textContent=T("blurb");
+ $("#hFoot").innerHTML=T("foot")+" · <a href='"+(L==="nl"?"../nl/spellen/":"../en/games/")+"'>Enigma Mystery</a>";
+ document.querySelectorAll("[data-lang]").forEach(b=>b.textContent=L==="en"?"NL":"EN");
+ const el=$("#eplist");el.innerHTML="";
+ for(let n=1;n<=NEP;n++){
+  const u=unlocked(n), done=S.done[n], active=S.ep===n;
+  const b=document.createElement("button");b.className="ep"+(u?"":" lock");
+  let st=done?`<span class="st done">✓ ${T("done")}</span>`:active?`<span class="st">${T("cont")} ›</span>`:u?`<span class="st">${T("free")} ›</span>`:`<span class="st">🔒 ${T("locked")}</span>`;
+  b.innerHTML=`<div class="n">${n}</div><div class="t"><b>${esc(EPS[n][L])}</b><span>${T("ep")} ${n}</span></div>${st}`;
+  b.onclick=()=>{ if(!u){ if(S.doneDay[n-1]){ if(confirm(T("kofi")+"?")){S.force[n]=1;save();renderHome();} } return; } startEp(n); };
+  el.appendChild(b);
+ }
+}
+function startEp(n){
+ if(S.ep!==n||S.done[n]){ S.ep=n;S.idx=epStart(n);S.rev=[];S.unread={};S.cur=null;S.done[n]=false; }
+ save();openList();
+}
+
+/* --- chat list --- */
+function visibleChats(){ const set=new Set(S.rev.map(r=>r.c)); return Object.keys(CHATS).filter(c=>set.has(c)); }
+function lastOf(c){ for(let i=S.rev.length-1;i>=0;i--){ if(S.rev[i].c===c) return S.rev[i]; } return null; }
+function preview(r){ if(r.k==="voice")return "🎤 "+T("voice"); if(r.k==="call")return "📞 "+T("missed"); if(r.k==="loc")return "📍 "+T("loc"); if(r.k==="img")return "📷 "+(r.txt||""); return r.txt||""; }
+function openList(){
+ cancel();
+ $("#clTitle").textContent=T("chats");
+ document.querySelectorAll("[data-lang]").forEach(b=>b.textContent=L==="en"?"NL":"EN");
+ const el=$("#chatlist");el.innerHTML="";
+ const vis=visibleChats();
+ const order=["grp","mara","fleur","dan","pim","rosa","ilse","news","police"];
+ const all=order.filter(c=>vis.includes(c)||c==="grp");
+ all.forEach(c=>{
+  const ch=CHATS[c], last=lastOf(c), un=S.unread[c]||0;
+  const r=document.createElement("div");r.className="row"+(last?"":" dim");
+  r.innerHTML=av(c)+`<div class="mid"><b>${esc(ch[L])}</b><span>${last?esc(preview(last)):(ch.group?esc(T("group")):"")}</span></div><div class="r"><time>${last&&last.t?esc(last.t):""}</time>${un?`<div class="badge">${un}</div>`:""}</div>`;
+  r.onclick=()=>openChat(c);
+  el.appendChild(r);
+ });
+ // pending next message chat gets a hint
+ show("chats");
+ if(!S.rev.length) openChat("grp");
+}
+
+/* --- chat --- */
+let busy=false;
+function openChat(c,silent){
+ if(!silent)cancel();
+ S.cur=c;S.unread[c]=0;save();
+ const ch=CHATS[c];
+ $("#cAv").outerHTML=av(c).replace('class="avatar"','class="avatar" id="cAv"');
+ $("#cName").innerHTML=esc(ch[L])+(ch.sub?`<small>${esc(T(ch.sub))}</small>`:ch.group?`<small>${esc(T("group"))}</small>`:"");
+ const el=$("#msgs");el.innerHTML="";
+ S.rev.filter(r=>r.c===c).forEach(r=>el.appendChild(bubble(r)));
+ hideToast();
+ show("chat");scrollDown(true);renderTap();updateProg();
+ if(!silent&&auto)after();
+}
+function scrollDown(instant){const el=$("#msgs");if(instant)el.style.scrollBehavior="auto";el.scrollTop=el.scrollHeight;el.style.scrollBehavior="";}
+function waveHtml(){let h="";for(let i=0;i<22;i++){h+=`<i style="height:${4+Math.round(Math.abs(Math.sin(i*1.7))*16)}px"></i>`;}return h;}
+function bubble(r){
+ const d=document.createElement("div");
+ const me=r.f==="me";
+ if(r.k==="day"){d.className="m sys day";d.innerHTML=`<div class="b">${esc(r.txt)}</div>`;return d;}
+ if(r.k==="sys"){d.className="m sys";d.innerHTML=`<div class="b">${esc(r.txt)}</div>`;return d;}
+ d.className="m "+(me?"me":"them");
+ const who=(!me&&CHATS[r.c].group&&r.f)?`<div class="who">${esc(r.f)}</div>`:"";
+ const time=r.t?`<time>${esc(r.t)}</time>`:"";
+ let inner="";
+ if(r.k==="voice"){
+  inner=(r.fw?`<div class="fw">↪ ${T("fw")}</div>`:"")+`<div class="voice"><div class="pl">▶</div><div class="wave">${waveHtml()}</div><div class="dur">${esc(r.dur||"")}</div></div>`+(r.np?`<div class="np">● ${T("notplayed")}</div>`:r.txt?`<div class="tr">${esc(r.txt)}</div>`:"")+time;
+ } else if(r.k==="call"){
+  d.innerHTML=who+`<div class="b call">📞 ${T("missed")} · ${esc(r.f)} <span style="font-weight:400;opacity:.8">${esc(r.t||"")}</span></div>`;return d;
+ } else if(r.k==="loc"){
+  d.innerHTML=who+`<div class="b loc">${SVG.loc}<div>📍 ${esc(r.txt)}</div></div>`;return d;
+ } else if(r.k==="img"){
+  d.innerHTML=who+`<div class="b img">${SVG[r.svg]||""}<div class="cap">${esc(r.txt)}${time}</div></div>`;return d;
+ } else if(r.k==="news"){
+  d.innerHTML=`<div class="b news"><b>${esc(CHATS[r.c][L])}</b>${esc(r.txt)}${time}</div>`;return d;
+ } else { inner=esc(r.txt)+time; }
+ d.innerHTML=who+`<div class="b">${inner}</div>`;
+ return d;
+}
+let auto=localStorage.getItem("cf_auto")!=="0", timer=null, timerFn=null;
+function wait(ms,fn){ busy=true; timerFn=()=>{clearTimeout(timer);timer=null;timerFn=null;busy=false;fn();}; timer=setTimeout(timerFn,ms); }
+function cancel(){ if(timer){clearTimeout(timer);} timer=null;timerFn=null;busy=false;typing(false); }
+function skip(){ if(timerFn){const f=timerFn;f();} }
+function renderTap(){
+ const tb=$("#tapbar");tb.innerHTML="";
+ const m=M[S.idx];
+ if(!m||m.e!==S.ep){ const b=document.createElement("button");b.className="tap hot";b.textContent=T("endLead")+" ›";b.onclick=endEp;tb.appendChild(b);return; }
+ if(m.k==="choice"&&!busy&&m.c!==S.cur){ const b=document.createElement("button");b.className="tap hot";b.textContent=T("reply")+": "+CHATS[m.c][L]+" ›";b.onclick=e=>{e.stopPropagation();openChat(m.c,true);renderTap();};tb.appendChild(b);return; }
+ if(m.k==="choice"&&!busy){
+  m.ch.forEach((o,i)=>{const b=document.createElement("button");b.className="choice";b.textContent=o[L];b.onclick=e=>{e.stopPropagation();choose(m,o,i);};tb.appendChild(b);});
+  return;
+ }
+ const row=document.createElement("div");row.className="taprow";
+ const mode=document.createElement("button");mode.className="mode";mode.textContent=auto?"⏸":"▶";mode.title=auto?T("pause"):T("play");
+ mode.onclick=e=>{e.stopPropagation();auto=!auto;localStorage.setItem("cf_auto",auto?"1":"0");if(!auto)cancel();renderTap();if(auto)after();};
+ const b=document.createElement("button");b.className="tap"+(auto?" soft":"");
+ b.textContent=auto?T("autoHint"):T("tap");
+ b.onclick=e=>{e.stopPropagation();advance();};
+ row.appendChild(mode);row.appendChild(b);tb.appendChild(row);
+}
+function updateProg(){
+ const list=epMsgs(S.ep); const total=list.length; const start=epStart(S.ep);
+ let i=S.idx-start; if(S.ep>=7){i=list.indexOf(M[S.idx]); if(i<0)i=total;}
+ $("#prog").style.width=Math.max(0,Math.min(100,Math.round(100*i/total)))+"%";
+}
+/* tempo: typing time grows with the length of the message, reading time with the previous one */
+function gap(m){ const d=m.d||1000; const len=(txt(m)||"").length; const typ=Math.max(d,900+len*28); return Math.min(auto?5200:d,typ); }
+function readTime(r){ if(!r)return 400; const len=(r.txt||"").length+(r.k==="voice"?40:0); return Math.min(4800,1100+len*38); }
+function advance(){ if(busy){skip();return;} step(); }
+function step(){
+ if(busy)return;
+ const m=M[S.idx];
+ if(!m||m.e!==S.ep){ if(!auto)endEp(); else renderTap(); return; }
+ if(m.k==="choice"){ if(m.c!==S.cur)openChat(m.c,true); renderTap();return;}
+ if(m.c!==S.cur){
+  const r=rec(m); const quiet=(m.f==="me"||m.k==="day"||m.k==="sys");
+  if(!quiet){toast(r);renderTap();}
+  wait(quiet?300:1400,()=>{hideToast();openChat(m.c,true);reveal(m);});
+  return;
+ }
+ reveal(m);
+}
+function reveal(m){
+ const r=rec(m);
+ if(m.f==="me"||m.k==="day"||m.k==="sys"){ push(r,m); after(); return; }
+ typing(true); renderTap();
+ wait(gap(m),()=>{typing(false);push(r,m);after();});
+}
+function mins(t){ const m=/(\d\d):(\d\d)$/.exec(t||""); return m?(+m[1])*60+(+m[2]):null; }
+function after(){
+ renderTap();
+ if(!auto)return;
+ const n=M[S.idx];
+ if(!n||n.e!==S.ep){ renderTap(); return; }
+ if(n.k==="choice"){ if(n.c!==S.cur){ wait(readTime(S.rev[S.rev.length-1]),()=>{openChat(n.c,true);renderTap();}); } else renderTap(); return; }
+ const prev=S.rev[S.rev.length-1];
+ let g=readTime(prev); if(n.f==="me")g+=600;
+ const a=mins(prev&&prev.t),b=mins(n.t);
+ if(a!==null&&b!==null&&n.c===S.cur){ let diff=b-a; if(diff<0)diff+=1440; if(diff>=15){ g+=diff>=60?3200:2200; gapline(diff); } }
+ wait(g,step);
+}
+function gapline(diff){ const el=$("#msgs"); const d=document.createElement("div"); d.className="m sys gapl"; const h=Math.floor(diff/60),mm=diff%60; const lbl=L==="en"?(h?h+" h "+(mm?mm+" min":""):mm+" min")+" later":(h?h+" u "+(mm?mm+" min":""):mm+" min")+" later"; d.innerHTML='<div class="b">· · ·  '+lbl.replace(/\s+/g," ").trim()+'</div>'; el.appendChild(d); scrollDown(); }
+function rec(m){ return {c:m.c,f:m.f||"",k:m.k||"text",t:m.t||"",txt:m.k==="voice"&&m.np?"":txt(m),dur:m.dur,np:!!m.np,fw:!!m.fw,svg:m.svg,end:!!m.end}; }
+function push(r,m){ S.rev.push(r);S.idx++; if(m.end){S.idx=M.length;} save(); $("#msgs").appendChild(bubble(r));scrollDown(); renderTap();updateProg(); }
+function choose(m,o,i){
+ S.choices[S.ep+":"+S.idx]=i;
+ if(m.key){S.branch=o.go;S.keyChoice=o[L];}
+ const r={c:o.cm||m.c,f:"me",k:"text",t:m.t||"",txt:o.tx?o.tx[L]:o[L]};
+ S.rev.push(r); S.idx++;
+ if(o.go) S.idx=M.length; /* decisive choice ends the episode; the branch starts next episode */
+ save();
+ if(o.cm&&o.cm!==S.cur){ openChat(o.cm,true); }
+ else { $("#msgs").appendChild(bubble(r));scrollDown(); updateProg(); }
+ after();
+}
+function typing(on){ const el=$("#msgs"); let t=el.querySelector(".typing"); if(on&&!t){t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";el.appendChild(t);scrollDown();} else if(!on&&t){t.remove();} }
+function toast(r){ $("#tAv").outerHTML=av(r.c).replace('class="avatar"','class="avatar" id="tAv"'); $("#tName").textContent=CHATS[r.c][L]+(CHATS[r.c].group&&r.f?" · "+r.f:""); $("#tText").textContent=preview(r); $("#toast").classList.add("on"); }
+function hideToast(){$("#toast").classList.remove("on");}
+$("#toast").onclick=()=>advance();
+$("#msgs").onclick=()=>advance();
+$("#toList").onclick=()=>openList();
+$("#toHome").onclick=()=>{cancel();renderHome();show("home");};
+document.addEventListener("keydown",e=>{ if(!$("#chat").classList.contains("on"))return; if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();advance();} if(e.key==="1"||e.key==="2"){const m=M[S.idx];if(m&&m.k==="choice")choose(m,m.ch[+e.key-1],+e.key-1);} });
+
+/* --- episode end --- */
+function endEp(){
+ cancel();
+ const n=S.ep; S.done[n]=true; if(!S.doneDay[n])S.doneDay[n]=today(); save();
+ const key=n===KEYEP?S.keyChoice:null;
+ const lastChoice=Object.keys(S.choices).filter(k=>k.startsWith(n+":")).pop();
+ let chose=key||(lastChoice?M[+lastChoice.split(":")[1]].ch[S.choices[lastChoice]][L]:"");
+ $("#eLead").textContent=T("endLead")+" "+n; $("#eTitle").textContent=EPS[n][L];
+ $("#eChose").textContent=chose?T("chose")+" “"+chose+"”":"";$("#eChose").style.display=chose?"":"none";
+ const ET={7:{a:{en:"Mara was heard. Rosa was stopped at the ferry. One more episode: a week later.",nl:"Mara is gehoord. Rosa is aangehouden bij de boot. Nog één aflevering: een week later."},b:{en:"You're at the top of the stairs. Rosa is coming up. One more episode: the morning after.",nl:"Je staat boven aan de trap. Rosa komt naar boven. Nog één aflevering: de ochtend erna."}},
+  8:{a:{en:"You sent the memo. Mara's last words were heard.",nl:"Je hebt het bericht doorgestuurd. Mara's laatste woorden zijn gehoord."},b:{en:"You deleted the memo and walked to the stairs. You fell three steps. Mara fell nineteen.",nl:"Je hebt het bericht gewist en bent naar de trap gelopen. Jij viel drie treden. Mara negentien."}}};
+ const et=ET[n]?ET[n][br()][L]:"";
+ $("#eText").textContent=n<7?"":et+(n===NEP?" "+T("theEnd"):"");
+ $("#eShare").textContent=T("share");
+ const nx=n+1;
+ const nextBtn=$("#eNext"), ko=$("#eKofi");
+ if(nx<=NEP){ if(unlocked(nx)){nextBtn.style.display="";nextBtn.textContent=T("next")+" ›";nextBtn.onclick=()=>startEp(nx);ko.style.display="none";}
+  else {nextBtn.style.display="none";ko.style.display="";ko.textContent=T("kofi");ko.removeAttribute("href");ko.removeAttribute("target");ko.style.cursor="pointer";ko.onclick=()=>{S.force[nx]=1;save();setTimeout(()=>{nextBtn.style.display="";nextBtn.textContent=T("next")+" ›";nextBtn.onclick=()=>startEp(nx);ko.style.display="none";},300);};$("#eSmall").textContent=T("nextTomorrow");}
+ } else { nextBtn.style.display="";nextBtn.textContent=T("replay");nextBtn.onclick=()=>{S.ep=0;S.branch=null;S.done={};save();startEp(1);};ko.style.display="none"; }
+ $("#eSmall").textContent=(nx<=NEP&&!unlocked(nx))?T("nextTomorrow"):"";
+ $("#eHome").textContent=T("home");$("#eHome").onclick=()=>{renderHome();show("home");};
+ $("#eShare").onclick=()=>share(n,chose);
+ show("end");
+}
+function share(n,chose){
+ const cv=$("#cv"),x=cv.getContext("2d");
+ const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#17444e");g.addColorStop(1,"#07131a");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.fillStyle="#d6b57a";x.font="48px Georgia,serif";x.textAlign="center";x.fillText((T("ep")+" "+n).toUpperCase(),540,220);
+ x.fillStyle="#f3e7cf";x.font="92px Georgia,serif";x.fillText(TITLE[L],540,340);
+ x.fillStyle="#9fb9bf";x.font="40px Georgia,serif";x.fillText(EPS[n][L],540,420);
+ // phone bubble
+ x.fillStyle="#133c45";rr(x,120,560,840,300,40);x.fill();
+ x.fillStyle="#e6f0f0";x.font="44px sans-serif";wrap(x,chose?(T("chose")+" "+chose):(L==="en"?"Who do you trust?":"Wie vertrouw jij?"),160,650,760,58);
+ x.fillStyle="#d6b57a";x.font="italic 56px Georgia,serif";x.fillText(chose?T("shareQ"):"",540,990);
+ x.fillStyle="#9fb9bf";x.font="36px sans-serif";x.fillText(SITE,540,1250);
+ const title=TITLE[L]+" · "+T("ep")+" "+n;
+ const text=T("shareTxt")+(chose?T("chose")+" "+chose+" "+T("shareQ"):"")+" "+location.href.split("#")[0]+"#"+L;
+ cv.toBlob(async blob=>{
+  const file=new File([blob],"texel-house-ep"+n+".png",{type:"image/png"});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title,text});return;}catch(e){}}
+  if(navigator.share){try{await navigator.share({title,text});return;}catch(e){}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click();
+  try{navigator.clipboard&&navigator.clipboard.writeText(text);}catch(e){}
+ });
+}
+function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath();}
+function wrap(x,t,X,Y,W,lh){const w=t.split(" ");let line="",y=Y;x.textAlign="left";for(const k of w){const test=line+k+" ";if(x.measureText(test).width>W&&line){x.fillText(line,X,y);line=k+" ";y+=lh;}else line=test;}x.fillText(line,X,y);x.textAlign="center";}
+
+/* --- language --- */
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{L=L==="en"?"nl":"en";localStorage.setItem("lr_lang",L);document.documentElement.lang=L;
+ // re-text revealed messages
+ S.rev=S.rev.map((r,i)=>r); relabel(); const on=document.querySelector(".screen.on").id; renderHome(); if(on==="chats")openList(); else if(on==="chat")openChat(S.cur); else show(on);});
+function relabel(){ /* rebuild rev texts from source where possible */
+ let ptr=S.ep?epStart(S.ep):0; const out=[];
+ for(const r of S.rev){ // find matching source by scanning forward
+  let found=null; for(let j=ptr;j<Math.min(M.length,ptr+6);j++){const m=M[j]; if(m.c===r.c&&(m.f||"")===r.f&&(m.k||"text")===r.k&&(m.t||"")===r.t){found=m;ptr=j+1;break;}}
+  if(found){out.push(rec(found));} else {out.push(r);} }
+ S.rev=out; save();
+}
+document.documentElement.lang=L;
+renderHome();
+if(S.ep&&!S.done[S.ep]){openList();}
 </script>
 </body>
 </html>

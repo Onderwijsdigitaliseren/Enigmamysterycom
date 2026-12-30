@@ -366,3 +366,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nieuwtekst p{margin:0;color:var(--perkament-dim,#cbbd9f)}
 .nieuwtekst .knop{margin-top:6px}
 @media (max-width:640px){.nieuwkaart{background:linear-gradient(180deg,rgba(10,8,5,.1) 0,rgba(10,8,5,.75) 45%,rgba(10,8,5,.95) 100%),var(--beeld) 60% 20%/cover no-repeat,#140f09;min-height:460px}}
+
+/* Spellenpagina: alles gratis, geordend op soort (30 dec 2026) */
+.soorten{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.soorten a{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--goud-donker);border-radius:999px;background:#0d0a0799;color:var(--perkament);text-decoration:none;font:600 .8rem/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase}
+.soorten a:hover,.soorten a:focus-visible{border-color:var(--goud-licht);color:var(--goud-licht)}
+.soorten a small{font:inherit;letter-spacing:0;color:var(--perkament-dim)}
+.planken .plank{padding-block:38px;border-top:1px solid #2a2015;scroll-margin-top:84px}
+.planken .plank:first-child{padding-top:0;border-top:0}
+.planken .plank:last-child{padding-bottom:0}
+.planken .plank .sectiekop{margin-bottom:20px}
+.buitenband{padding-bottom:clamp(36px,6vw,64px)}

@@ -3,140 +3,1168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="gf-pro" content="1">
 <title>The Switch Room – A noir escape-room puzzle case | Enigma Mystery</title>
-<meta name="description" content="Noir escape-room puzzle: one evening in a silent studio, one forged will. Crosswords, ciphers and anagrams lead to the answer. A short first case.">
+<meta name="description" content="Noir escape-room puzzle: one evening in a silent studio, one forged will. Crosswords, ciphers and anagrams lead to the answer. A short first case. Free.">
 <link rel="canonical" href="https://www.enigmamystery.com/spel/the-switch-room.html">
 <meta property="og:site_name" content="Enigma Mystery">
 <meta property="og:title" content="The Switch Room – Enigma Mystery">
-<meta property="og:description" content="Noir escape-room puzzle: one evening in a silent studio, one forged will. Crosswords, ciphers and anagrams lead to the answer. A short first case.">
+<meta property="og:description" content="Noir escape-room puzzle: one evening in a silent studio, one forged will. Crosswords, ciphers and anagrams lead to the answer. A short first case. Free.">
 <meta property="og:url" content="https://www.enigmamystery.com/spel/the-switch-room.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <style>
-:root{--nacht:#0a0d12;--papier:#e9dfc9;--papier2:#dfd3b8;--inkt:#2b2620;--inktzwak:#5a5044;--rood:#a83a2b;--roodd:#7e2b20;--goud:#c9a45c;--tekst:#d8d2c4}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
-  background:radial-gradient(120% 90% at 50% -10%,#1b2433 0%,#10151f 45%,#07090d 100%) fixed;
-  color:var(--tekst);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
-.taal{position:fixed;top:calc(10px + env(safe-area-inset-top));right:14px;display:flex;gap:2px;font-family:"Courier New",monospace;font-size:12px;letter-spacing:.12em}
-.taal button{background:none;border:1px solid transparent;color:#8d8778;padding:6px 8px;cursor:pointer;font:inherit;letter-spacing:inherit}
-.taal button[aria-pressed="true"]{color:var(--goud);border-color:#3a3324}
-.reeks{font-family:Georgia,"Times New Roman",serif;letter-spacing:.24em;font-size:11px;color:var(--goud);text-transform:uppercase;margin:0 0 14px;text-align:center}
-.map{position:relative;width:100%;max-width:440px;background:linear-gradient(175deg,var(--papier),var(--papier2));color:var(--inkt);
-  padding:30px 26px 24px;border-radius:2px;box-shadow:0 1px 0 #fff6 inset,0 24px 60px #000b,0 2px 0 #b9ac8e;transform:rotate(-.4deg)}
-.map:before{content:"";position:absolute;left:26px;top:-13px;width:120px;height:14px;background:var(--papier2);border-radius:4px 4px 0 0;box-shadow:0 1px 0 #fff6 inset}
-.stempel{position:absolute;right:18px;top:20px;transform:rotate(9deg);border:3px double var(--rood);color:var(--rood);
-  font-family:"Courier New",monospace;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;padding:5px 9px 4px;opacity:.82;mix-blend-mode:multiply}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:25px;line-height:1.2;margin:0 110px 10px 0;letter-spacing:.01em;text-wrap:balance}
-.teaser{font-size:14.5px;color:var(--inktzwak);margin:0 0 18px}
-.lead{font-size:15px;margin:0 0 18px;padding-top:16px;border-top:1px dashed #a89c80}
-label{display:block;font-family:"Courier New",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--inktzwak);margin-bottom:6px}
-input{width:100%;font-family:"Courier New",monospace;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--inkt);
-  background:#fff7;border:1px solid #9d9072;border-radius:2px;padding:12px 12px;outline-offset:2px}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--rood);outline-offset:2px}
-.open{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:2px;background:var(--rood);color:#f6eee0;font-family:Georgia,serif;font-size:16.5px;letter-spacing:.06em;cursor:pointer}
-.open:hover{background:var(--roodd)}
-.open[disabled]{opacity:.6;cursor:progress}
-.melding{min-height:1.5em;margin:10px 0 0;font-size:14px;color:var(--roodd)}
-.koop{display:block;margin-top:14px;text-align:center;min-height:46px;line-height:44px;border:1px solid var(--inkt);border-radius:2px;color:var(--inkt);text-decoration:none;font-family:Georgia,serif;font-size:15.5px;letter-spacing:.04em}
-.koop:hover{background:#0000000f}
-.klein{font-size:12.5px;color:var(--inktzwak);margin:12px 0 0;text-align:center}
-.terug{margin-top:22px;color:#a39c8c;font-size:14px;text-decoration:none;border-bottom:1px solid #4a4436;padding-bottom:1px}
-.terug:hover{color:var(--goud)}
-.wacht .map,.wacht .terug,.wacht .taal{display:none}
-.bezig{display:none;font-family:Georgia,serif;font-style:italic;color:#a39c8c}
-.wacht .bezig{display:block}
-@media (max-width:380px){h1{font-size:22px;margin-right:0;margin-top:44px}.map{padding:26px 20px 20px}}
+:root{
+  --vilt:#17231d; --vilt2:#0e1712; --hout:#241a12;
+  --papier:#efe6d0; --papier2:#e6dabe; --inkt:#2b241a; --inktlicht:#5a4f3c;
+  --rood:#a4322a; --roodstempel:rgba(164,50,42,.85); --groen:#3f6b52;
+  --goud:#c9a35c; --lijn:#c9bda0; --schaduw:rgba(0,0,0,.55);
+  --serif:Georgia,'Times New Roman',serif;
+  --mono:'Courier New',Courier,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  position:fixed;inset:0;overflow:hidden;font-family:var(--serif);color:var(--inkt);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 18%, rgba(201,163,92,.14), transparent 60%),
+    radial-gradient(ellipse 140% 100% at 50% 120%, #060a08 30%, transparent 70%),
+    linear-gradient(160deg,var(--vilt) 0%,var(--vilt2) 100%);
+}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.scherm{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
+.scherm.actief{display:flex}
+/* ---------- kop ---------- */
+#kop{flex:0 0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  padding:.55rem .9rem;color:var(--papier);border-bottom:1px solid rgba(201,163,92,.25);
+  background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.15));backdrop-filter:blur(2px)}
+#kop h1{font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;font-weight:normal;color:var(--goud)}
+#kop .sub{font-size:.72rem;opacity:.65;letter-spacing:.08em}
+#kop .knoppen{margin-left:auto;display:flex;gap:.45rem}
+.hudknop{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;color:var(--papier);
+  background:rgba(255,255,255,.06);border:1px solid rgba(201,163,92,.4);border-radius:3px;
+  padding:.4rem .7rem;cursor:pointer;transition:background .2s}
+.hudknop:hover{background:rgba(201,163,92,.18)}
+.hudknop.accent{border-color:var(--rood);color:#f0c9c4}
+/* ---------- omslag ---------- */
+#omslag{align-items:center;justify-content:center;display:none}
+#omslag.actief{display:flex}
+#map{position:relative;width:min(88vw,420px);background:linear-gradient(165deg,#8a6b45,#6d5233 60%,#5c4429);
+  border-radius:6px;box-shadow:0 25px 60px var(--schaduw),inset 0 1px 0 rgba(255,255,255,.15);
+  padding:2.2rem 1.6rem 1.8rem;color:#f3e9d2;text-align:center;
+  animation:zweef 7s ease-in-out infinite}
+@keyframes zweef{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#map::before{content:"";position:absolute;inset:10px;border:1px solid rgba(243,233,210,.3);border-radius:3px;pointer-events:none}
+#map .archief{font-family:var(--mono);font-size:.68rem;letter-spacing:.25em;opacity:.7}
+#map h2{font-size:1.5rem;margin:.9rem 0 .2rem;letter-spacing:.05em}
+#map .zaaknr{font-family:var(--mono);font-size:.8rem;opacity:.8;margin-bottom:1.1rem}
+#map .stempel{display:inline-block;font-family:var(--mono);font-size:.8rem;letter-spacing:.2em;
+  color:#ffb9b0;border:2px solid rgba(255,150,140,.7);padding:.35rem .9rem;border-radius:2px;
+  transform:rotate(-7deg);margin:.4rem 0 1.4rem;text-shadow:0 0 8px rgba(255,100,90,.3)}
+#map p{font-size:.85rem;line-height:1.55;opacity:.9;margin-bottom:1.4rem}
+.grootknop{font-family:var(--serif);font-size:1rem;background:var(--rood);color:#fbeee9;border:none;
+  border-radius:3px;padding:.75rem 1.6rem;cursor:pointer;letter-spacing:.06em;
+  box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .15s}
+.grootknop:hover{transform:translateY(-2px)}
+/* ---------- bureau ---------- */
+#bureauInhoud{flex:1;overflow-y:auto;padding:1rem .9rem 5.5rem;-webkit-overflow-scrolling:touch}
+#intro-strook{max-width:720px;margin:0 auto .9rem;color:var(--papier);font-size:.85rem;line-height:1.5;
+  opacity:.85;border-left:3px solid var(--goud);padding:.4rem .8rem;background:rgba(0,0,0,.25);border-radius:0 4px 4px 0}
+#dossiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;max-width:720px;margin:0 auto}
+.doc-kaart{position:relative;background:linear-gradient(175deg,var(--papier),var(--papier2));
+  border-radius:3px;padding:.9rem .8rem .8rem;cursor:pointer;min-height:104px;
+  box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .18s,box-shadow .18s;border-top:6px solid var(--groen)}
+.doc-kaart:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 12px 26px rgba(0,0,0,.55)}
+.doc-kaart.puzzeldoc{border-top-color:var(--rood)}
+.doc-kaart.vergrendeld{filter:grayscale(.5) brightness(.8);border-top-color:#555}
+.doc-kaart .dnr{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;color:var(--inktlicht)}
+.doc-kaart h3{font-size:.88rem;margin:.25rem 0 .3rem;line-height:1.25}
+.doc-kaart .dtag{font-family:var(--mono);font-size:.62rem;color:var(--inktlicht)}
+.doc-kaart .vink{position:absolute;top:.4rem;right:.5rem;font-size:1rem;color:var(--groen)}
+.doc-kaart .slotje{position:absolute;top:.4rem;right:.5rem;font-size:.95rem;opacity:.7}
+/* ---------- document-overlay ---------- */
+.overlay{position:absolute;inset:0;display:none;flex-direction:column;background:rgba(6,10,8,.82);
+  backdrop-filter:blur(3px);z-index:20}
+.overlay.actief{display:flex}
+.vel{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:.7rem auto;width:min(94vw,700px);
+  background:
+    radial-gradient(circle at 82% 6%, rgba(120,90,40,.08), transparent 30%),
+    linear-gradient(175deg,var(--papier) 0%,var(--papier2) 100%);
+  border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.6);padding:1.4rem 1.3rem 2.2rem;position:relative}
+.vel::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-1.5deg);
+  width:88px;height:22px;background:rgba(222,209,178,.75);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.velkop{display:flex;align-items:baseline;gap:.7rem;border-bottom:2px solid var(--inkt);padding-bottom:.5rem;margin-bottom:.9rem;flex-wrap:wrap}
+.velkop .dnr{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;color:var(--inktlicht)}
+.velkop h2{font-size:1.15rem;letter-spacing:.03em}
+.velkop .sluit{margin-left:auto;font-family:var(--mono);background:none;border:1px solid var(--inktlicht);
+  border-radius:3px;color:var(--inkt);padding:.3rem .7rem;cursor:pointer;font-size:.72rem}
+.doctekst{font-size:.92rem;line-height:1.62}
+.doctekst p{margin-bottom:.75rem}
+.doctekst h4{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rood);
+  margin:1.1rem 0 .45rem;border-bottom:1px dashed var(--lijn);padding-bottom:.2rem}
+.doctekst .mono{font-family:var(--mono);font-size:.84rem}
+.doctekst em{color:var(--inktlicht)}
+.citaat{border-left:3px solid var(--lijn);padding:.15rem .7rem;margin:.5rem 0;font-style:italic;color:#3d3527}
+.citaat .wie{display:block;font-style:normal;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--inktlicht);margin-bottom:.15rem}
+table.docTabel{border-collapse:collapse;width:100%;margin:.5rem 0;font-size:.82rem}
+table.docTabel th,table.docTabel td{border:1px solid var(--lijn);padding:.3rem .45rem;text-align:left}
+table.docTabel th{background:rgba(0,0,0,.05);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em}
+.stempelRood{display:inline-block;font-family:var(--mono);color:var(--roodstempel);border:2px solid var(--roodstempel);
+  padding:.15rem .5rem;font-size:.7rem;letter-spacing:.18em;transform:rotate(-4deg);border-radius:2px;margin:.3rem 0}
+/* ---------- puzzel-ui ---------- */
+.puzzelblok{margin-top:1rem;background:rgba(63,107,82,.07);border:1px dashed var(--groen);border-radius:4px;padding:.9rem .8rem}
+.puzzelblok h4{color:var(--groen)!important;border:none!important;margin-top:0!important}
+.pknop{font-family:var(--mono);font-size:.78rem;background:var(--groen);color:#eef5ef;border:none;border-radius:3px;
+  padding:.5rem .9rem;cursor:pointer;margin:.5rem .4rem 0 0;letter-spacing:.04em}
+.pknop.sec{background:transparent;color:var(--groen);border:1px solid var(--groen)}
+.pknop:disabled{opacity:.45;cursor:default}
+.feitknop{background:var(--rood);color:#fbeee9;font-family:var(--serif);font-size:.85rem;border:none;border-radius:3px;
+  padding:.55rem 1rem;cursor:pointer;margin-top:.6rem;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.feitknop:disabled{opacity:.4;cursor:default}
+.uitkomst{margin-top:.7rem;padding:.6rem .7rem;border-radius:3px;font-size:.85rem;line-height:1.5;display:none}
+.uitkomst.goed{display:block;background:rgba(63,107,82,.14);border:1px solid var(--groen)}
+.uitkomst.fout{display:block;background:rgba(164,50,42,.1);border:1px solid var(--rood)}
+input.pinvoer,select.pinvoer{font-family:var(--mono);font-size:.9rem;padding:.4rem .5rem;border:1px solid var(--inktlicht);
+  border-radius:3px;background:#fffdf6;color:var(--inkt);max-width:100%}
+input.pinvoer.kort{width:5.2rem;text-align:center}
+label.plabel{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--inktlicht);display:block;margin:.5rem 0 .2rem}
+/* sudoku */
+#sud-wrap{overflow-x:auto;padding-bottom:.4rem}
+table#sud{border-collapse:collapse;margin:.4rem 0;position:relative}
+#sud th{font-family:var(--mono);font-size:.6rem;padding:.15rem .2rem;color:var(--inktlicht);font-weight:normal}
+#sud th.rij{text-align:right;padding-right:.4rem;white-space:nowrap}
+#sud td{border:1px solid var(--inktlicht);width:2.15rem;height:2.15rem;text-align:center;position:relative;background:#fbf6e8}
+#sud td.br{border-right:2.5px solid var(--inkt)}
+#sud td.bb{border-bottom:2.5px solid var(--inkt)}
+#sud td.vast{font-family:var(--mono);font-weight:bold;font-size:1rem;background:#f1e9d4}
+#sud td input{width:100%;height:100%;border:none;background:transparent;text-align:center;
+  font-family:var(--mono);font-size:1rem;color:#7a3b2e;outline:none}
+#sud td.vlek{background:
+  radial-gradient(circle at 50% 40%, rgba(103,72,36,.34), rgba(103,72,36,.16) 55%, rgba(103,72,36,.05) 75%, transparent 90%),#fbf6e8}
+#sud td.foutcel{background:rgba(164,50,42,.22)}
+.legenda{font-family:var(--mono);font-size:.72rem;line-height:1.7;color:var(--inktlicht);margin:.4rem 0}
+/* kruiswoord */
+.kw-rij{display:flex;align-items:center;gap:.5rem;margin:.45rem 0;flex-wrap:wrap}
+.kw-rij .kwnr{font-family:var(--mono);font-size:.72rem;width:1.2rem;color:var(--inktlicht)}
+.kw-rij .kwclue{flex:1 1 220px;font-size:.84rem;line-height:1.35}
+.kw-cellen{display:flex;gap:2px}
+.kw-cellen input{width:1.55rem;height:1.75rem;text-align:center;border:1px solid var(--inktlicht);border-radius:2px;
+  font-family:var(--mono);font-size:.9rem;text-transform:uppercase;background:#fffdf6;color:var(--inkt);padding:0}
+.kw-cellen input.merk{background:#f3e2b8;border-color:var(--goud);box-shadow:inset 0 0 0 1px var(--goud)}
+.kw-cellen input.kwgoed{background:rgba(63,107,82,.18)}
+#kw-onthulling{font-family:var(--mono);letter-spacing:.35em;font-size:1.05rem;color:var(--rood);margin-top:.4rem}
+/* inventaris */
+.inv-kolommen{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;font-size:.8rem}
+.inv-kolommen ul{list-style:none}
+.inv-kolommen li{padding:.16rem 0;border-bottom:1px dotted var(--lijn);font-family:var(--mono);font-size:.76rem}
+@media(max-width:520px){.inv-kolommen{grid-template-columns:1fr}}
+/* kruisverhoor */
+.kv-zin{border:1px solid var(--lijn);border-radius:3px;padding:.5rem .6rem;margin:.4rem 0;cursor:pointer;
+  font-size:.85rem;line-height:1.45;background:#fbf6e8;transition:background .15s,border-color .15s}
+.kv-zin .wie{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:var(--inktlicht);display:block}
+.kv-zin.gekozen{background:rgba(164,50,42,.12);border-color:var(--rood)}
+/* sleutelbord */
+#sleutelbord{width:100%;height:auto;display:block;margin:.4rem 0;background:linear-gradient(170deg,#3a2c1d,#2c2013);border-radius:4px}
+.bos-kies{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.bos-kies button{font-family:var(--mono);font-size:.74rem;padding:.4rem .7rem;border-radius:3px;cursor:pointer;
+  border:1px solid var(--inktlicht);background:#fbf6e8;color:var(--inkt)}
+.bos-kies button.aan{background:var(--groen);color:#fff;border-color:var(--groen)}
+/* transcript */
+.gat{display:inline-block;min-width:6rem;border-bottom:2px solid var(--rood);text-align:center;font-family:var(--mono)}
+/* hints */
+.hintbalk{margin-top:.8rem;border-top:1px dashed var(--lijn);padding-top:.5rem}
+.hintbalk button{font-family:var(--mono);font-size:.7rem;background:none;border:1px solid var(--goud);
+  color:#8a6b2e;border-radius:3px;padding:.3rem .6rem;cursor:pointer;margin-right:.4rem}
+.hinttekst{font-size:.82rem;font-style:italic;color:#6a5b3e;margin-top:.4rem;line-height:1.5}
+/* matrix */
+#matrixVel .feitkaart{background:#fbf6e8;border:1px solid var(--lijn);border-left:4px solid var(--rood);
+  border-radius:3px;padding:.5rem .7rem;margin:.45rem 0;font-size:.84rem;line-height:1.45;
+  box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#matrixVel .feitkaart .fid{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;color:var(--rood)}
+.aslijst{margin:.4rem 0 .9rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.aslijst button{font-family:var(--serif);font-size:.8rem;padding:.35rem .65rem;border:1px solid var(--inktlicht);
+  border-radius:3px;background:#fbf6e8;cursor:pointer;color:var(--inkt)}
+.aslijst button.streep{text-decoration:line-through;opacity:.45;background:#eee3ca}
+/* conclusie */
+#conclusieVel select{width:100%;margin-bottom:.7rem}
+#oordeel{margin-top:.8rem;font-size:.9rem;line-height:1.55;display:none;padding:.7rem;border-radius:3px}
+#oordeel.afgewezen{display:block;background:rgba(164,50,42,.1);border:1px solid var(--rood)}
+/* epiloog */
+#epiloogVel .code-stempel{font-family:var(--mono);font-size:1.3rem;letter-spacing:.4em;color:var(--roodstempel);
+  border:3px double var(--roodstempel);display:inline-block;padding:.4rem 1rem;transform:rotate(-3deg);margin:.6rem 0}
+/* onderbalk */
+#onderbalk{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.5rem;justify-content:center;
+  padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(0,0,0,.55),transparent);z-index:10}
+.toast{position:absolute;left:50%;bottom:4.6rem;transform:translateX(-50%);background:rgba(20,30,24,.95);
+  color:var(--papier);font-family:var(--mono);font-size:.75rem;padding:.55rem .9rem;border-radius:4px;
+  border:1px solid var(--goud);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50;max-width:88vw;text-align:center}
+.toast.zien{opacity:1}
+@media(max-width:480px){
+  #kop h1{font-size:.8rem}
+  .vel{margin:.4rem auto;width:96vw;padding:1.1rem .8rem 1.8rem}
+  #sud td{width:1.9rem;height:1.9rem}
+}
+
+/* ============ CINEMATISCHE LAAG ============ */
+#regen{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5}
+.scherm,.overlay,#kop,.toast{z-index:2}
+.overlay{z-index:20}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(ellipse 120% 90% at 50% 30%, transparent 55%, rgba(0,0,0,.5) 100%);
+  animation:lampflakker 9s ease-in-out infinite}
+@keyframes lampflakker{0%,100%{opacity:.92}47%{opacity:.98}50%{opacity:.85}53%{opacity:.97}80%{opacity:.9}}
+#kop h1{text-shadow:0 0 18px rgba(201,163,92,.45),0 0 2px rgba(201,163,92,.8)}
+/* dossierkaarten: gestrooid op het bureau */
+.doc-kaart{transform:rotate(var(--rot,0deg))}
+.doc-kaart:hover{transform:translateY(-4px) rotate(var(--rot,0deg)) scale(1.02)}
+.doc-kaart::before{content:"";position:absolute;top:-6px;left:14px;width:44px;height:14px;
+  background:rgba(214,199,164,.85);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.doc-kaart:nth-child(3n)::after{content:"";position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;
+  border:5px solid rgba(103,72,36,.14);pointer-events:none}
+.doc-kaart .paperclip{position:absolute;top:-9px;right:16px;width:11px;height:26px;
+  border:2.5px solid #8b8b83;border-radius:6px 6px 3px 3px;border-bottom:none;opacity:.9}
+/* vel: binnenvallen + vouwlijn + briefhoofd */
+.overlay.actief .vel{animation:velIn .45s cubic-bezier(.2,.9,.3,1.05)}
+@keyframes velIn{from{transform:translateY(26px) rotate(-1.6deg);opacity:0}to{transform:none;opacity:1}}
+.vel::after{content:"";position:absolute;left:0;right:0;top:46%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(43,36,26,.12) 15%,rgba(43,36,26,.12) 85%,transparent);pointer-events:none}
+.briefhoofd{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);
+  font-size:.64rem;letter-spacing:.16em;color:var(--inktlicht);border-bottom:3px double var(--inkt);
+  padding-bottom:.35rem;margin-bottom:.8rem;flex-wrap:wrap;gap:.3rem}
+.briefhoofd b{color:var(--inkt)}
+.paraaf{font-family:'Segoe Script','Comic Sans MS',cursive;font-size:1.05rem;color:#22406b;transform:rotate(-4deg);display:inline-block}
+.citaat{font-family:'Segoe Script','Comic Sans MS',cursive;font-size:.98rem;color:#28313f;font-style:normal}
+.citaat .wie{font-family:var(--mono)}
+.doctekst .getypt{font-family:var(--mono);font-size:.85rem}
+.fotoSVG{width:100%;height:auto;display:block;margin:.6rem 0;border:6px solid #f6f1e2;outline:1px solid rgba(0,0,0,.2);
+  box-shadow:0 8px 20px rgba(0,0,0,.35);background:#111}
+.fotolabel{font-family:'Segoe Script','Comic Sans MS',cursive;font-size:.85rem;color:#3d3527;text-align:center;margin:-0.2rem 0 .8rem}
+/* stempel-klap */
+#stempelKlap{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:60;pointer-events:none;
+  font-family:var(--mono);font-size:1.5rem;letter-spacing:.3em;color:var(--roodstempel);
+  border:4px double var(--roodstempel);padding:.5rem 1.2rem;border-radius:3px;background:rgba(239,230,208,.06);
+  opacity:0;white-space:nowrap}
+#stempelKlap.klap{animation:klap .9s cubic-bezier(.15,1.3,.4,1) forwards}
+@keyframes klap{0%{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(3)}
+  38%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(.96)}
+  50%{transform:translate(-50%,-50%) rotate(-7deg) scale(1.02)}
+  78%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(-7deg) scale(1)}}
+/* omslag-extra's */
+#map .elastiek{position:absolute;top:-6px;bottom:-6px;right:52px;width:9px;border-radius:5px;
+  background:linear-gradient(90deg,#5e2320,#8a3a34 45%,#5e2320);box-shadow:0 0 6px rgba(0,0,0,.5);opacity:.9}
+#map .polaroid{position:absolute;top:-26px;left:-30px;width:104px;background:#f4efe1;padding:6px 6px 20px;
+  transform:rotate(-9deg);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+#map .polaroid svg{display:block;width:100%;height:auto;background:#0c1420}
+#map .polaroid span{font-family:'Segoe Script','Comic Sans MS',cursive;font-size:.62rem;color:#333;display:block;text-align:center;margin-top:3px}
+@media(max-width:520px){#map .polaroid{left:-10px;width:84px}}
+
 </style>
 </head>
-<body class="wacht">
-<div class="taal" role="group" aria-label="Language"><button type="button" data-l="nl">NL</button><button type="button" data-l="en">EN</button></div>
-<p class="reeks" data-t="reeks"></p>
-<p class="bezig" data-t="bezig"></p>
-<main class="map">
-  <div class="stempel" data-t="stempel" aria-hidden="true"></div>
-  <h1 id="gfTitel"></h1>
-  <p class="teaser" id="gfTeaser"></p>
-  <p class="lead" data-t="lead"></p>
-  <form id="gfForm" autocomplete="off">
-    <label for="gfCode" data-t="label"></label>
-    <input id="gfCode" name="code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" required>
-    <button class="open" type="submit" data-t="knop"></button>
-    <p class="melding" id="gfMelding" role="status" aria-live="polite"></p>
-  </form>
-  <a class="koop" id="gfKoop" rel="noopener" data-t="koop"></a>
-  <p class="klein" data-t="klein"></p>
-</main>
-<a class="terug" id="gfTerug" data-t="terug"></a>
-<noscript><p style="color:#d8d2c4;text-align:center">JavaScript is needed to open this file. / JavaScript is nodig om dit dossier te openen.</p></noscript>
-<script type="application/json" id="gfpro">{"v":1,"lang":"en","title":"The Switch Room","teaser":"Noir escape-room puzzle: one evening in a silent studio, one forged will. Crosswords, ciphers and anagrams lead to the answer. A short first case.","kofi":"https://ko-fi.com/s/67649bac70","hub":"../en/games/","salt":"lcFqMyXukWjbICJqIefIzQ==","it":150000,"keys":["Yc1POmEUp3I0xU0hE4Ouz8MErOHzqRd6cgE8tx+QxbCg474SAwUwuD2BBfOx5bba4IChYaFq5RFy/Qss","xQ85FpM8P2Rjblwe5Z7o0Kx6zkHCtFMlKaQLW23/e/W1p66iFJDNgGj9T1skCTDu6Qo3e8waF746U74G","9YDg+0Gtewhrup+E73+QG7KYqceliq26qlj08rChwfLDUURwBIVG5ENTPqnohSmPsYhTg3gPmU+zauUF","hjytdhUgnu3O0JSGe+GGqU2NbQCEjhbe4jA/5hkVzIkixA+OP3u9JMK5gfnqZQMs8VbPFcPqon9iDqUL","ZFUdtugtomHWVWb9XT6o0z7i0LmkoX+0c6Vgb4PnujGh/xwHvZsuRBLYF0Y5yGLu6mUM7DtKFI43R/rD","NC29L7OcPdwCfckflAtP1XZCXBFcuzbEvcuPNzH3kboIvKXTazbmGKs8zU3vrVpGoP2X/f0KLpRzL6PH","wKYqwJZ3Sgf1zOv+LBsX3aRnScIWnopsMPfyganDJskPoHmpclWMcGvDB6ZkVrmXkUZRAKM6nSwh3ef/","XNLpvqZYFi4/dAjheparntUgsbBoOMndYbJb3tuCwDCW5jx+OmAaKLmAz7fLyZv/IXrk4QddqE0yb+mG","ALTd1XRrzld8emDXOA4mYE3THoPR8jl/cKYRklft78RlwXrxcf84le2hYF5ZdfQOKOQpnrE2hw7del6B","nN2EFCjvlgR3BKk3rbXC5fubchC4zu9/tBW/+JplDsQ6VoPEHb/azhtWSdGYmCRET2x/ySsfO311lvL3"],"z":1,"data":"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"}</script>
+<body>
+<div id="app">
+  <canvas id="regen"></canvas>
+  <div id="stempelKlap"></div>
+  <div id="kop">
+    <div><h1>The Switch Room</h1><div class="sub">File P1 · The Silent Studio · prototype</div></div>
+    <div class="knoppen">
+      <button class="hudknop" id="knopMatrix">Evidence board</button>
+      <button class="hudknop accent" id="knopConclusie">Charge</button>
+      <button class="hudknop" id="knopGeluid">♪ on</button>
+      <button class="hudknop" id="knopReset">↺</button>
+    </div>
+  </div>
+
+  <!-- OMSLAG -->
+  <section class="scherm actief" id="omslag">
+    <div id="map">
+      <div class="elastiek"></div>
+      <div class="polaroid"><svg viewBox="0 0 92 66" xmlns="http://www.w3.org/2000/svg">
+        <rect width="92" height="66" fill="#0c1420"/>
+        <rect x="0" y="44" width="92" height="22" fill="#0a0f16"/>
+        <path d="M0 46 Q23 42 46 46 T92 46 V66 H0 Z" fill="#101c2a"/>
+        <rect x="30" y="12" width="34" height="34" fill="#1b2434" stroke="#2c3a52" stroke-width="1"/>
+        <polygon points="28,12 47,3 66,12" fill="#232f44"/>
+        <rect x="43" y="30" width="8" height="16" fill="#0d1119"/>
+        <rect x="35" y="18" width="7" height="9" fill="#c9a35c" opacity=".85"/>
+        <rect x="52" y="18" width="7" height="9" fill="#3d3320"/>
+        <ellipse cx="46" cy="56" rx="26" ry="4" fill="#c9a35c" opacity=".12"/>
+      </svg><span>9 Coppersmith Wharf</span></div>
+      <div class="archief">CENTRAL RECORDS · REOPENED CASES</div>
+      <h2>The Silent Studio</h2>
+      <div class="zaaknr">FILE P1 · AUTUMN 1963 · LEVEL 2 · ±60 MIN</div>
+      <div class="stempel">UNSOLVED</div>
+      <p>Everard Linden, restorer, was found dead in his own studio on Coppersmith Wharf
+      on the night of his private autumn viewing. Five guests were invited. One of them stayed
+      behind. The file is yours now.</p>
+      <button class="grootknop" id="knopOpen">Open the file</button>
+    </div>
+  </section>
+
+  <!-- BUREAU -->
+  <section class="scherm" id="bureau">
+    <div id="bureauInhoud">
+      <div id="intro-strook">Every document may carry evidence. Each puzzle you crack yields a <b>fact</b>:
+      log it on the evidence board. Only the facts together name the killer — guessing costs you.</div>
+      <div id="dossiers"></div>
+    </div>
+    <div id="onderbalk">
+      <button class="hudknop" id="knopMatrix2">Open the evidence board</button>
+    </div>
+  </section>
+
+  <!-- DOCUMENT-OVERLAY -->
+  <div class="overlay" id="docOverlay">
+    <div class="vel" id="docVel"></div>
+  </div>
+
+  <!-- MATRIX -->
+  <div class="overlay" id="matrixOverlay">
+    <div class="vel" id="matrixVel">
+      <div class="velkop"><span class="dnr">FORM M</span><h2>Evidence board</h2>
+        <button class="sluit" data-sluit="matrixOverlay">close</button></div>
+      <div class="doctekst">
+        <h4>Facts logged</h4>
+        <div id="feitenLijst"><p><em>No facts logged yet. Crack a puzzle, then press &ldquo;Log fact&rdquo;.</em></p></div>
+        <h4>Elimination — strike out what can't be true</h4>
+        <div id="asPanelen"></div>
+        <div class="hintbalk" id="matrixHints"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCLUSIE -->
+  <div class="overlay" id="conclusieOverlay">
+    <div class="vel" id="conclusieVel">
+      <div class="velkop"><span class="dnr">FORM C</span><h2>Final charge</h2>
+        <button class="sluit" data-sluit="conclusieOverlay">close</button></div>
+      <div class="doctekst">
+        <p>File your charge with the review board. A rejected charge will <em>not</em> tell you which part was wrong.</p>
+        <label class="plabel">KILLER</label><select class="pinvoer" id="cDader"></select>
+        <label class="plabel">SCENE OF THE KILLING</label><select class="pinvoer" id="cLocatie"></select>
+        <label class="plabel">WEAPON</label><select class="pinvoer" id="cVoorwerp"></select>
+        <label class="plabel">MOTIVE</label><select class="pinvoer" id="cMotief"></select>
+        <button class="feitknop" id="knopIndienen">File the charge</button>
+        <div id="oordeel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EPILOOG -->
+  <div class="overlay" id="epiloogOverlay">
+    <div class="vel" id="epiloogVel">
+      <div class="velkop"><span class="dnr">EPILOGUE</span><h2>Case closed</h2>
+        <button class="sluit" data-sluit="epiloogOverlay">close</button></div>
+      <div class="doctekst" id="epiloogTekst"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
 <script>
-(function(){
 "use strict";
-var P=JSON.parse(document.getElementById("gfpro").textContent),KEY="gf_pro_code";
-var T={
- en:{reeks:"Enigma Mystery · Pro file",stempel:"Sealed",lead:"This file is sealed. It opens with a Pro pass: one pass unlocks the whole archive.",label:"Pass code",knop:"Open the file",koop:"Get the Pro pass",klein:"Your code is remembered on this device.",terug:"Back to the archive",bezig:"Opening the file…",fout:"That code doesn’t open this file. Check for typos and try again.",oud:"Your saved code no longer works. Enter your current code.",geen:"This browser can’t open sealed files. Try a recent Chrome, Safari, Firefox or Edge."},
- nl:{reeks:"Enigma Mystery · Pro-dossier",stempel:"Verzegeld",lead:"Dit dossier is verzegeld. Het gaat open met een Pro-pas: één pas opent het hele archief.",label:"Pascode",knop:"Open het dossier",koop:"Haal de Pro-pas",klein:"Je code wordt op dit apparaat onthouden.",terug:"Terug naar het archief",bezig:"Dossier wordt geopend…",fout:"Die code opent dit dossier niet. Controleer op typfouten en probeer opnieuw.",oud:"Je bewaarde code werkt niet meer. Vul je huidige code in.",geen:"Deze browser kan verzegelde dossiers niet openen. Probeer een recente Chrome, Safari, Firefox of Edge."}
+/* ============================ DATA ============================ */
+const SLEUTEL='switchroom_p1_en_v1';
+const ASSEN={
+  dader:["Hester Blakemore","Rufus Kane","Odile Marchant","Toby Alderman","Casper Dunmore"],
+  locatie:["studio","back office","storage loft","courtyard","exhibition room"],
+  voorwerp:["bronze casting mould","marble mortar","brass candlestick","glass decanter","wooden stretcher frame"],
+  motief:["unpaid debt","burying a forgery","rejected affection","threat of dismissal","inheritance dispute"]
 };
-var lang=P.lang==="nl"?"nl":"en",melding=null;
-function $(i){return document.getElementById(i)}
-function tekst(){
-  var t=T[lang];document.documentElement.lang=lang;
-  [].forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=t[e.getAttribute("data-t")]});
-  [].forEach.call(document.querySelectorAll(".taal button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===lang)});
-  $("gfMelding").textContent=melding?t[melding]:"";
+const OPLOSSING={dader:"Odile Marchant",locatie:"storage loft",voorwerp:"marble mortar",motief:"burying a forgery"};
+const CONTROLECODE="3322";
+const FEITEN={
+  F1:"Toby held the front desk without a break from 9:00 to 9:30 — two guests confirm it. Toby cannot be the killer.",
+  F2:"The wound has a smooth, rounded impact edge; no glass splinters, no wood fibres. The decanter and the stretcher frame are out.",
+  F3:"Only the marble mortar is missing from the studio; the candlestick and the casting mould were recovered and are forensically clean.",
+  F4:"The body was moved — and therefore the killing happened — between 9:05 and 9:35.",
+  F5:"Chalk dust and jute fibre on the clothing occur in one room only, the storage loft. That is where he died.",
+  F6:"Rufus is mistaken: three guests and Hester put him in the exhibition room from 9:00 to 9:30. Rufus is out.",
+  F7:"The loft padlock (type R4, not forced) matches keys on three rings only: Odile\u2019s, Rufus\u2019s and Toby\u2019s.",
+  F8:"On Monday Everard was to have the autumn-sale panel declared a forgery. The motive: burying that forgery."
+};
+const SUDOKU_PUZZEL=[[3,0,0,1,0,0],[4,0,1,0,0,6],[0,0,6,2,0,0],[0,1,4,5,0,0],[6,0,3,4,0,5],[1,4,0,0,0,0]];
+const SUDOKU_OPL=[[3,6,2,1,5,4],[4,5,1,3,2,6],[5,3,6,2,4,1],[2,1,4,5,6,3],[6,2,3,4,1,5],[1,4,5,6,3,2]];
+const SUD_RIJEN=["Linden","Blakemore","Kane","Marchant","Alderman","Dunmore"];
+const SUD_KOL=["19:00","19:30","20:00","20:30","21:00","21:30"];
+const KW=[
+  {clue:"What Rufus had put in red lead that afternoon (6)",antw:"LINTEL",merk:1},
+  {clue:"Toby\u2019s nine o\u2019clock duty, per the roster \u2014 one word (9)",antw:"FRONTDESK",merk:3},
+  {clue:"Rufus\u2019s stock in trade (6)",antw:"FRAMES",merk:1},
+  {clue:"Standing open above the loft that night (8)",antw:"SKYLIGHT",merk:8},
+  {clue:"The artwork from the autumn sale (5)",antw:"PANEL",merk:5},
+  {clue:"Turning all evening in the exhibition room (10)",antw:"GRAMOPHONE",merk:3},
+  {clue:"The host\u2019s family name (6)",antw:"LINDEN",merk:4},
+  {clue:"Everard\u2019s own nine o\u2019clock duty on the roster (7)",antw:"RECORDS",merk:6},
+  {clue:"Standing empty on the drinks table (8)",antw:"DECANTER",merk:2},
+  {clue:"Where Casper smoked his cigar (9)",antw:"COURTYARD",merk:4}
+];
+const KW_CODE="LOFTLADDER";
+const TAXATIELIJST=["easel, oak","pigment cabinet (36 drawers)","bronze casting mould","marble mortar","brass candlestick","glass decanter, cut","wooden stretcher frame, weighted","loupe on brass stand","varnish bottle, unopened","brush jar, blue delftware","book end, plaster","palette, mahogany"];
+const POLITIELIJST=["easel, oak","pigment cabinet (36 drawers)","bronze casting mould","brass candlestick","glass decanter, cut","wooden stretcher frame, weighted","loupe on brass stand","varnish bottle, unopened","brush jar, blue delftware","book end, plaster","palette, mahogany"];
+const KV_ZINNEN=[
+  {wie:"RUFUS KANE",zin:"\u201cNine to half past, I was alone in my workshop across the yard. Nobody saw me. That\u2019s the truth of it.\u201d"},
+  {wie:"HESTER BLAKEMORE",zin:"\u201cAt a quarter past nine Rufus was showing the guests his new hanging system in the exhibition room. He was there for the whole tour.\u201d"},
+  {wie:"CASPER DUNMORE",zin:"\u201cI smoked in the courtyard until five past nine. When the rain came on, I went inside.\u201d"},
+  {wie:"TOBY ALDERMAN",zin:"\u201cI never once left the front desk between nine and half past.\u201d"},
+  {wie:"ODILE MARCHANT",zin:"\u201cI had my break around nine and stepped out for some air. Where exactly? Just \u2014 outside.\u201d"},
+  {wie:"GUEST NOTE",zin:"\u201cThree guests independently state that the framemaker was in the exhibition room from 9:00 to 9:30, talking about hanging systems.\u201d"}
+];
+const KV_GOED=[0,5]; // Rufus's claim vs the guest note (0+1 is equally valid)
+const KV_ALT=[0,1];
+const BOSSEN=[
+  {naam:"Blakemore",sleutels:[[1,3,1,2],[2,2,1,1]]},
+  {naam:"Kane",sleutels:[[3,1,2,2],[2,1,3,1],[1,2,2,3]]},
+  {naam:"Marchant",sleutels:[[2,1,3,1],[1,1,2,2]]},
+  {naam:"Alderman",sleutels:[[3,2,1,1],[2,1,3,1]]},
+  {naam:"Dunmore",sleutels:[[1,2,1,3],[3,3,1,2]]}
+];
+const R4=[2,1,3,1];
+const BOS_GOED=["Kane","Marchant","Alderman"];
+const HINTS={
+  P1:["The coffee ring sits square over the one column you need: 9:00. Rebuild the rest of the roster first.",
+      "Every row, every column and every 2\u00d73 block holds duties 1 through 6 exactly once. Start where four numbers are already given.",
+      "Work column by column: which duty is missing, and which square is the only one left for it? The 9:00 column falls out on its own \u2014 top to bottom it reads 5-2-4-6-1-3. Then set duty 1 against the guest note in the police report."],
+  P2:["Every answer is sitting in plain sight in the police report, the statements and the duty roster. Read first, solve second.",
+      "Word 8 sends you back to the roster: which duty number does Linden himself hold at 9:00 \u2014 and what is that duty called? The gold squares, read top to bottom, spell a word.",
+      "The marked letters spell the way up to where the sealed file is waiting. Ten letters, and you climb it."],
+  P3:["Read the two lists line against line. One item appears on only one of them.",
+      "The valuation lists twelve items, the police inventory eleven. Tick off everything that appears on both.",
+      "What\u2019s gone is made of stone. And read the forensic footnote under the police list \u2014 it settles the two metal items for you."],
+  P4:["The gardener swept the courtyard at 8:45 \u2014 dry and clean. So when did it turn to mud?",
+      "The drag marks are pressed <em>into</em> mud. Mud needs rain. The weather log gives you the minute it started.",
+      "Rain began at 9:05; the body was found at 9:35. The move has to sit between those two times."],
+  P5:["The lab sample came off the victim\u2019s clothing. Which room carries exactly that dust profile?",
+      "Find the row in the table where chalk dust and jute fibre both read \u2018yes\u2019.",
+      "Only one room pairs chalk dust with jute \u2014 the one where the stretcher frames and the packing burlap are stored."],
+  P6:["One statement collides with something the room already knows. Who <em>can\u2019t</em> have been where he says he was?",
+      "Set what Rufus says about himself against what others say about him. Pick the two lines that cannot both stand.",
+      "Rufus says: alone in the workshop. The guest note (and Hester) put him in the exhibition room for the whole half hour. Both cannot be true \u2014 and three independent guests outweigh one man\u2019s memory of his own evening."],
+  P7:["The tags have rotted off; only the bittings count. The loft lock\u2019s profile is printed on the issue card.",
+      "Compare the R4 profile \u2014 the four tooth heights \u2014 against every key on every ring. More than one ring may carry a match.",
+      "Three rings carry a key cut exactly 2-1-3-1: the framemaker\u2019s, the dealer\u2019s and the intern\u2019s."],
+  P8:["The dictation belt drops out twice. You have met both words already, elsewhere in the file.",
+      "Gap A is the five-letter artwork from the autumn sale \u2014 it turns up on the interview form as well. Gap B you build from the loose letters in the margin.",
+      "Gap A: PANEL. Gap B is an anagram of G-R-Y-F-O-R-E: what you call a fake, in seven letters."],
+  M:["Start with the columns you already hold outright: scene and motive.",
+      "Weapon: set the post-mortem (what it <em>wasn\u2019t</em>) against the inventory (what\u2019s gone). Killer: begin with who could get onto the loft at all (F7), then strike the alibis (F1, F6).",
+      "F7 leaves three names. F1 clears the intern, F6 clears the framemaker. Who is left standing \u2014 and whose \u2018bit of air\u2019 at nine o\u2019clock was seen by nobody at all?"]
+};
+
+/* ---------- documentteksten ---------- */
+const DOCS=[
+ {id:"D1",titel:"Police report 44-P1",tag:"read",html:`
+  <p><span class="stempelRood">CONFIDENTIAL</span></p>
+  <p><b>Case:</b> death of Everard Linden (67), restorer, premises known as &ldquo;The Blue Beam&rdquo;, 9 Coppersmith Wharf.</p>
+  <p><b>Occasion.</b> Private autumn viewing, doors at 7:00 p.m. Present: the host and five invited guests.
+  At <b>9:35</b> Hester Blakemore found the deceased on the floor of the <b>studio</b>. The gramophone in the
+  exhibition room was still turning. The <b>skylight above the storage loft stood open</b>; the padlock of the loft
+  hatch hung undamaged in its hasp.</p>
+  <h4>Those present</h4>
+  <table class="docTabel"><tr><th>name</th><th>capacity</th><th>noted at first interview</th></tr>
+  <tr><td>Hester Blakemore</td><td>business partner</td><td>named in Everard&rsquo;s will (inheritance dispute)</td></tr>
+  <tr><td>Rufus Kane</td><td>framemaker, rents the workshop</td><td>his affection for Blakemore was mocked by the host</td></tr>
+  <tr><td>Odile Marchant</td><td>art dealer</td><td>sold the autumn-sale panel on the studio&rsquo;s behalf</td></tr>
+  <tr><td>Toby Alderman</td><td>intern</td><td>the host was minded to end the placement (threat of dismissal)</td></tr>
+  <tr><td>Casper Dunmore</td><td>collector, regular buyer</td><td>three unpaid invoices (unpaid debt)</td></tr></table>
+  <h4>The premises</h4>
+  <p class="mono">main house: studio &middot; back office &middot; exhibition room &mdash; across the <b>courtyard</b>: the workshop (Kane) and the shed, with the <b>storage loft</b> above it (reached by a hatch and padlock).</p>
+  <h4>Guest note (material)</h4>
+  <p class="citaat">Two guests confirm independently that <b>the intern held the front desk without a break from 9:00
+  to 9:30</b>. Three guests state that <b>the framemaker was in the exhibition room from 9:00 to 9:30</b>, talking
+  about hanging systems.</p>
+  <p><em>Trace note: drag marks run across the courtyard, pressed into mud. See weather log (D6).</em></p>`},
+ {id:"D2",titel:"Statements",tag:"read",html:`
+  <h4>Extracts, first interviews</h4>
+  <div class="citaat"><span class="wie">HESTER BLAKEMORE</span>"I led the tour from nine o\'clock on.
+  At a quarter past, Rufus showed the guests his new hanging system. At 9:35 I went looking for Everard &mdash; and found him."</div>
+  <div class="citaat"><span class="wie">RUFUS KANE</span>"That afternoon I\'d put a lintel from the workshop into red lead.
+  The evening? Nine to half past I was alone in my workshop. I supply frames, not conversation."</div>
+  <div class="citaat"><span class="wie">ODILE MARCHANT</span>"The autumn-sale panel was m&iacute;ne to sell, yes.
+  Around nine I had my break and stepped out for some air. Where? Just outside. It was raining, so it didn\'t last long."</div>
+  <div class="citaat"><span class="wie">TOBY ALDERMAN</span>"I was behind the front desk from nine until half past.
+  The decanter on the drinks table was already empty, so there wasn\'t much for me to pour."</div>
+  <div class="citaat"><span class="wie">CASPER DUNMORE</span>"I smoked my cigar in the courtyard until the rain started,
+  five past nine. Everard and I disagreed about invoices, never about friendship."</div>
+  <div class="citaat"><span class="wie">HOUSEHOLD</span>"The gramophone turned all evening in the exhibition room.
+  The host carried his dictation machine everywhere &mdash; belt D8 has been secured."</div>`},
+ {id:"D3",titel:"Duty roster (P1)",tag:"puzzel",puzzel:"P1"},
+ {id:"D4",titel:"Interview form (P2)",tag:"puzzel",puzzel:"P2"},
+ {id:"D5",titel:"Inventory (P3)",tag:"puzzel",puzzel:"P3"},
+ {id:"D6",titel:"Weather log &amp; traces (P4)",tag:"puzzel",puzzel:"P4"},
+ {id:"D7",titel:"Key board (P7)",tag:"puzzel",puzzel:"P7"},
+ {id:"D8",titel:"Dictation belt (P8)",tag:"puzzel",puzzel:"P8"},
+ {id:"D9",titel:"Sealed: further findings",tag:"sealed",slot:true}
+];
+
+/* ============================ STATE ============================ */
+let S=null;
+function nieuweStaat(){return {
+  fase:"omslag", geluid:false,
+  opgelost:{}, feiten:[], d9open:false,
+  hints:{}, strepen:{}, pogingen:0, klaar:false,
+  sud:SUDOKU_PUZZEL.map(r=>r.map(v=>v||"")),
+  kw:KW.map(w=>""), kv:[], bos:[]
+};}
+function bewaar(){try{localStorage.setItem(SLEUTEL,JSON.stringify(S));}catch(e){}}
+function laadStaat(){
+  try{const r=localStorage.getItem(SLEUTEL); if(r){S=Object.assign(nieuweStaat(),JSON.parse(r));return;}}catch(e){}
+  S=nieuweStaat();
 }
-function get(){try{return localStorage.getItem(KEY)||""}catch(e){return""}}
-function set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}
-function norm(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
-function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-async function ontsleutel(code){
-  var S=crypto.subtle,enc=new TextEncoder();
-  var basis=await S.importKey("raw",enc.encode(norm(code)),"PBKDF2",false,["deriveKey"]);
-  var kek=await S.deriveKey({name:"PBKDF2",salt:b64(P.salt),iterations:P.it,hash:"SHA-256"},basis,{name:"AES-GCM",length:256},false,["decrypt"]);
-  var ck=null;
-  for(var i=0;i<P.keys.length&&!ck;i++){
-    var w=b64(P.keys[i]);
-    try{ck=await S.decrypt({name:"AES-GCM",iv:w.subarray(0,12)},kek,w.subarray(12))}catch(e){}
+
+/* ============================ AUDIO ============================ */
+let AC=null;
+function audio(){if(!S.geluid)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC;}catch(e){return null;}}
+function toon(freq,dur,type,vol){const ac=audio();if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(0.0001,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(vol||0.08,ac.currentTime+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+(dur||0.2));
+  o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+(dur||0.2)+0.05);}
+function sfxPapier(){const ac=audio();if(!ac)return;const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*0.12,ac.sampleRate);
+  const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2)*0.25;
+  const f=ac.createBiquadFilter();f.type="highpass";f.frequency.value=1200;n.buffer=b;n.connect(f).connect(ac.destination);n.start();}
+function sfxStempel(){toon(110,0.15,"triangle",0.15);setTimeout(()=>toon(70,0.2,"sine",0.12),40);}
+function sfxGoed(){toon(523,0.12,"sine",0.07);setTimeout(()=>toon(659,0.12,"sine",0.07),110);setTimeout(()=>toon(784,0.25,"sine",0.07),220);}
+function sfxFout(){toon(196,0.25,"sawtooth",0.05);}
+
+/* ============================ HULP ============================ */
+const $=id=>document.getElementById(id);
+function toast(txt){const t=$("toast");t.textContent=txt;t.classList.add("zien");
+  clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove("zien"),2600);}
+function toonScherm(id){document.querySelectorAll(".scherm").forEach(s=>s.classList.remove("actief"));$(id).classList.add("actief");}
+function openOverlay(id){$(id).classList.add("actief");sfxPapier();}
+function sluitOverlay(id){$(id).classList.remove("actief");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+/* ============================ FEITEN ============================ */
+function noteerFeit(id){
+  if(S.feiten.includes(id))return;
+  S.feiten.push(id);bewaar();stempelKlap("LOGGED \u2022 "+id);
+  toast("Fact "+id+" logged on the evidence board.");
+  tekenFeiten();tekenBureau();
+}
+function tekenFeiten(){
+  const el=$("feitenLijst");
+  if(!S.feiten.length){el.innerHTML='<p><em>No facts logged yet. Crack a puzzle, then press &ldquo;Log fact&rdquo;.</em></p>';return;}
+  el.innerHTML=[...S.feiten].sort().map(f=>'<div class="feitkaart"><span class="fid">'+f+'</span> '+esc(FEITEN[f])+'</div>').join("");
+}
+function tekenAsPanelen(){
+  const el=$("asPanelen");const namen={dader:"Killer",locatie:"Scene",voorwerp:"Weapon",motief:"Motive"};
+  el.innerHTML=Object.keys(ASSEN).map(as=>'<div><b style="font-size:.8rem;letter-spacing:.08em">'+namen[as].toUpperCase()+'</b>'+
+    '<div class="aslijst">'+ASSEN[as].map((o,i)=>{
+      const key=as+":"+i,ges=S.strepen[key]?" streep":"";
+      return '<button data-streep="'+key+'" class="'+ges.trim()+'">'+esc(o)+'</button>';
+    }).join("")+'</div></div>').join("");
+  el.querySelectorAll("[data-streep]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.streep;S.strepen[k]=!S.strepen[k];bewaar();b.classList.toggle("streep");toon(330,0.05,"square",0.03);
+  }));
+}
+
+/* ---------- realisme: illustraties & briefhoofd ---------- */
+function briefhoofd(pv,datum){
+  return '<div class="briefhoofd"><span><b>CITY POLICE</b> &middot; CRIMINAL INVESTIGATION</span>'+
+  '<span>P.V. '+pv+'</span><span>'+datum+'</span></div>';
+}
+function plattegrondSVG(){
+  return '<svg class="fotoSVG" viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="floor plan">'+
+  '<defs><radialGradient id="pgl" cx="30%" cy="20%" r="90%"><stop offset="0%" stop-color="#c9a35c" stop-opacity=".18"/><stop offset="75%" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+  '<pattern id="water" width="26" height="9" patternUnits="userSpaceOnUse"><path d="M0 5 Q6.5 1 13 5 T26 5" fill="none" stroke="#2c4a63" stroke-width="1.1"/></pattern></defs>'+
+  '<rect width="640" height="330" fill="#101a14"/><rect width="640" height="330" fill="url(#pgl)"/>'+
+  '<rect x="0" y="270" width="640" height="60" fill="#12202e"/><rect x="0" y="270" width="640" height="60" fill="url(#water)" opacity=".7"/>'+
+  '<text x="18" y="308" fill="#4d6b85" font-family="Courier New" font-size="13" letter-spacing="4">COPPERSMITH WHARF</text>'+
+  '<g stroke="#c9bda0" stroke-width="1.6" fill="#1c2a20">'+
+  '<rect x="60" y="86" width="300" height="170"/>'+
+  '<line x1="200" y1="86" x2="200" y2="256"/><line x1="200" y1="176" x2="360" y2="176"/>'+
+  '<rect x="420" y="60" width="150" height="90"/><rect x="420" y="186" width="150" height="70"/></g>'+
+  '<g fill="#e8dcbd" font-family="Courier New" font-size="12" letter-spacing="1">'+
+  '<text x="86" y="140">STUDIO</text><text x="86" y="158" font-size="10" fill="#a4322a">&#10013; found 9:35</text>'+
+  '<text x="226" y="122">EXHIBITION</text><text x="226" y="136">ROOM</text><text x="230" y="152" font-size="10" fill="#8d8368">&#9834; gramophone</text>'+
+  '<text x="226" y="212">BACK OFFICE</text>'+
+  '<text x="446" y="96">WORKSHOP</text><text x="446" y="110" font-size="10" fill="#8d8368">(Kane)</text>'+
+  '<text x="446" y="216">SHED</text><text x="446" y="232" font-size="10" fill="#c9a35c">&#9650; STORAGE LOFT</text>'+
+  '<text x="446" y="246" font-size="10" fill="#8d8368">hatch + padlock</text>'+
+  '<text x="380" y="178" font-size="11" fill="#8d8368" transform="rotate(90 380 178)">COURTYARD</text></g>'+
+  '<path d="M368 150 C392 160 400 190 396 218" fill="none" stroke="#a4322a" stroke-width="2.4" stroke-dasharray="7 5"/>'+
+  '<text x="330" y="248" fill="#a4322a" font-family="Courier New" font-size="10">drag marks (mud)</text>'+
+  '<circle cx="500" cy="170" r="3" fill="#c9a35c"/><text x="470" y="166" fill="#c9a35c" font-family="Courier New" font-size="9">skylight open</text>'+
+  '<rect x="360" y="86" width="60" height="170" fill="none"/>'+
+  '</svg><div class="fotolabel">scene sketch, drawn up by Sgt. V. Merrow &mdash; <span class="paraaf">vM</span></div>';
+}
+function regengrafiekSVG(){
+  const st=[["8:45",0],["8:50",0],["8:55",0],["9:00",0],["9:05",2],["9:10",3],["9:15",3.4],["9:20",2.4],["9:25",1],["9:30",0],["9:35",0]];
+  let s='<svg class="fotoSVG" viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="rainfall chart">';
+  s+='<rect width="640" height="210" fill="#0f1712"/>';
+  s+='<text x="18" y="26" fill="#c9a35c" font-family="Courier New" font-size="13" letter-spacing="2">RAINFALL PER 5 MIN (mm) &mdash; COPPERSMITH WHARF STATION</text>';
+  st.forEach((p,i)=>{
+    const x=40+i*54,h=p[1]*34,y=160-h;
+    s+='<rect x="'+x+'" y="'+y+'" width="26" height="'+h+'" fill="#3b6c8e" opacity=".9"/>';
+    if(p[1]>0)s+='<rect x="'+x+'" y="'+y+'" width="26" height="3" fill="#79b6d9"/>';
+    s+='<text x="'+(x-4)+'" y="182" fill="#8d8368" font-family="Courier New" font-size="10">'+p[0]+'</text>';
+  });
+  s+='<line x1="30" y1="160" x2="620" y2="160" stroke="#c9bda0" stroke-width="1"/>';
+  s+='<rect x="334" y="52" width="24" height="10" fill="#d9e6ee" opacity=".85"/><text x="362" y="61" fill="#d9e6ee" font-family="Courier New" font-size="10">hail 9:12&ndash;9:14</text>';
+  s+='<text x="472" y="140" fill="#a4322a" font-family="Courier New" font-size="11">dry before 9:05</text>';
+  s+='</svg><div class="fotolabel">weather station extract, annex to report &mdash; <span class="paraaf">vM</span></div>';
+  return s;
+}
+
+/* ============================ BUREAU ============================ */
+function tekenBureau(){
+  const el=$("dossiers");
+  el.innerHTML=DOCS.map(d=>{
+    const slot=d.slot&&!S.d9open;
+    const klaar=d.puzzel&&S.opgelost[d.puzzel];
+    const kl="doc-kaart"+(d.puzzel?" puzzeldoc":"")+(slot?" vergrendeld":"");
+    const badge=slot?'<span class="slotje">&#128274;</span>':(klaar?'<span class="vink">&#10003;</span>':"");
+    const rot=((d.id.charCodeAt(1)*7+d.id.length*13)%5-2)*0.55;
+    const clip=(DOCS.indexOf(d)%3===1)?'<span class="paperclip"></span>':'';
+    return '<div class="'+kl+'" data-doc="'+d.id+'" style="--rot:'+rot+'deg">'+clip+badge+
+      '<div class="dnr">'+d.id+'</div><h3>'+esc(d.titel)+'</h3><div class="dtag">'+
+      (slot?"code required":(d.tag==="puzzel"?"puzzle &middot; yields a fact":d.tag))+'</div></div>';
+  }).join("");
+  el.querySelectorAll("[data-doc]").forEach(k=>k.addEventListener("click",()=>openDoc(k.dataset.doc)));
+}
+function hintBalkHTML(pid){
+  const n=S.hints[pid]||0;let html='<div class="hintbalk"><span class="mono" style="font-size:.68rem;color:var(--inktlicht)">HINTS: </span>';
+  for(let i=1;i<=3;i++){
+    html+= i<=n ? '' : '<button data-hint="'+pid+':'+i+'"'+(i>n+1?' disabled':'')+'>hint '+i+'</button>';
   }
-  if(!ck)return null;
-  var k=await S.importKey("raw",ck,"AES-GCM",false,["decrypt"]);
-  var d=b64(P.data),plat=await S.decrypt({name:"AES-GCM",iv:d.subarray(0,12)},k,d.subarray(12));
-  if(P.z)plat=await new Response(new Blob([plat]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-  return new TextDecoder().decode(plat);
+  html+='<div class="hinttekst">'+(HINTS[pid]||[]).slice(0,n).map((h,i)=>'<p><b>'+(i+1)+'.</b> '+esc(h)+'</p>').join("")+'</div></div>';
+  return html;
 }
-async function probeer(code,stil){
-  var html=null;
-  try{html=await ontsleutel(code)}catch(e){html=null}
-  if(html==null)return false;
-  set(norm(code));
-  try{var u=new URL(location.href);if(u.searchParams.has("code")){u.searchParams.delete("code");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}
-  document.open();document.write(html);document.close();
-  return true;
+function koppelHints(container){
+  container.querySelectorAll("[data-hint]").forEach(b=>b.addEventListener("click",()=>{
+    const [pid,nr]=b.dataset.hint.split(":");
+    S.hints[pid]=Math.max(S.hints[pid]||0,parseInt(nr,10));bewaar();
+    const doc=DOCS.find(d=>d.puzzel===pid);
+    if(pid==="M"){tekenMatrixHints();}else if(doc){openDoc(doc.id);}else if(pid==="P5"){openDoc("D9");}
+  }));
 }
-function toon(m){melding=m||null;document.body.classList.remove("wacht");tekst();if(!("ontouchstart" in window))$("gfCode").focus()}
-$("gfTitel").textContent=P.title;$("gfTeaser").textContent=P.teaser||"";if(!P.teaser)$("gfTeaser").style.display="none";
-$("gfKoop").href=P.kofi;$("gfTerug").href=P.hub;
-[].forEach.call(document.querySelectorAll(".taal button"),function(b){b.onclick=function(){lang=b.getAttribute("data-l");tekst()}});
-$("gfForm").onsubmit=async function(e){
-  e.preventDefault();var k=document.querySelector(".open");k.disabled=true;$("gfMelding").textContent="";
-  var ok=await probeer($("gfCode").value);
-  if(!ok){k.disabled=false;melding="fout";tekst();$("gfCode").select()}
+function tekenMatrixHints(){
+  const el=$("matrixHints");el.innerHTML=hintBalkHTML("M");koppelHints(el);
+}
+
+/* ============================ DOCUMENT OPENEN ============================ */
+let huidigDoc=null;
+function openDoc(id){
+  const d=DOCS.find(x=>x.id===id);if(!d)return;
+  if(d.slot&&!S.d9open){vraagCode();return;}
+  huidigDoc=id;
+  const vel=$("docVel");
+  let binnen="";
+  const KOPPEN={D1:['44-P1/63','16 okt. 1963'],D2:['44-P1/63 bijl. 2','17 okt. 1963'],
+    D3:['44-P1/63 bijl. 3','aangetroffen ter plaatse'],D4:['44-P1/63 bijl. 4','archiefdienst'],
+    D5:['44-P1/63 bijl. 5','17 okt. 1963'],D6:['44-P1/63 bijl. 6','weerstation'],
+    D6A:['44-P1/63 bijl. 7','tweede verhoor'],D7:['44-P1/63 bijl. 8','fotodienst'],
+    D8:['44-P1/63 bijl. 9','technische dienst'],D9:['44-P1/63 bijl. 10','GERECHTELIJK LAB']};
+  if(d.id==="D9") binnen=htmlD9();
+  else if(d.puzzel) binnen=PZ[d.puzzel].html();
+  else binnen='<div class="doctekst">'+d.html+'</div>';
+  if(KOPPEN[d.id]) binnen='<div class="doctekst">'+briefhoofd(KOPPEN[d.id][0],KOPPEN[d.id][1])+'</div>'+binnen;
+  if(d.id==="D1") binnen+= '<div class="doctekst">'+plattegrondSVG()+'</div>';
+  vel.innerHTML='<div class="velkop"><span class="dnr">'+d.id+'</span><h2>'+esc(d.titel)+'</h2>'+
+    '<button class="sluit" data-sluit="docOverlay">close</button></div>'+binnen;
+  vel.querySelectorAll("[data-sluit]").forEach(b=>b.addEventListener("click",()=>sluitOverlay(b.dataset.sluit)));
+  if(d.puzzel&&PZ[d.puzzel].koppel)PZ[d.puzzel].koppel(vel);
+  if(d.id==="D9")koppelD9(vel);
+  koppelHints(vel);
+  openOverlay("docOverlay");vel.scrollTop=0;
+}
+function vraagCode(){
+  const vel=$("docVel");
+  vel.innerHTML='<div class="velkop"><span class="dnr">D9</span><h2>Sealed file</h2>'+
+   '<button class="sluit" data-sluit="docOverlay">close</button></div>'+
+   '<div class="doctekst"><p><span class="stempelRood">SEALED</span></p>'+
+   '<p>The further findings are sealed. The seal carries no name, only a line of writing: '+
+   '<em>&ldquo;the way up is spelled out by the witnesses themselves&rdquo;</em> &mdash; see the interview form (D4).</p>'+
+   '<label class="plabel">PASSWORD (10 letters)</label>'+
+   '<input class="pinvoer" id="codeInvoer" maxlength="12" autocomplete="off" style="text-transform:uppercase">'+
+   '<button class="pknop" id="codeKnop">Break the seal</button><div class="uitkomst" id="codeUit"></div></div>';
+  vel.querySelectorAll("[data-sluit]").forEach(b=>b.addEventListener("click",()=>sluitOverlay(b.dataset.sluit)));
+  $("codeKnop").addEventListener("click",()=>{
+    const v=($("codeInvoer").value||"").trim().toUpperCase();
+    if(v===KW_CODE){S.d9open=true;bewaar();sfxGoed();toast("Seal broken \u2014 D9 is open.");tekenBureau();openDoc("D9");}
+    else{const u=$("codeUit");u.className="uitkomst fout";u.textContent="The seal does not give.";sfxFout();}
+  });
+  openOverlay("docOverlay");
+}
+function htmlD9(){
+  return '<div class="doctekst"><p><span class="stempelRood">SEAL BROKEN</span></p>'+
+  '<h4>Post-mortem (extract)</h4>'+
+  '<p>Cause of death: a single blow to the back of the head. The impact edge is <b>smooth and rounded</b>; '+
+  'the wound contains <b>no glass splinters and no wood fibres</b>. Death consistent with 9:00&ndash;9:30 p.m. '+
+  'The body was dragged after death.</p>'+
+  '<button class="feitknop" data-noteer="F2" '+(S.feiten.includes("F2")?"disabled":"")+'>Log fact F2</button>'+
+  '<div class="puzzelblok"><h4>Laboratory dust profiles (P5)</h4>'+
+  '<p style="font-size:.84rem">Sample taken from the victim\'s clothing: <b>chalk dust + jute fibre</b>. '+
+  'Reference profile for each room:</p>'+
+  '<table class="docTabel"><tr><th>room</th><th>linseed oil</th><th>chalk dust</th><th>jute fibre</th><th>paper dust</th><th>candle wax</th><th>street grit</th></tr>'+
+  '<tr><td>studio</td><td>yes</td><td>yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>'+
+  '<tr><td>back office</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>yes</td><td>&mdash;</td><td>&mdash;</td></tr>'+
+  '<tr><td>storage loft</td><td>&mdash;</td><td>yes</td><td>yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>'+
+  '<tr><td>courtyard</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>yes</td></tr>'+
+  '<tr><td>exhibition room</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>yes</td><td>&mdash;</td></tr></table>'+
+  '<label class="plabel">WHERE DID THE KILLING HAPPEN?</label>'+
+  '<select class="pinvoer" id="p5keuze"><option value="">&mdash; choose a room &mdash;</option>'+
+  ASSEN.locatie.map(l=>'<option>'+l+'</option>').join("")+'</select>'+
+  '<button class="pknop" id="p5check">Check</button>'+
+  '<div class="uitkomst" id="p5uit"></div>'+
+  '<button class="feitknop" id="p5feit" data-noteer="F5" '+(S.opgelost.P5? (S.feiten.includes("F5")?"disabled":"") :"disabled")+'>Log fact F5</button>'+
+  hintBalkHTML("P5")+'</div></div>';
+}
+function koppelD9(vel){
+  vel.querySelectorAll("[data-noteer]").forEach(b=>b.addEventListener("click",()=>{noteerFeit(b.dataset.noteer);b.disabled=true;}));
+  const c=vel.querySelector("#p5check");
+  if(c)c.addEventListener("click",()=>{
+    const v=vel.querySelector("#p5keuze").value,u=vel.querySelector("#p5uit");
+    if(v==="storage loft"){S.opgelost.P5=true;bewaar();sfxGoed();
+      u.className="uitkomst goed";u.innerHTML="Correct. Chalk dust <em>and</em> jute fibre: the storage loft and nowhere else.";
+      vel.querySelector("#p5feit").disabled=S.feiten.includes("F5");}
+    else{u.className="uitkomst fout";u.textContent=v?"That room\'s dust profile doesn\'t match the sample.":"Choose a room first.";sfxFout();}
+  });
+}
+
+/* ============================ PUZZELS ============================ */
+const PZ={};
+
+/* ---- P1 sudoku ---- */
+PZ.P1={
+ html(){
+  let t='<div class="doctekst"><p>The host\'s roster for the evening. Everard split the six duties of hospitality '+
+  'across <em>all six</em> people in the house &mdash; <em>&ldquo;a guest who helps is a real guest.&rdquo;</em> '+
+  'Everyone took every duty exactly once; within each time slot, and within each 2&times;3 block of the form, every duty appears once. '+
+  'A knocked-over cup of coffee has made the <b>9:00</b> column unreadable.</p>'+
+  '<div class="legenda">1&nbsp;front desk &middot; 2&nbsp;the tour &middot; 3&nbsp;pouring wine &middot; '+
+  '4&nbsp;hanging frames &middot; 5&nbsp;records (gramophone) &middot; 6&nbsp;break</div>'+
+  '<div class="puzzelblok"><h4>Rebuild the roster (P1)</h4><div id="sud-wrap"><table id="sud"><tr><th></th>'+
+  SUD_KOL.map(k=>'<th>'+k+'</th>').join("")+'</tr>';
+  for(let r=0;r<6;r++){
+    t+='<tr><th class="rij">'+SUD_RIJEN[r]+'</th>';
+    for(let c=0;c<6;c++){
+      const kl=[];if(c===2)kl.push("br");if(r===1||r===3)kl.push("bb");if(c===4)kl.push("vlek");
+      const vast=SUDOKU_PUZZEL[r][c]!==0;
+      if(vast){kl.push("vast");t+='<td class="'+kl.join(" ")+'">'+SUDOKU_PUZZEL[r][c]+'</td>';}
+      else t+='<td class="'+kl.join(" ")+'"><input inputmode="numeric" maxlength="1" data-sud="'+r+':'+c+'" value="'+esc(S.sud[r][c]||"")+'"></td>';
+    }
+    t+='</tr>';
+  }
+  t+='</table></div><button class="pknop" id="sudCheck">Check the roster</button>'+
+  '<div class="uitkomst" id="sudUit"></div>'+
+  '<button class="feitknop" data-feit="F1" '+(S.opgelost.P1?(S.feiten.includes("F1")?"disabled":""):"disabled")+'>Log fact F1</button>'+
+  hintBalkHTML("P1")+'</div></div>';
+  return t;
+ },
+ koppel(vel){
+  vel.querySelectorAll("[data-sud]").forEach(inp=>inp.addEventListener("input",()=>{
+    inp.value=inp.value.replace(/[^1-6]/g,"");
+    const [r,c]=inp.dataset.sud.split(":").map(Number);S.sud[r][c]=inp.value;bewaar();
+    inp.parentElement.classList.remove("foutcel");
+  }));
+  vel.querySelector("#sudCheck").addEventListener("click",()=>{
+    let vol=true,goed=true;
+    vel.querySelectorAll("[data-sud]").forEach(inp=>{
+      const [r,c]=inp.dataset.sud.split(":").map(Number);
+      const v=parseInt(inp.value,10);
+      inp.parentElement.classList.remove("foutcel");
+      if(!v){vol=false;return;}
+      if(v!==SUDOKU_OPL[r][c]){goed=false;inp.parentElement.classList.add("foutcel");}
+    });
+    const u=vel.querySelector("#sudUit");
+    if(!vol){u.className="uitkomst fout";u.textContent="The roster isn\'t filled in yet.";sfxFout();return;}
+    if(!goed){u.className="uitkomst fout";u.textContent="There are errors in the roster (marked in red).";sfxFout();return;}
+    S.opgelost.P1=true;bewaar();sfxGoed();
+    u.className="uitkomst goed";
+    u.innerHTML="Roster rebuilt. Under the coffee ring (9:00): Linden&nbsp;5&nbsp;&middot; Blakemore&nbsp;2&nbsp;&middot; "+
+    "Kane&nbsp;4&nbsp;&middot; <b>Marchant&nbsp;6&nbsp;(break)</b>&nbsp;&middot; <b>Alderman&nbsp;1&nbsp;(front desk)</b>&nbsp;&middot; Dunmore&nbsp;3. "+
+    "The guest note in D1 backs it up: the intern really was there, the whole half hour.";
+    vel.querySelector("[data-feit='F1']").disabled=S.feiten.includes("F1");
+  });
+  vel.querySelectorAll("[data-feit]").forEach(b=>b.addEventListener("click",()=>{noteerFeit(b.dataset.feit);b.disabled=true;}));
+ }
 };
-tekst();
-(async function(){
-  if(!(window.crypto&&crypto.subtle)||(P.z&&typeof DecompressionStream==="undefined")){toon("geen");return}
-  var q="";try{q=new URL(location.href).searchParams.get("code")||""}catch(e){}
-  var bewaard=get();
-  if(q&&await probeer(q))return;
-  if(bewaard&&await probeer(bewaard))return;
-  if(bewaard&&!q)set("");
-  toon(q?"fout":(bewaard?"oud":null));
-})();
-})();
+
+/* ---- P2 verhoorformulier / woordraadsel ---- */
+PZ.P2={
+ html(){
+  let t='<div class="doctekst"><p>Records has boiled the file and the interviews down to ten clues. '+
+  'Fill in the answers; the <b>gold squares</b>, read top to bottom, spell the password to sealed file D9.</p>'+
+  '<div class="puzzelblok"><h4>Interview form (P2)</h4>';
+  KW.forEach((w,i)=>{
+    t+='<div class="kw-rij"><span class="kwnr">'+(i+1)+'</span><span class="kwclue">'+esc(w.clue)+'</span><span class="kw-cellen">';
+    for(let j=0;j<w.antw.length;j++){
+      const val=(S.kw[i]||"")[j]||"";
+      t+='<input maxlength="1" data-kw="'+i+':'+j+'" class="'+(j===w.merk-1?"merk":"")+'" value="'+esc(val)+'">';
+    }
+    t+='</span></div>';
+  });
+  t+='<button class="pknop" id="kwCheck">Check the answers</button><div class="uitkomst" id="kwUit"></div>'+
+  '<div id="kw-onthulling"></div>'+hintBalkHTML("P2")+'</div></div>';
+  return t;
+ },
+ koppel(vel){
+  vel.querySelectorAll("[data-kw]").forEach(inp=>{
+    inp.addEventListener("input",()=>{
+      inp.value=inp.value.replace(/[^a-zA-Z]/g,"").toUpperCase();
+      const [i,j]=inp.dataset.kw.split(":").map(Number);
+      const arr=(S.kw[i]||"").padEnd(KW[i].antw.length," ").split("");
+      arr[j]=inp.value||" ";S.kw[i]=arr.join("").replace(/\s+$/,"");bewaar();
+      if(inp.value){const nx=vel.querySelector('[data-kw="'+i+':'+(j+1)+'"]');if(nx)nx.focus();}
+    });
+  });
+  vel.querySelector("#kwCheck").addEventListener("click",()=>{
+    let allesGoed=true;
+    KW.forEach((w,i)=>{
+      let woord="";
+      for(let j=0;j<w.antw.length;j++){const inp=vel.querySelector('[data-kw="'+i+':'+j+'"]');woord+=(inp.value||"?");}
+      const goed=woord===w.antw;
+      for(let j=0;j<w.antw.length;j++){const inp=vel.querySelector('[data-kw="'+i+':'+j+'"]');inp.classList.toggle("kwgoed",goed);}
+      if(!goed)allesGoed=false;
+    });
+    const u=vel.querySelector("#kwUit");
+    if(allesGoed){
+      S.opgelost.P2=true;bewaar();sfxGoed();
+      u.className="uitkomst goed";u.textContent="All ten answers correct.";
+      vel.querySelector("#kw-onthulling").textContent="\u25B8 "+KW_CODE;
+      toast('Password found: '+KW_CODE);
+    }else{u.className="uitkomst fout";u.textContent="Not every answer is right yet (green = correct).";sfxFout();}
+  });
+ }
+};
+
+/* ---- P3 inventaris ---- */
+PZ.P3={
+ html(){
+  return '<div class="doctekst"><p>On the left: the studio valuation, drawn up last month. '+
+  'On the right: the police inventory taken on the night itself.</p>'+
+  '<div class="inv-kolommen"><div><h4>Valuation</h4><ul>'+TAXATIELIJST.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>'+
+  '<div><h4>Police inventory</h4><ul>'+POLITIELIJST.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
+  '<p style="font-size:.76rem;margin-top:.5rem"><em>Forensic footnote: casting mould and candlestick both swabbed &mdash; '+
+  'no blood, no recent prints; neither has been moved since the valuation.</em></p></div></div>'+
+  '<div class="puzzelblok"><h4>What is missing? (P3)</h4>'+
+  '<select class="pinvoer" id="p3keuze"><option value="">&mdash; choose an item &mdash;</option>'+
+  TAXATIELIJST.map(x=>'<option>'+esc(x)+'</option>').join("")+'</select>'+
+  '<button class="pknop" id="p3check">Check</button><div class="uitkomst" id="p3uit"></div>'+
+  '<button class="feitknop" data-feit="F3" '+(S.opgelost.P3?(S.feiten.includes("F3")?"disabled":""):"disabled")+'>Log fact F3</button>'+
+  hintBalkHTML("P3")+'</div></div>';
+ },
+ koppel(vel){
+  vel.querySelector("#p3check").addEventListener("click",()=>{
+    const v=vel.querySelector("#p3keuze").value,u=vel.querySelector("#p3uit");
+    if(v==="marble mortar"){S.opgelost.P3=true;bewaar();sfxGoed();
+      u.className="uitkomst goed";u.innerHTML="Correct: the <b>marble mortar</b> is gone &mdash; and the two metal items are demonstrably untouched.";
+      vel.querySelector("[data-feit='F3']").disabled=S.feiten.includes("F3");}
+    else{u.className="uitkomst fout";u.textContent=v?"That item is on both lists.":"Choose an item first.";sfxFout();}
+  });
+  vel.querySelectorAll("[data-feit]").forEach(b=>b.addEventListener("click",()=>{noteerFeit(b.dataset.feit);b.disabled=true;}));
+ }
+};
+
+/* ---- P4 weerlogboek ---- */
+PZ.P4={
+ html(){
+  return '<div class="doctekst">'+regengrafiekSVG()+'<h4>Extract, Coppersmith Wharf weather station</h4>'+
+  '<p class="mono">until 9:05 &mdash; dry<br>9:05&ndash;9:25 &mdash; rain (9 mm)<br>9:12&ndash;9:14 &mdash; brief hail<br>after 9:25 &mdash; dry</p>'+
+  '<h4>Trace report, courtyard</h4>'+
+  '<p>The gardener swept the courtyard at <b>8:45</b>: dry and clean. The drag marks running from the studio to the '+
+  'shed door are <b>pressed into mud</b>. The body was found at <b>9:35</b>.</p>'+
+  '<div class="puzzelblok"><h4>Window for the move (P4)</h4>'+
+  '<label class="plabel">NO EARLIER THAN (h:mm)</label><input class="pinvoer kort" id="p4a" placeholder="9:00" inputmode="numeric">'+
+  '<label class="plabel">NO LATER THAN (h:mm)</label><input class="pinvoer kort" id="p4b" placeholder="9:59" inputmode="numeric">'+
+  '<br><button class="pknop" id="p4check">Check</button><div class="uitkomst" id="p4uit"></div>'+
+  '<button class="feitknop" data-feit="F4" '+(S.opgelost.P4?(S.feiten.includes("F4")?"disabled":""):"disabled")+'>Log fact F4</button>'+
+  hintBalkHTML("P4")+'</div></div>';
+ },
+ koppel(vel){
+  const norm=v=>String(v||"").replace(/[^0-9]/g,"");
+  vel.querySelector("#p4check").addEventListener("click",()=>{
+    const a=norm(vel.querySelector("#p4a").value),b=norm(vel.querySelector("#p4b").value),u=vel.querySelector("#p4uit");
+    if((a==="905"||a==="2105")&&(b==="935"||b==="2135")){S.opgelost.P4=true;bewaar();sfxGoed();
+      u.className="uitkomst goed";u.innerHTML="Correct. There is no mud before <b>9:05</b>; by <b>9:35</b> the body was already lying there.";
+      vel.querySelector("[data-feit='F4']").disabled=S.feiten.includes("F4");}
+    else{u.className="uitkomst fout";u.textContent="That window doesn\'t fit the mud and the time of discovery.";sfxFout();}
+  });
+  vel.querySelectorAll("[data-feit]").forEach(b=>b.addEventListener("click",()=>{noteerFeit(b.dataset.feit);b.disabled=true;}));
+ }
+};
+
+/* ---- P6 kruisverhoor ---- */
+DOCS.splice(6,0,{id:"D6A",titel:"Cross-check (P6)",tag:"puzzel",puzzel:"P6"});
+PZ.P6={
+ html(){
+  return '<div class="doctekst"><p>Six statements, laid side by side. Exactly two of them cannot both be true. '+
+  '<b>Tap the two lines that rule each other out.</b></p>'+
+  '<div class="puzzelblok"><h4>Find the contradiction (P6)</h4><div id="kvLijst">'+
+  KV_ZINNEN.map((z,i)=>'<div class="kv-zin'+(S.kv.includes(i)?" gekozen":"")+'" data-kv="'+i+'"><span class="wie">'+z.wie+'</span>'+z.zin+'</div>').join("")+
+  '</div><button class="pknop" id="kvCheck">Check</button><div class="uitkomst" id="kvUit"></div>'+
+  '<button class="feitknop" data-feit="F6" '+(S.opgelost.P6?(S.feiten.includes("F6")?"disabled":""):"disabled")+'>Log fact F6</button>'+
+  hintBalkHTML("P6")+'</div></div>';
+ },
+ koppel(vel){
+  vel.querySelectorAll("[data-kv]").forEach(el=>el.addEventListener("click",()=>{
+    const i=parseInt(el.dataset.kv,10);
+    const pos=S.kv.indexOf(i);
+    if(pos>=0){S.kv.splice(pos,1);el.classList.remove("gekozen");}
+    else{if(S.kv.length>=2){const oud=S.kv.shift();const oudEl=vel.querySelector('[data-kv="'+oud+'"]');if(oudEl)oudEl.classList.remove("gekozen");}
+      S.kv.push(i);el.classList.add("gekozen");}
+    bewaar();toon(392,0.05,"square",0.03);
+  }));
+  vel.querySelector("#kvCheck").addEventListener("click",()=>{
+    const u=vel.querySelector("#kvUit");
+    const s=[...S.kv].sort((a,b)=>a-b).join(",");
+    if(s===KV_GOED.join(",")||s===KV_ALT.join(",")){
+      S.opgelost.P6=true;bewaar();sfxGoed();
+      u.className="uitkomst goed";
+      u.innerHTML="Right. Rufus says: alone in the workshop. Three independent guests <em>and</em> Hester put him in the "+
+      "exhibition room for the whole half hour. Three witnesses outweigh one man\'s memory: Rufus is <b>simply wrong</b> "+
+      "&mdash; and has talked himself out of being the killer without meaning to.";
+      vel.querySelector("[data-feit='F6']").disabled=S.feiten.includes("F6");
+    }else{u.className="uitkomst fout";u.textContent=S.kv.length<2?"Pick two statements.":"Those two can sit happily side by side.";sfxFout();}
+  });
+  vel.querySelectorAll("[data-feit]").forEach(b=>b.addEventListener("click",()=>{noteerFeit(b.dataset.feit);b.disabled=true;}));
+ }
+};
+
+/* ---- P7 sleutelbord ---- */
+function sleutelSVG(){
+  const tand=(x,y,prof,kleur)=>{
+    let p='<g>';
+    p+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="'+kleur+'" stroke-width="3"/>';
+    p+='<line x1="'+(x+9)+'" y1="'+y+'" x2="'+(x+52)+'" y2="'+y+'" stroke="'+kleur+'" stroke-width="4" stroke-linecap="round"/>';
+    prof.forEach((h,i)=>{p+='<line x1="'+(x+24+i*8)+'" y1="'+y+'" x2="'+(x+24+i*8)+'" y2="'+(y+4+h*4)+'" stroke="'+kleur+'" stroke-width="3.4" stroke-linecap="round"/>';});
+    return p+'</g>';
+  };
+  let s='<svg id="sleutelbord" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="key board">';
+  s+='<defs><radialGradient id="lamp" cx="50%" cy="0%" r="90%"><stop offset="0%" stop-color="#c9a35c" stop-opacity=".22"/><stop offset="70%" stop-color="#000" stop-opacity="0"/></radialGradient></defs>';
+  s+='<rect width="640" height="420" fill="url(#lamp)"/>';
+  s+='<text x="24" y="34" fill="#d8c9a4" font-family="Courier New" font-size="15" letter-spacing="3">KEY ISSUE CARD &mdash; STORAGE LOFT PADLOCK: TYPE R4</text>';
+  s+='<g>';
+  s+='<rect x="24" y="52" width="180" height="86" rx="6" fill="#1d150c" stroke="#c9a35c" stroke-width="1.2"/>';
+  s+='<text x="40" y="76" fill="#c9a35c" font-family="Courier New" font-size="13">R4 profile:</text>';
+  R4.forEach((h,i)=>{s+='<line x1="'+(56+i*16)+'" y1="100" x2="'+(56+i*16)+'" y2="'+(100+6+h*7)+'" stroke="#e8d7ae" stroke-width="6" stroke-linecap="round"/>';});
+  s+='</g>';
+  BOSSEN.forEach((b,bi)=>{
+    const bx=24+(bi%3)*206, by=170+Math.floor(bi/3)*120;
+    s+='<g data-bos="'+b.naam+'">';
+    s+='<rect x="'+bx+'" y="'+by+'" width="190" height="104" rx="6" fill="#241a10" stroke="#6d5a3a" stroke-width="1"/>';
+    s+='<text x="'+(bx+12)+'" y="'+(by+22)+'" fill="#d8c9a4" font-family="Courier New" font-size="13">ring &middot; '+b.naam+'</text>';
+    b.sleutels.forEach((prof,si)=>{s+=tand(bx+18,by+44+si*24,prof,"#cbb98e");});
+    s+='</g>';
+  });
+  s+='</svg>';
+  return s;
+}
+PZ.P7={
+ html(){
+  return '<div class="doctekst"><p>The key rings of all five, taken in as they left. The tags have rotted off the '+
+  'keys &mdash; only the <b>bittings</b> (tooth heights) can still be read. The loft padlock was <b>not forced</b>.</p>'+
+  sleutelSVG()+
+  '<div class="puzzelblok"><h4>Who carried a key that fits? (P7)</h4>'+
+  '<p style="font-size:.82rem">Select <b>every</b> ring holding a key cut to exactly the R4 profile.</p>'+
+  '<div class="bos-kies">'+BOSSEN.map(b=>'<button data-bosknop="'+b.naam+'" class="'+(S.bos.includes(b.naam)?"aan":"")+'">'+b.naam+'</button>').join("")+'</div>'+
+  '<button class="pknop" id="bosCheck">Check</button><div class="uitkomst" id="bosUit"></div>'+
+  '<button class="feitknop" data-feit="F7" '+(S.opgelost.P7?(S.feiten.includes("F7")?"disabled":""):"disabled")+'>Log fact F7</button>'+
+  hintBalkHTML("P7")+'</div></div>';
+ },
+ koppel(vel){
+  vel.querySelectorAll("[data-bosknop]").forEach(b=>b.addEventListener("click",()=>{
+    const n=b.dataset.bosknop,pos=S.bos.indexOf(n);
+    if(pos>=0){S.bos.splice(pos,1);b.classList.remove("aan");}else{S.bos.push(n);b.classList.add("aan");}
+    bewaar();toon(392,0.05,"square",0.03);
+  }));
+  vel.querySelector("#bosCheck").addEventListener("click",()=>{
+    const u=vel.querySelector("#bosUit");
+    const s=[...S.bos].sort().join(",");
+    if(s===[...BOS_GOED].sort().join(",")){
+      S.opgelost.P7=true;bewaar();sfxGoed();
+      u.className="uitkomst goed";
+      u.innerHTML="Correct: only the rings of <b>Kane</b> (fetches stretcher frames from the loft), <b>Marchant</b> (loaned a key "+
+      "for her own stock) and <b>Alderman</b> (the intern\'s ring) carry the 2-1-3-1 cut.";
+      vel.querySelector("[data-feit='F7']").disabled=S.feiten.includes("F7");
+    }else{u.className="uitkomst fout";u.textContent="Compare the tooth heights carefully against the R4 profile on the issue card.";sfxFout();}
+  });
+  vel.querySelectorAll("[data-feit]").forEach(b=>b.addEventListener("click",()=>{noteerFeit(b.dataset.feit);b.disabled=true;}));
+ }
+};
+
+/* ---- P8 dictafoonband ---- */
+PZ.P8={
+ html(){
+  return '<div class="doctekst"><p>From the victim\'s dictation machine. The belt drops out twice; the technical branch '+
+  'could recover only loose letters from gap B (see margin).</p>'+
+  '<h4>Transcript &mdash; Sunday evening, 8:41</h4>'+
+  '<p class="citaat">&ldquo;Draft, for the valuation board. Linden speaking. The <span class="gat">[ gap A &middot; 5 ]</span> from the '+
+  'autumn sale is not what it appears to be: it is a <span class="gat">[ gap B &middot; 7 ]</span>. I shall come round Monday morning with the '+
+  'material from the loft. Tell no one&mdash;&rdquo; <em>[recording ends]</em></p>'+
+  '<p class="mono" style="font-size:.78rem">technical branch margin &mdash; letters recovered from gap B: G&nbsp;R&nbsp;Y&nbsp;F&nbsp;O&nbsp;R&nbsp;E</p>'+
+  '<div class="puzzelblok"><h4>Restore the recording (P8)</h4>'+
+  '<label class="plabel">GAP A (5 letters)</label><input class="pinvoer" id="p8a" maxlength="8" style="text-transform:uppercase" autocomplete="off">'+
+  '<label class="plabel">GAP B (7 letters)</label><input class="pinvoer" id="p8b" maxlength="10" style="text-transform:uppercase" autocomplete="off">'+
+  '<br><button class="pknop" id="p8check">Check</button><div class="uitkomst" id="p8uit"></div>'+
+  '<button class="feitknop" data-feit="F8" '+(S.opgelost.P8?(S.feiten.includes("F8")?"disabled":""):"disabled")+'>Log fact F8</button>'+
+  hintBalkHTML("P8")+'</div></div>';
+ },
+ koppel(vel){
+  vel.querySelector("#p8check").addEventListener("click",()=>{
+    const a=(vel.querySelector("#p8a").value||"").trim().toUpperCase();
+    const b=(vel.querySelector("#p8b").value||"").trim().toUpperCase();
+    const u=vel.querySelector("#p8uit");
+    if(a==="PANEL"&&b==="FORGERY"){
+      S.opgelost.P8=true;bewaar();sfxGoed();
+      u.className="uitkomst goed";
+      u.innerHTML="&ldquo;The <b>panel</b> from the autumn sale is a <b>forgery</b>.&rdquo; Everard meant to say so on Monday. Somebody knew that.";
+      vel.querySelector("[data-feit='F8']").disabled=S.feiten.includes("F8");
+    }else{u.className="uitkomst fout";u.textContent="The belt keeps dropping out. Gap A turns up elsewhere in the file; gap B is an anagram of the margin letters.";sfxFout();}
+  });
+  vel.querySelectorAll("[data-feit]").forEach(b=>b.addEventListener("click",()=>{noteerFeit(b.dataset.feit);b.disabled=true;}));
+ }
+};
+
+/* ============================ SFEER: REGEN & AMBIENCE ============================ */
+function startRegen(){
+  const c=$("regen");if(!c)return;
+  let ctx=null;try{ctx=c.getContext("2d");}catch(e){}
+  if(!ctx)return;
+  let W,H,drops=[];
+  function maat(){W=c.width=c.clientWidth||window.innerWidth;H=c.height=c.clientHeight||window.innerHeight;
+    drops=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,l:9+Math.random()*16,v:7+Math.random()*8,o:.12+Math.random()*.2}));}
+  maat();window.addEventListener("resize",maat);
+  (function lus(){
+    ctx.clearRect(0,0,W,H);
+    ctx.lineWidth=1.1;ctx.lineCap="round";
+    for(const d of drops){
+      ctx.strokeStyle="rgba(190,210,225,"+d.o+")";
+      ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-2.5,d.y+d.l);ctx.stroke();
+      d.x-=1.1;d.y+=d.v;
+      if(d.y>H){d.y=-20;d.x=Math.random()*W;}if(d.x<-10)d.x=W+5;
+    }
+    if(window.requestAnimationFrame)requestAnimationFrame(lus);
+  })();
+}
+let ambient=null,donderTm=null;
+function startAmbience(){
+  const ac=audio();if(!ac||ambient)return;
+  try{
+    const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const src=ac.createBufferSource();src.buffer=b;src.loop=true;
+    const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=900;f.Q.value=.4;
+    const f2=ac.createBiquadFilter();f2.type="highpass";f2.frequency.value=250;
+    const g=ac.createGain();g.gain.value=0.028;
+    src.connect(f).connect(f2).connect(g).connect(ac.destination);src.start();
+    ambient={src,g};
+    donder();
+  }catch(e){}
+}
+function stopAmbience(){if(ambient){try{ambient.src.stop();}catch(e){}ambient=null;}if(donderTm){clearTimeout(donderTm);donderTm=null;}}
+function donder(){
+  donderTm=setTimeout(()=>{
+    const ac=audio();
+    if(ac&&S.geluid){try{
+      const b=ac.createBuffer(1,ac.sampleRate*1.6,ac.sampleRate),d=b.getChannelData(0);
+      for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,1.6);
+      const src=ac.createBufferSource();src.buffer=b;
+      const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=140;
+      const g=ac.createGain();g.gain.setValueAtTime(0.0001,ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.12,ac.currentTime+0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+1.5);
+      src.connect(f).connect(g).connect(ac.destination);src.start();
+    }catch(e){}}
+    donder();
+  },22000+Math.random()*26000);
+}
+function stempelKlap(tekst){
+  const el=$("stempelKlap");if(!el)return;
+  el.textContent=tekst;el.classList.remove("klap");void el.offsetWidth;el.classList.add("klap");
+  sfxStempel();
+}
+
+/* ============================ CONCLUSIE & EPILOOG ============================ */
+function vulConclusie(){
+  const koppel={cDader:"dader",cLocatie:"locatie",cVoorwerp:"voorwerp",cMotief:"motief"};
+  Object.keys(koppel).forEach(id=>{
+    const sel=$(id);
+    sel.innerHTML='<option value="">&mdash; kies &mdash;</option>'+ASSEN[koppel[id]].map(o=>'<option>'+esc(o)+'</option>').join("");
+  });
+}
+function beoordeel(){
+  const keuze={dader:$("cDader").value,locatie:$("cLocatie").value,voorwerp:$("cVoorwerp").value,motief:$("cMotief").value};
+  const o=$("oordeel");
+  if(Object.values(keuze).some(v=>!v)){o.className="afgewezen";o.textContent="Fill in all four parts.";sfxFout();return;}
+  const juist=Object.keys(OPLOSSING).every(k=>keuze[k]===OPLOSSING[k]);
+  if(juist){
+    S.klaar=true;bewaar();stempelKlap("CASE CLOSED");setTimeout(sfxGoed,300);
+    sluitOverlay("conclusieOverlay");toonEpiloog();
+  }else{
+    S.pogingen++;bewaar();sfxFout();
+    o.className="afgewezen";
+    o.innerHTML="<b>REJECTED.</b> The review board does not find the charge proved. It will not tell you which part failed. "+
+    "(Charges rejected: "+S.pogingen+".) Go back to the evidence board: every fact rules something out &mdash; what is left standing?";
+  }
+}
+function toonEpiloog(){
+  const genoteerd=[...S.feiten].sort();
+  $("epiloogTekst").innerHTML=
+  '<p><span class="stempelRood">CASE CLOSED</span></p>'+
+  '<p><b>Odile Marchant. The storage loft. The marble mortar. The forgery.</b></p>'+
+  '<p>The autumn-sale panel was the biggest sale Odile had ever made &mdash; and it was fake. Everard found it out '+
+  'during a restoration, locked the proof away on the storage loft behind the R4 padlock, and carried his marble mortar '+
+  'up there to grind pigment samples. On Monday he meant to tell the valuation board. He had said as much into his '+
+  'dictation machine on the Sunday evening &mdash; and Odile had heard him say it.</p>'+
+  '<p>On the night of the viewing the roster gave her a <em>break</em> at nine. Her &ldquo;bit of air&rdquo; was across '+
+  'the courtyard, the loaned key into the R4 padlock, the hatch lifted. Everard was waiting up there beside his proof. '+
+  'One blow with the mortar &mdash; smooth, rounded marble; the mortar went into the water an hour later.</p>'+
+  '<p>Then, at 9:05, the rain came. Odile dragged the body back across the courtyard to the studio, away from the loft '+
+  'and away from the proof, and rejoined the tour as though nothing had happened. But the gardener had swept that yard '+
+  'dry at a quarter to nine. Her drag marks were pressed into mud that did not exist before 9:05. The rain she counted '+
+  'on to cover her is what gave her up.</p>'+
+  '<h4>The chain of proof</h4>'+
+  '<div>'+genoteerd.map(f=>'<div class="feitkaart"><span class="fid">'+f+'</span> '+esc(FEITEN[f])+'</div>').join("")+'</div>'+
+  '<p style="margin-top:.8rem">Every other combination of killer, scene, weapon and motive runs aground on at least '+
+  'one of these facts. One story is left standing &mdash; the true one.</p>'+
+  '<p>Archive code for this case:</p><div class="code-stempel">'+CONTROLECODE+'</div>'+
+  '<p class="mono" style="font-size:.74rem;opacity:.7">THE SWITCH ROOM &middot; file P1 closed &middot; charges rejected: '+S.pogingen+'</p>';
+  openOverlay("epiloogOverlay");
+}
+
+/* ============================ INIT ============================ */
+function init(){
+  laadStaat();
+  vulConclusie();
+  tekenBureau();tekenFeiten();tekenAsPanelen();tekenMatrixHints();
+  $("knopGeluid").textContent=S.geluid?"\u266A on":"\u266A off";
+  $("knopOpen").addEventListener("click",()=>{S.fase="bureau";bewaar();sfxPapier();toonScherm("bureau");});
+  $("knopMatrix").addEventListener("click",()=>{tekenFeiten();tekenAsPanelen();openOverlay("matrixOverlay");});
+  $("knopMatrix2").addEventListener("click",()=>{tekenFeiten();tekenAsPanelen();openOverlay("matrixOverlay");});
+  $("knopConclusie").addEventListener("click",()=>{if(S.klaar){toonEpiloog();}else openOverlay("conclusieOverlay");});
+  $("knopIndienen").addEventListener("click",beoordeel);
+  $("knopGeluid").addEventListener("click",()=>{S.geluid=!S.geluid;bewaar();
+    $("knopGeluid").textContent=S.geluid?"\u266A on":"\u266A off";
+    if(S.geluid){toon(440,0.1,"sine",0.05);startAmbience();}else stopAmbience();});
+  $("knopReset").addEventListener("click",()=>{
+    if(confirm("Wipe the file completely and start over?")){
+      try{localStorage.removeItem(SLEUTEL);}catch(e){}
+      S=nieuweStaat();bewaar();
+      vulConclusie();tekenBureau();tekenFeiten();tekenAsPanelen();tekenMatrixHints();
+      ["docOverlay","matrixOverlay","conclusieOverlay","epiloogOverlay"].forEach(sluitOverlay);
+      $("oordeel").className="";$("oordeel").textContent="";
+      toonScherm("omslag");toast("File wiped.");
+    }
+  });
+  document.querySelectorAll("#matrixVel [data-sluit],#conclusieVel [data-sluit],#epiloogVel [data-sluit]")
+    .forEach(b=>b.addEventListener("click",()=>sluitOverlay(b.dataset.sluit)));
+  startRegen();
+  document.addEventListener("click",function eenmalig(){startAmbience();document.removeEventListener("click",eenmalig);});
+  if(S.fase==="bureau")toonScherm("bureau");else toonScherm("omslag");
+}
+/* export voor tests */
+window.S=null;Object.defineProperty(window,"S",{get:()=>S,set:v=>{S=v;}});
+window.PZ=PZ;window.ASSEN=ASSEN;window.OPLOSSING=OPLOSSING;window.FEITEN=FEITEN;window.DOCS=DOCS;
+window.noteerFeit=noteerFeit;window.openDoc=openDoc;window.beoordeel=beoordeel;window.toonEpiloog=toonEpiloog;
+window.SUDOKU_OPL=SUDOKU_OPL;window.KW=KW;window.KW_CODE=KW_CODE;window.init=init;window.laadStaat=laadStaat;
+window.bewaar=bewaar;window.nieuweStaat=nieuweStaat;window.vraagCode=vraagCode;
+/* jsdom: DOMContentLoaded onbetrouwbaar — direct aanroepen */
+init();
 </script>
 </body>
 </html>

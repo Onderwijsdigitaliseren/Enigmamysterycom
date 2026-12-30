@@ -26,25 +26,25 @@ SPELLEN = [
  dict(plank="verhaal", art="villa", pro=False, added="2026-09-01",
       nl=("Villa Meridiaan", "Een val van de keldertrap. Of toch niet?", "villa-meridiaan.html"),
       en=("Meridian House", "A fall down the cellar stairs. Or was it?", "meridian-house.html")),
- dict(plank="verhaal", art="telefoon", pro=True, added="2026-10-20",
+ dict(plank="verhaal", art="telefoon", pro=False, added="2026-10-20",
       nl=("Laatst gezien 23:14", "Haar telefoon. Haar laatste avond. Eén bericht dat zij nooit schreef.", "last-seen-2314.html#nl"),
       en=("Last Seen 23:14", "Her phone. Her last evening. One message she never wrote.", "last-seen-2314.html#en")),
- dict(plank="verhaal", art="radio", pro=True, added="2026-09-02",
+ dict(plank="verhaal", art="radio", pro=False, added="2026-09-02",
       nl=("Nachtfrequentie", "Iedereen verbergt iets. De radio speelt door.", "nachtfrequentie.html"),
       en=("Night Frequency", "Everyone is hiding something. The radio plays on.", "night-frequency.html")),
- dict(plank="verhaal", art="trein", pro=True, added="2026-09-03",
+ dict(plank="verhaal", art="trein", pro=False, added="2026-09-03",
       nl=("Nachttrein 212", "Eén nachttrein. Geen stops. Eén dode vóór de ochtend.", "nachttrein212.html"),
       en=("Night Train 212", "One sleeper train. No stops. One dead by morning.", "night-train-212.html")),
- dict(plank="verhaal", art="maan", pro=True, added="2026-09-04",
+ dict(plank="verhaal", art="maan", pro=False, added="2026-09-04",
       nl=("Halvemaan", "De dokter tekende hartfalen. De apotheek zegt iets anders.", "halvemaan.html"),
       en=("The Half Moon", "The doctor signed heart failure. The pharmacy disagrees.", "halfmoon.html")),
- dict(plank="verhaal", art="zee", pro=True, added="2026-09-05",
+ dict(plank="verhaal", art="zee", pro=False, added="2026-09-05",
       nl=("Zeezicht", "Een gesloten badhotel, storm, een lichaam in het zwembad.", "zeezicht.html"),
       en=("Sea View", "A closed hotel, a storm, a body in the pool.", "seaview.html")),
- dict(plank="verhaal", art="knipsel", pro=True, added="2026-10-30",
+ dict(plank="verhaal", art="knipsel", pro=False, added="2026-10-30",
       nl=("Het Knipselarchief", "Een koude zaak uit 1974. Alleen het archief weet het nog.", "the-clippings-room.html#nl"),
       en=("The Clippings Room", "A 1974 cold case. Only the archive still remembers.", "the-clippings-room.html#en")),
- dict(plank="verhaal", art="texel", pro=True, added="2026-10-30",
+ dict(plank="verhaal", art="texel", pro=False, added="2026-10-30",
       nl=("Huisje Texel", "Zes vrienden, één huurhuis, een telefoon vol berichten. Wie vertrouw jij?", "texel-house.html#nl"),
       en=("Texel House", "Six friends, one holiday house, a phone full of messages. Who do you trust?", "texel-house.html#en")),
  # Escape & 3D
@@ -54,16 +54,16 @@ SPELLEN = [
  dict(plank="escape", art="kaars", pro=False, added="2026-10-20",
       nl=("De Laatste Kaars", "Dertien kaarsen. Vier geesten. Eén leugenaar.", "the-last-candle.html#nl"),
       en=("The Last Candle", "Thirteen candles. Four ghosts. One liar.", "the-last-candle.html#en")),
- dict(plank="escape", art="vat", pro=True, added="2026-09-22",
+ dict(plank="escape", art="vat", pro=False, added="2026-09-22",
       nl=("Het Lege Vat", "Een wijnkelder, een lantaarn, een dode handelaar.", "the-empty-barrel.html"),
       en=("The Empty Barrel", "A wine cellar, a lantern, a dead merchant.", "the-empty-barrel.html")),
- dict(plank="escape", art="schakel", pro=True, added="2026-09-06",
+ dict(plank="escape", art="schakel", pro=False, added="2026-09-06",
       nl=("De Schakelkamer", "Codes en documenten uit een atelier, 1963.", "schakelkamer.html"),
       en=("The Switch Room", "Ciphers and documents from a studio, 1963.", "the-switch-room.html")),
- dict(plank="escape", art="raaf", pro=True, added="2026-09-07",
+ dict(plank="escape", art="raaf", pro=False, added="2026-09-07",
       nl=("Ravenhorst", "Elk vertrek van het landhuis verbergt een raadsel.", "ravenhorst.html"),
       en=("Ravenscourt", "Every room of the manor hides a riddle.", "ravenscourt.html")),
- dict(plank="escape", art="ster", pro=True, added="2026-09-08",
+ dict(plank="escape", art="ster", pro=False, added="2026-09-08",
       nl=("De Lichttafel", "Het antwoord ligt tussen de fotoplaten.", "de-lichttafel.html"),
       en=("The Light Table", "The answer lies among the photographic plates.", "the-light-table.html")),
  # Logica & raster
@@ -79,7 +79,7 @@ SPELLEN = [
  dict(plank="logica", art="krant", pro=False, added="2026-10-07",
       nl=("De Zwarte Kolom", "Drie nachten, drie doden, één rooster.", "the-black-column.html#nl"),
       en=("The Black Column", "Three nights, three deaths, one grid.", "the-black-column.html#en")),
- dict(plank="logica", art="plan", pro=True, added="2026-09-10",
+ dict(plank="logica", art="plan", pro=False, added="2026-09-10",
       nl=("Het Grondplan", "Wie waar stond bepaalt wie het deed.", "grondplan.html"),
       en=("The Floor Plan", "Where everyone stood decides who did it.", "the-floor-plan.html")),
  # Cozy & bouwen
@@ -92,7 +92,7 @@ SPELLEN = [
  dict(plank="cozy", art="dorp", pro=False, added="2026-10-11",
       nl=("Het Zwijgende Dorp", "Bouw het dorp op. Eén van wie terugkeert, liegt.", "the-silent-village.html#nl"),
       en=("The Silent Village", "Rebuild the village. One of those who return is lying.", "the-silent-village.html#en")),
- dict(plank="cozy", art="bureau", pro=True, added="2026-10-12",
+ dict(plank="cozy", art="bureau", pro=False, added="2026-10-12",
       nl=("Afdeling Moord", "Eén kelderbureau. Twaalf moorden. Bouw je afdeling.", "the-homicide-desk.html#nl"),
       en=("The Homicide Desk", "One basement desk. Twelve murders. Build the squad.", "the-homicide-desk.html#en")),
 ]
@@ -132,7 +132,7 @@ PAD = {  # sleutel -> (nl-pad, en-pad), relatief aan de root
  "l_vrijgezel":("nl/vrijgezellenfeest-moordmysterie/", "en/murder-mystery-hen-party/"),
  "l_uitje":    ("nl/uitje-moordwandeling/", "en/murder-mystery-group-outing/"),
 }
-MENU = [("spellen", "Spellen", "Games"), ("wandel", "Wandelingen", "Walks"), ("boeken", "Puzzels", "Puzzles"), ("mini", "Mini", "Mini"), ("pro", "Pro", "Pro"), ("maat", "Op maat", "Custom"), ("contact", "Contact", "Contact")]
+MENU = [("spellen", "Spellen", "Games"), ("wandel", "Wandelingen", "Walks"), ("boeken", "Puzzels", "Puzzles"), ("mini", "Mini", "Mini"), ("maat", "Op maat", "Custom"), ("contact", "Contact", "Contact")]
 
 def pad(key, lang):
     return PAD[key][0 if lang == "nl" else 1]
@@ -228,7 +228,6 @@ def voet(lang, here):
              (pad("wandel", lang), "Wandelingen" if lang == "nl" else "Walks"),
              (pad("boeken", lang), "Mystery Puzzels" if lang == "nl" else "Mystery Puzzles"),
              (MINI, "Mini Mystery"),
-             (pad("pro", lang), "Pro"),
              (pad("maat", lang), "Op maat" if lang == "nl" else "Made to measure"),
              (pad("over", lang), t["overlink"]),
              (pad("contact", lang), "Contact"),
@@ -255,9 +254,9 @@ def kaart(i, lang, here, nieuw_stempel=True):
     t = T[lang]
     plaknaam = dict(PLANKEN)[s["plank"]][lang][0]
     st = s["status"]
-    stempels = f'<span class="stempel {st}">{t[st]}</span>'
+    stempels = ""   # alle spellen zijn gratis: geen Gratis/Pro-stempel meer, alleen "Nieuw"
     if nieuw_stempel and i in NIEUW:
-        stempels += f'<span class="stempel nieuw">{t["nieuwstempel"]}</span>'
+        stempels +=f'<span class="stempel nieuw">{t["nieuwstempel"]}</span>'
     regel = ""
     if st == "proef":
         regel = f'<p class="proefregel">{escape(PROEF_TEKST[s["proef"]][lang])} · {"de rest met de pas" if lang == "nl" else "the rest with the pass"}</p>'
@@ -284,16 +283,16 @@ def held(here, lang, inhoud, klein=False, smal=None):
 def voorpagina(lang):
     here = pad("home", lang); r = lambda p: rel(here, p); t = T[lang]
     title = "Enigma Mystery" + (" · Moordmysteries om te spelen, te lopen en te lezen" if lang == "nl" else " · Murder mysteries to play, walk and read")
-    desc = ("Online moordspellen, moordwandelingen door je eigen stad en puzzelboeken. Fictieve zaken met precies één oplossing; van elke soort is de eerste zaak gratis."
+    desc = ("Online moordspellen, moordwandelingen door je eigen stad en puzzelboeken. Fictieve zaken met precies één oplossing. Alle online spellen zijn gratis."
             if lang == "nl" else
-            "Online murder mystery games, murder walks through your own town and puzzle books. Fictional cases with exactly one solution; the first case of every kind is free.")
+            "Online murder mystery games, murder walks through your own town and puzzle books. Fictional cases with exactly one solution. Every online game is free.")
     nl_ = lang == "nl"
     deuren = [
       ("spellen", pad("spellen", lang), "online", "scherm", "assets/deur-spellen.jpg", -2.2,
        ("Online", "Mystery Spellen", "Speel in je browser", f"{len(SPELLEN)} zaken: verhalen, escape rooms in 3D, logicapuzzels en rustige bouwspellen.",
-        [("Waar", "Op telefoon of computer"), ("Duur", "20 minuten tot een paar avonden"), ("Prijs", "Van elke soort één zaak gratis, de rest met Pro (eenmalig €3,99)")], "Naar de spellen"),
+        [("Waar", "Op telefoon of computer"), ("Duur", "20 minuten tot een paar avonden"), ("Prijs", "Gratis, alle spellen")], "Naar de spellen"),
        ("Online", "Mystery Games", "Play in your browser", f"{len(SPELLEN)} cases: stories, 3D escape rooms, logic puzzles and calm building games.",
-        [("Where", "On your phone or computer"), ("Time", "20 minutes to a few evenings"), ("Price", "One case of every kind free, the rest with Pro (€3.99 once)")], "To the games")),
+        [("Where", "On your phone or computer"), ("Time", "20 minutes to a few evenings"), ("Price", "Free, every game")], "To the games")),
       ("wandel", pad("wandel", lang), "buiten", "voet", "assets/deur-wandelingen.jpg", 1.6,
        ("Buiten", "Mystery Wandelingen", "Loop de zaak zelf", "Een moordzaak die je buiten oplost. De stad om je heen wordt de plaats delict.",
         [("Waar", "Overal, met je telefoon in de hand"), ("Duur", "Ongeveer anderhalf uur"), ("Prijs", "Proefronde gratis; daarna € 9,95 per team")], "Naar de wandelingen"),
@@ -329,8 +328,6 @@ def voorpagina(lang):
              '<path d="M125 40 C 290 92, 460 4, 625 58 S 790 96, 875 40" fill="none" stroke="var(--lak)" stroke-width="2.2" stroke-linecap="round"/>'
              '<path d="M125 40 L 375 62 L 625 58 L 875 40" fill="none" stroke="var(--lak)" stroke-width="1.4" stroke-dasharray="4 7" opacity=".7"/></svg>')
     nieuw = "".join(kaart(i, lang, here, nieuw_stempel=False) for i in NIEUW)
-    gratis_zin = ("Op elke plank is minstens één zaak gratis. Met de Pro-pas gaan alle verzegelde dossiers open."
-                  if lang == "nl" else "Every shelf has at least one free case. The Pro pass opens every sealed file.")
     body = f"""<section class="held hoofd">
 <div class="vul" aria-hidden="true"></div>
 <picture class="beeld"><source media="(max-width:640px)" srcset="{r('assets/hero-logo-vierkant.jpg')}"><img src="{r('assets/hero-logo.jpg')}" alt="Enigma Mystery · Unlock the mystery" fetchpriority="high" width="1536" height="1024"></picture>
@@ -350,7 +347,7 @@ def voorpagina(lang):
 """
     schrijf(here + "index.html", head(lang, "home", title, desc, here) + kopbalk(lang, "home", here) + body + voet(lang, here))
 
-def spellenpagina(lang):
+def _oude_spellenpagina(lang):   # vervallen op 30 dec 2026 (laden en Pro-pas); de nieuwe staat vlak boven main()
     here = pad("spellen", lang); t = T[lang]
     title = ("Spellen · Enigma Mystery" if lang == "nl" else "Games · Enigma Mystery")
     desc = ("Alle online moordmysteries van Enigma Mystery: verhaalzaken, escape rooms in 3D, logicapuzzels en cozy bouwspellen. Speel in je browser, zonder account."
@@ -536,7 +533,7 @@ def boekenpagina(lang):
     body = kop + f'<section class="sectie"><div class="binnen">{items}</div></section>\n'
     schrijf(here + "index.html", head(lang, "boeken", title, desc, here) + kopbalk(lang, "boeken", here) + body + voet(lang, here))
 
-def propagina(lang):
+def _oude_propagina(lang):   # vervallen op 30 dec 2026; de nieuwe staat vlak boven main()
     here = pad("pro", lang); r = lambda p: rel(here, p); nl = lang == "nl"
     title = "Pro-pas · Enigma Mystery" if nl else "Pro pass · Enigma Mystery"
     desc = ("Eén Pro-pas opent alle verzegelde dossiers van Enigma Mystery op je apparaat." if nl
@@ -577,18 +574,18 @@ def overpagina(lang):
     if nl:
         over = ("Enigma Mystery bundelt alle moordmysteries die eerder verschenen als Het Nachtdossier, The Graveyard Files, Moordwandeling en Murder Walk. "
                 "Elke zaak is verzonnen, elke puzzel is nagerekend: er is precies één oplossing en de aanwijzingen geven je precies genoeg.")
-        priv = [("De spellen", "Alles draait in je browser. Je voortgang, gebruikte tips, je taalkeuze en je Pro-code staan in de lokale opslag van je eigen browser. Ze verlaten je apparaat niet; als je je browsergegevens wist, zijn ze weg. Geen cookies, geen statistieken, geen tracking."),
+        priv = [("De spellen", "Alles draait in je browser. Je voortgang, gebruikte tips, je taalkeuze en de code van een wandelticket staan in de lokale opslag van je eigen browser. Ze verlaten je apparaat niet; als je je browsergegevens wist, zijn ze weg. Geen cookies, geen statistieken, geen tracking."),
                 ("Het notitieformulier", "Alleen als je een notitie stuurt, ontvangen wij wat je typte: je bericht, en je naam en e-mailadres als je die invulde. Het komt binnen als e-mail via FormSubmit, dat je bericht daarna niet bewaart. We gebruiken het alleen om te lezen en te antwoorden, en delen het met niemand."),
                 ("Hosting", "De site staat op GitHub Pages, dat zoals elke webhost IP-adressen logt voor beveiliging. Wij zien of gebruiken die logs niet."),
-                ("De Pro-pas", "Aankopen lopen via Ko-fi, onder de privacyvoorwaarden van Ko-fi. Er komt niets over je aankoop terug naar deze site."),
+                ("Tickets voor wandelingen", "De spellen zijn gratis. Een ticket voor een wandeling koop je via Ko-fi, onder de privacyvoorwaarden van Ko-fi. Er komt niets over je aankoop terug naar deze site."),
                 ("Wie is verantwoordelijk", f"Kellie van de Kerkhof, bereikbaar via {NOTITIE_ADRES}. Je mag vragen wat we van je hebben, het laten verbeteren of verwijderen, of een klacht indienen bij de Autoriteit Persoonsgegevens.")]
     else:
         over = ("Enigma Mystery brings together every murder mystery that appeared earlier as The Graveyard Files, Het Nachtdossier, Murder Walk and Moordwandeling. "
                 "Every case is fiction, every puzzle is checked: there is exactly one solution and the clues give you exactly enough.")
-        priv = [("The games", "Everything runs in your browser. Your progress, hints used, your language and your Pro code are kept in your own browser's local storage. They never leave your device; clearing your browser data removes them. No cookies, no analytics, no tracking."),
+        priv = [("The games", "Everything runs in your browser. Your progress, hints used, your language and the code of a walk ticket are kept in your own browser's local storage. They never leave your device; clearing your browser data removes them. No cookies, no analytics, no tracking."),
                 ("The note form", "Only if you send a note do we receive what you typed: your message, and your name and e-mail address if you gave them. It arrives as an e-mail through FormSubmit, which does not keep your message afterwards. We use it only to read and reply, and share it with nobody."),
                 ("Hosting", "The site is served by GitHub Pages, which, like any web host, logs IP addresses for security. We do not see or use those logs."),
-                ("The Pro pass", "Purchases go through Ko-fi, under Ko-fi's own privacy terms. Nothing about a purchase comes back to this site."),
+                ("Tickets for walks", "The games are free. A ticket for a walk is bought through Ko-fi, under Ko-fi's own privacy terms. Nothing about a purchase comes back to this site."),
                 ("Who is responsible", f"Kellie van de Kerkhof, reachable at {NOTITIE_ADRES}. Under the GDPR you may ask what we hold about you, have it corrected or deleted, or complain to the Dutch Data Protection Authority.")]
     priv_html = "".join(f"<p><b>{a}.</b> {escape(b)}</p>" for a, b in priv)
     form_t = {
@@ -820,36 +817,36 @@ def contactpagina(lang):
 # --------------------------------------------------------------------------
 LANDING = {
  "l_online": dict(soort="spel", planken=None, nl=dict(
-   title="Detectivespel online spelen, gratis te beginnen · Enigma Mystery",
-   desc="Speel een detectivespel online in je browser: verhoor verdachten, zoek bewijs en wijs de dader aan. Zonder app of account. Van elke soort is een zaak gratis.",
+   title="Gratis detectivespel online spelen · Enigma Mystery",
+   desc="Speel gratis een detectivespel online in je browser: verhoor verdachten, zoek bewijs en wijs de dader aan. Zonder app of account.",
    label="Online", h1="Detectivespel online spelen", zin="Verhoor de verdachten, zoek het bewijs en wijs de dader aan. In je browser, op telefoon of computer.",
    tekst=["Bij Enigma Mystery speel je een detectivespel gewoon in je browser. Je downloadt niets en maakt geen account aan. Open een zaak en je zit meteen aan het bureau.",
           "Er zijn vier soorten zaken. In de verhaalzaken verhoor je verdachten en dien je een aanklacht in. In de escape rooms kijk je in 3D rond en kraak je sloten. De logicapuzzels zijn pen-en-papierpuzzels op het scherm, en de cozy spellen speel je rustig, zonder klok.",
-          "Elke zaak is fictief en heeft precies één oplossing. Van elke soort is minstens één zaak gratis. Wil je alles spelen, dan koop je eenmalig de Pro-pas voor €3,99."],
-   lijst_label="Gratis om mee te beginnen", lijst_h="Begin met deze zaken",
-   faq=[("Is het echt gratis?", "Ja, van elke soort zaak is er minstens één gratis te spelen. De andere zaken speel je met de Pro-pas, eenmalig €3,99."),
+          "Elke zaak is fictief en heeft precies één oplossing. Alle spellen zijn gratis, zonder account en zonder reclame."],
+   lijst_label="Gratis te spelen", lijst_h="Begin met deze zaken",
+   faq=[("Is het echt gratis?", "Ja. Alle online spellen zijn gratis en je hoeft geen account te maken. Alleen de wandelingen buiten werken met een ticket; die beginnen met een gratis proefronde."),
         ("Heb ik een app nodig?", "Nee. Alles werkt in de browser van je telefoon, tablet of computer. Je hebt geen account nodig."),
         ("Hoe lang duurt een zaak?", "Van twintig minuten tot een paar avonden, afhankelijk van de zaak. Je voortgang blijft bewaard op je apparaat."),
         ("Kan ik het samen spelen?", "Ja. Veel mensen spelen samen op één scherm en overleggen wie het gedaan heeft.")]),
   en=dict(
-   title="Play a detective game online, free to start · Enigma Mystery",
-   desc="Play a detective game online in your browser: question suspects, find evidence and name the killer. No app, no account. One case of every kind is free.",
+   title="Play a free detective game online · Enigma Mystery",
+   desc="Play a free detective game online in your browser: question suspects, find evidence and name the killer. No app, no account.",
    label="Online", h1="Play a detective game online", zin="Question the suspects, find the evidence and name the killer. In your browser, on phone or computer.",
    tekst=["At Enigma Mystery you play a detective game right in your browser. Nothing to download, no account to make. Open a case and you are at the desk.",
           "There are four kinds of cases. In the story cases you question suspects and file a charge. In the escape rooms you look around in 3D and crack locks. The logic puzzles are pen-and-paper puzzles on screen, and the cozy games play at your own pace, with no clock.",
-          "Every case is fictional and has exactly one solution. At least one case of every kind is free. To play everything, buy the Pro pass once for €3.99."],
-   lijst_label="Free to start", lijst_h="Start with these cases",
-   faq=[("Is it really free?", "Yes, at least one case of every kind is free to play. The other cases are unlocked with the Pro pass, €3.99 once."),
+          "Every case is fictional and has exactly one solution. Every game is free, with no account and no ads."],
+   lijst_label="Free to play", lijst_h="Start with these cases",
+   faq=[("Is it really free?", "Yes. Every online game is free and you do not need an account. Only the outdoor walks use a ticket; those start with a free trial round."),
         ("Do I need an app?", "No. Everything runs in the browser of your phone, tablet or computer. No account needed."),
         ("How long does a case take?", "From twenty minutes to a few evenings, depending on the case. Your progress is saved on your device."),
         ("Can we play together?", "Yes. Many people play together on one screen and argue about who did it.")])),
  "l_thuis": dict(soort="spel", planken=("verhaal", "escape"), nl=dict(
    title="Moordmysterie spel voor thuis, voor een avond samen · Enigma Mystery",
-   desc="Een moordmysterie spelen voor thuis, met z'n tweeën of met vrienden: verhaalzaken en escape rooms in 3D, gewoon in de browser. Begin gratis.",
+   desc="Een moordmysterie spelen voor thuis, met z'n tweeën of met vrienden: verhaalzaken en escape rooms in 3D, gewoon in de browser. Gratis.",
    label="Thuis", h1="Moordmysterie spel voor thuis", zin="Een avond samen een moord oplossen, op de bank, op één scherm.",
    tekst=["Zin in een avond speuren, zonder iets te hoeven organiseren? Kies een zaak, zet hem op de laptop of de tv en los hem samen op. Je hebt geen spelleider, geen kaartjes en geen voorbereiding nodig.",
           "De verhaalzaken zijn het meest als een klassiek moordmysterie: verdachten met elk een eigen verhaal, bewijs dat niet klopt en één dader. In de escape rooms lopen jullie zelf rond in een 3D-ruimte en zoeken jullie samen naar de code.",
-          "Van elke soort is minstens één zaak gratis, zodat je eerst kunt proberen of het bevalt. Met de Pro-pas (eenmalig €3,99) speel je daarna alle zaken."],
+          "Alle zaken zijn gratis te spelen. Smaakt het naar meer, dan kun je daarna samen naar buiten voor een moordwandeling door je eigen buurt."],
    lijst_label="Voor een avond samen", lijst_h="Verhaalzaken en escape rooms",
    faq=[("Met hoeveel mensen kun je spelen?", "Alleen, met z'n tweeën of met een groepje. Speel op één groot scherm, dan kan iedereen meekijken en meedenken."),
         ("Moet iemand de spelleider zijn?", "Nee. Het spel vertelt het verhaal en controleert je antwoord. Iedereen speelt mee."),
@@ -857,11 +854,11 @@ LANDING = {
         ("Kunnen we stoppen en later verder?", "Ja. Je voortgang blijft bewaard op het apparaat waarop je speelt.")]),
   en=dict(
    title="Murder mystery game to play at home · Enigma Mystery",
-   desc="A murder mystery to play at home, as a couple or with friends: story cases and 3D escape rooms, right in your browser. Start for free.",
+   desc="A murder mystery to play at home, as a couple or with friends: story cases and 3D escape rooms, right in your browser. Free.",
    label="At home", h1="Murder mystery game for at home", zin="An evening of solving a murder together, on the sofa, on one screen.",
    tekst=["Fancy an evening of sleuthing without organising anything? Pick a case, put it on the laptop or TV and solve it together. No game master, no cards, no preparation.",
           "The story cases are closest to a classic murder mystery: suspects who each have their own story, evidence that doesn't add up, and one killer. In the escape rooms you walk around a 3D room yourselves and hunt for the code together.",
-          "At least one case of every kind is free, so you can try it first. With the Pro pass (€3.99 once) you can then play every case."],
+          "Every case is free to play. If you want more afterwards, you can head outside together for a murder walk through your own neighbourhood."],
    lijst_label="For an evening together", lijst_h="Story cases and escape rooms",
    faq=[("How many people can play?", "Alone, as a couple or with a group. Play on one big screen so everyone can watch and think along."),
         ("Does someone have to be the host?", "No. The game tells the story and checks your answer. Everyone plays."),
@@ -1035,7 +1032,7 @@ def extra():
     if not (ROOT / "CNAME").exists():
         (ROOT / "CNAME").write_text("www.enigmamystery.com\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /_tools/\nDisallow: /wandel/codes.html\nSitemap: {SITE}/sitemap.xml\n")
-    urls = ["", *(pad(k, l) for k in PAD for l in ("nl", "en"))]
+    urls = ["", *(pad(k, l) for k in PAD if k != "pro" for l in ("nl", "en"))]   # de oude Pro-pagina staat op noindex
     spel = sorted({s[l][2].split("#")[0] for s in SPELLEN for l in ("nl", "en")})
     vandaag = date.today().isoformat()
     rows = "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{vandaag}</lastmod></url>\n" for u in urls)
@@ -1045,6 +1042,56 @@ def extra():
         import re as _re
         rows += "".join(m + "\n" for m in _re.findall(r"<url>.*?</url>", wsm.read_text(encoding="utf-8"), _re.S))
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + rows + "</urlset>\n")
+
+def spellenpagina(lang):
+    """Alle spellen zijn gratis: geen laden of pas meer, vier planken op soort."""
+    here = pad("spellen", lang); t = T[lang]; nl = lang == "nl"; r = lambda p: rel(here, p)
+    n = len(SPELLEN)
+    title = ("Gratis mystery spellen · Enigma Mystery" if nl else "Free mystery games · Enigma Mystery")
+    desc = (f"Alle {n} online moordmysteries van Enigma Mystery zijn gratis: verhaalzaken, escape rooms in 3D, logicapuzzels en cozy bouwspellen. Speel in je browser, zonder account."
+            if nl else
+            f"All {n} online murder mysteries on Enigma Mystery are free: story cases, 3D escape rooms, logic puzzles and cozy building games. Play in your browser, no account needed.")
+    intro = (f"Alle {n} spellen zijn gratis. Ze spelen in je browser, op telefoon en computer. Geen account nodig; je voortgang blijft op je eigen apparaat."
+             if nl else
+             f"All {n} games are free. They play in your browser, on phone and computer. No account needed; your progress stays on your own device.")
+    kop = held(here, lang, f'<span class="label">{"Online · gratis" if nl else "Online · free"}</span><h1>{"Mystery Spellen" if nl else "Mystery Games"}</h1><p class="zin">{intro}</p>', klein=True,
+               smal="assets/dossiers/telefoon.jpg")
+    chips = ""; planken = ""
+    for key, namen in PLANKEN:
+        idx = [i for i, x in enumerate(SPELLEN) if x["plank"] == key]
+        if not idx: continue
+        idx.sort(key=lambda i: -int(SPELLEN[i]["added"].replace("-", "")))   # nieuwste eerst
+        naam, zin = namen[lang]
+        chips += f'<a href="#{key}">{escape(naam)}<small>{len(idx)}</small></a>'
+        planken += (f'<section class="plank" id="{key}"><div class="sectiekop"><span class="label">{len(idx)} {("spel" if len(idx) == 1 else "spellen") if nl else ("game" if len(idx) == 1 else "games")}</span>'
+                    f'<h2 class="plankkop">{escape(naam)}</h2><p class="zacht">{escape(zin)}</p></div>'
+                    f'<div class="rij">{"".join(kaart(i, lang, here) for i in idx)}</div></section>')
+    # rustige verwijzing naar de wandelingen, één keer, onderaan
+    buiten = (f'<section class="maatband buitenband"><div class="binnen"><div class="maatkaart"><div class="maattekst"><span class="label">{"Ook buiten" if nl else "Outdoors too"}</span>'
+              f'<h2>{"Liever een zaak die je loopt?" if nl else "Rather walk a case?"}</h2>'
+              f'<p class="zacht">{"De wandelingen spelen in je eigen buurt, met je telefoon in de hand. Elke wandeling begint met een gratis proefronde." if nl else "The walks play in your own neighbourhood, phone in hand. Every walk starts with a free trial round."}</p></div>'
+              f'<div class="knoppen"><a class="knop lijn" href="{r(pad("wandel", lang))}">{"Bekijk de wandelingen" if nl else "See the walks"} &rarr;</a></div></div></div></section>\n')
+    body = kop + (f'<section class="sectie"><div class="binnen"><div class="kastkop"><span class="label">{"Kies een soort" if nl else "Pick a kind"}</span>'
+                  f'<h2>{"Vier soorten, allemaal gratis." if nl else "Four kinds, all free."}</h2></div>'
+                  f'<nav class="soorten" aria-label="{"Soorten spellen" if nl else "Kinds of games"}">{chips}</nav>'
+                  f'<div class="planken">{planken}</div></div></section>\n') + buiten
+    schrijf(here + "index.html", head(lang, "spellen", title, desc, here) + kopbalk(lang, "spellen", here) + body + voet(lang, here))
+
+
+def propagina(lang):
+    """De Pro-pas is vervallen (alle spellen gratis). De pagina blijft bestaan voor oude links, op noindex."""
+    here = pad("pro", lang); r = lambda p: rel(here, p); nl = lang == "nl"
+    title = "Alle spellen zijn gratis · Enigma Mystery" if nl else "Every game is free · Enigma Mystery"
+    desc = ("De Pro-pas van Enigma Mystery is vervallen: alle spellen zijn gratis te spelen." if nl
+            else "The Enigma Mystery Pro pass has been retired: every game is free to play.")
+    kop = held(here, lang, f'<span class="label">{"Pro-pas" if nl else "Pro pass"}</span><h1>{"Alle spellen zijn nu gratis" if nl else "Every game is free now"}</h1>'
+               f'<p class="zin">{"De Pro-pas is vervallen. Alle dossiers staan open voor iedereen; je hebt geen code meer nodig." if nl else "The Pro pass has been retired. Every file is open to everyone; you no longer need a code."}</p>'
+               f'<div class="knoppen"><a class="knop" href="{r(pad("spellen", lang))}">{"Naar de spellen" if nl else "To the games"}</a><a class="knop lijn" href="{r(pad("wandel", lang))}">{"Bekijk de wandelingen" if nl else "See the walks"}</a></div>', klein=True)
+    body = kop + (f'<section class="sectie"><div class="binnen"><div class="sectiekop"><span class="label">{"Had je een pas?" if nl else "Had a pass?"}</span>'
+                  f'<p class="zacht">{"Dank je wel voor je steun. Je hoeft niets te doen: alles wat je speelde blijft bewaard op je apparaat." if nl else "Thank you for your support. There is nothing you need to do: everything you played stays saved on your device."}</p></div></div></section>\n')
+    kopdeel = head(lang, "pro", title, desc, here).replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"', 1)
+    schrijf(here + "index.html", kopdeel + kopbalk(lang, "pro", here) + body + voet(lang, here))
+
 
 def main():
     for f in ["spel/" + s[l][2].split("#")[0] for s in SPELLEN for l in ("nl", "en")]:
