@@ -2,99 +2,11 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>De hond kwam alleen thuis – mysteriewandeling met veertien stops</title>
-<meta name="description" content="Hanneke liet elke avond haar hond uit. Dinsdag kwam Woef alleen thuis. Loop de veertien stops van zijn tracker na in je eigen buurt: sporen, getuigen en camerabeelden, bijna geen puzzels. Buiten, binnen als workout of op de bank.">
-<link rel="canonical" href="https://www.enigmamystery.com/wandel/nl/de-hond-kwam-alleen-thuis.html">
-<link rel="alternate" hreflang="en" href="https://www.enigmamystery.com/wandel/the-dog-came-home-alone.html">
-<link rel="alternate" hreflang="nl" href="https://www.enigmamystery.com/wandel/nl/de-hond-kwam-alleen-thuis.html">
-<link rel="alternate" hreflang="x-default" href="https://www.enigmamystery.com/wandel/the-dog-came-home-alone.html">
-<meta property="og:site_name" content="Enigma Mystery">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.enigmamystery.com/wandel/nl/de-hond-kwam-alleen-thuis.html">
-<meta property="og:title" content="De hond kwam alleen thuis">
-<meta property="og:description" content="Zijn tracker weet waar hij was. Jij loopt het na.">
-<meta property="og:image" content="https://www.enigmamystery.com/wandel/assets/og-hw.jpg">
-<meta name="theme-color" content="#141f3a">
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@500;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../shared/platform.css?v=1">
-<link rel="stylesheet" href="../games/hond/game.css?v=2">
+<title>Eenendertig minuten</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.enigmamystery.com/wandel/nl/eenendertig-minuten.html">
+<meta http-equiv="refresh" content="0; url=eenendertig-minuten.html">
+<script>location.replace("eenendertig-minuten.html"+location.search+location.hash)</script>
 </head>
-<body>
-<div id="app">
-  <section class="screen" id="home">
-    <canvas id="hero" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="row0"><div class="pills"><a class="pill" id="hub" href="./">◂ Alle wandelingen</a><button type="button" class="pill" id="lang">English</button></div></div>
-      <div class="masthead"><div class="brand">Enigma Mystery</div><h1 id="ttl">De hond kwam <em>alleen</em> thuis</h1><span class="cat">14 stops · ± 75 min</span></div>
-      <p class="intro">Hanneke liet elke avond om half tien haar hond uit. Dinsdag stond Woef om tien over elf alleen voor de deur. Zijn tracker weet waar hij was. Jij loopt het na.</p>
-      <div class="newBox" id="newBox"><h3>Nieuw hier?</h3><p>Loop eerst de proefronde: de eerste drie stops, op een getekende kaart en zonder lopen.</p><button type="button" class="btn" id="bTrial">▶ Proefronde</button></div>
-      <button type="button" class="btn" id="bResume" hidden>Ga verder waar je was</button>
-      <div class="sum"><span id="sumT"></span><button type="button" id="sumB" aria-expanded="false">Aanpassen ▾</button></div>
-      <div class="set" id="set" hidden>
-        <div class="lbl">Waar loop je?</div>
-        <div class="seg seg3" id="where"><button type="button" data-w="out" aria-pressed="true">Buiten</button><button type="button" data-w="in" aria-pressed="false">Binnen</button><button type="button" data-w="sofa" aria-pressed="false">Op de bank</button></div>
-        <p class="note" id="whereNote"></p>
-        <div class="lbl" id="lenL">Afstand</div>
-        <div class="seg" id="len"><button type="button" data-r="300" aria-pressed="true">Compact · ± 2 km</button><button type="button" data-r="450" aria-pressed="false">Ruim · ± 3 km</button></div>
-      </div>
-      <button type="button" class="btn go" id="bStart">Start de wandeling</button>
-      <p class="note" id="status"></p>
-      <button type="button" class="btn ghost" id="bPro" hidden></button>
-      <div class="links"><button type="button" id="bHow">Hoe werkt het?</button><button type="button" id="bWipe">Wissen</button></div>
-      <p class="note safe" id="safe"></p>
-    </div>
-  </section>
-
-  <section class="screen" id="play" hidden>
-    <canvas id="map"></canvas>
-    <div id="hud">
-      <div><b id="hT">0:00</b><span>Tijd</span></div>
-      <div><b id="hS">1/14</b><span>Stop</span></div>
-      <div><b id="hF">0</b><span>Aanwijzingen</span></div>
-      <div><b id="hD">0</b><span>Afstand</span></div>
-    </div>
-    <div id="zoom">
-      <button type="button" id="zM" aria-label="Menu">☰</button>
-      <button type="button" id="zIn" aria-label="Inzoomen">+</button>
-      <button type="button" id="zOut" aria-label="Uitzoomen">−</button>
-      <button type="button" id="zMe" aria-label="Centreer op mij">◎</button>
-      <button type="button" id="zS" aria-label="Geluid aan of uit">♪</button>
-    </div>
-    <div id="low">
-      <div id="radar"></div>
-      <div id="chip" hidden>
-        <div class="row"><b id="cName"></b><span id="cDist"></span></div>
-        <span id="cHint" class="note"></span>
-        <button type="button" class="btn" id="cAct"></button>
-      </div>
-      <div id="bar">
-        <button type="button" id="bDos">Prikbord</button>
-        <button type="button" id="bSus">Mensen</button>
-        <button type="button" id="bLog">Tracker</button>
-      </div>
-    </div>
-  </section>
-
-  <div id="stage" hidden>
-    <div id="stTop"><button type="button" id="stX">◂ Kaart</button><b id="stT"></b><span id="stF"></span></div>
-    <div id="stBody"></div>
-    <div id="stBar"><button type="button" id="stSkip" hidden>Test ⏭</button></div>
-  </div>
-
-  <div class="sheet" id="sheet" hidden><div class="paper" id="sheetBody"></div></div>
-  <div id="load" hidden role="status"><div class="spin"></div><b id="loadT"></b></div>
-  <div id="toast" hidden></div>
-</div>
-<script src="../shared/platform.js?v=7"></script>
-<script src="../shared/catalog.js?v=21"></script>
-<script src="../shared/tiles.js?v=1"></script>
-<script src="../shared/plan.js?v=2"></script>
-<script src="../shared/move.js?v=1"></script>
-<script src="../shared/walk.js?v=6"></script>
-<script src="../shared/steps.js?v=1"></script>
-<script src="../games/hond/data-nl.js?v=2"></script>
-<script src="../games/hond/game.js?v=2"></script>
-</body>
+<body><p><a href="eenendertig-minuten.html">Eenendertig minuten</a></p></body>
 </html>

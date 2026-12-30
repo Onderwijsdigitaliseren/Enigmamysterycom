@@ -403,8 +403,8 @@ def spellenpagina(lang):
 WANDELZAKEN = [  # (cover, nl-pagina, en-pagina, nl-titel, en-titel, nl-haak, en-haak, label)
  ("cover-sm", "de-erfenis-van-de-spellenmaker.html", "the-gamemakers-legacy.html", "De Erfenis van de Spellenmaker", "The Gamemaker's Legacy",
   "Tien kisten, tien spellen, vijf erfgenamen. Een speurtocht van twee uur.", "Ten chests, ten games, five heirs. A two-hour trail.", "Nieuw|New"),
- ("cover-hw", "de-hond-kwam-alleen-thuis.html", "the-dog-came-home-alone.html", "De hond kwam alleen thuis", "The Dog Came Home Alone",
-  "Veertien stops, bijna geen puzzels. Zijn tracker weet waar hij was.", "Fourteen stops, hardly any puzzles. His tracker knows where he was.", "Nieuw · gratis t/m 5 jan|New · free until 5 Jan"),
+ ("cover-hw", "eenendertig-minuten.html", "thirty-one-minutes.html", "Eenendertig minuten", "Thirty-One Minutes",
+  "Alleen de hond kwam terug. Zijn tracker legde veertien stops vast.", "Only the dog came back. His tracker logged fourteen stops.", "Nieuw · gratis t/m 5 jan|New · free until 5 Jan"),
  ("cover-mw", "moordwandeling.html", "murder-walk.html", "Moordwandeling", "Murder Walk",
   "Acht sporen, vijf getuigen, één leugenaar.", "Eight leads, five witnesses, one liar.", None),
  ("cover-vz", "de-verdwijning.html", "the-vanishing.html", "De Verdwijning", "The Vanishing",

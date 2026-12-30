@@ -1,4 +1,4 @@
-/* De hond kwam alleen thuis – sfeer: avond in de buurt. Nachtblauw (geen zwart), lantaarnlicht en het groen van de tracker.
+/* Eenendertig minuten – sfeer: koude avond in de buurt. Diep petrolblauw (geen zwart), koud lantaarnlicht en het lichtblauw van de tracker.
    Basis (kaart, vellen, toneel) komt uit de stijl van De Erfenis van de Spellenmaker; onderaan staan de eigen kleuren en onderdelen. */
 :root{
   --felt:#12332b; --felt2:#0c241f; --felt3:#1b473c; --line:#2b5347; --mist:#a9c4b8;
@@ -193,36 +193,36 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;letter-spacing:.01em}
 
 /* ================= eigen sfeer ================= */
 :root{
-  --felt:#1b2a4a; --felt2:#141f3a; --felt3:#24365c; --line:#34497a; --mist:#a9b8d8;
-  --cream:#f4eee0; --cream2:#e8dfc9; --ink:#1b2440; --ink2:#5c6480; --rule:#cfc6ae;
-  --red:#d8503f; --gold:#f3b34c; --blue:#3f6fb0; --green:#58c9b4; --wood:#34497a; --trk:#58c9b4;
-  --night:#141f3a; --night2:#1b2a4a; --street:#34497a; --fog:#a9b8d8; --paper:#f4eee0; --paper2:#e8dfc9; --lamp:#f3b34c; --spook:#58c9b4; --blood:#d8503f;
+  --felt:#163441; --felt2:#0f2832; --felt3:#1f4453; --line:#2f5a6b; --mist:#9fb8c2;
+  --cream:#f4eee0; --cream2:#e8dfc9; --ink:#12262e; --ink2:#4f6670; --rule:#cfc6ae;
+  --red:#c8483c; --gold:#d9b45f; --blue:#3f6fb0; --green:#7fd4d9; --wood:#2f5a6b; --trk:#7fd4d9;
+  --night:#0f2832; --night2:#163441; --street:#2f5a6b; --fog:#9fb8c2; --paper:#f4eee0; --paper2:#e8dfc9; --lamp:#d9b45f; --spook:#7fd4d9; --blood:#c8483c;
   --f-disp:'DM Serif Display','Georgia',serif; --f-type:'DM Serif Display','Georgia',serif; --f-mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
 }
 body{background:var(--felt2)}
-.btn{box-shadow:0 4px 0 #a8752a}.btn:active{box-shadow:0 1px 0 #a8752a}
-#home{background:linear-gradient(180deg,rgba(20,31,58,.72) 0%,rgba(20,31,58,.45) 22%,rgba(20,31,58,.78) 46%,var(--felt2) 80%),url(img/hero.webp) 50% 30%/cover no-repeat,var(--felt2)}
-.pill{background:rgba(20,31,58,.7)}
-#ttl{font-size:clamp(34px,10.5vw,50px);color:var(--cream);text-shadow:0 6px 24px rgba(0,0,0,.4);line-height:1.02}
+.btn{box-shadow:0 4px 0 #8f7436}.btn:active{box-shadow:0 1px 0 #8f7436}
+#home{background:linear-gradient(180deg,rgba(15,40,50,.72) 0%,rgba(15,40,50,.45) 22%,rgba(15,40,50,.78) 46%,var(--felt2) 80%),url(img/hero.webp) 50% 30%/cover no-repeat,var(--felt2)}
+.pill{background:rgba(15,40,50,.7)}
+#ttl{font-size:clamp(38px,12vw,56px);color:var(--cream);text-shadow:0 6px 24px rgba(0,0,0,.4);line-height:1.02}
 #ttl em{font-style:normal;color:var(--gold)}
 .masthead .cat{background:var(--trk);color:var(--ink)}
 .intro{font-family:var(--f-body);font-size:17px;line-height:1.45;color:var(--cream)}
-.newBox{background:rgba(20,31,58,.6)}
-.seg button[aria-pressed="true"]{background:rgba(243,179,76,.1)}
-#hud{background:linear-gradient(180deg,rgba(20,31,58,.97),rgba(20,31,58,.9));border-bottom:2px solid var(--line)}
+.newBox{background:rgba(15,40,50,.6)}
+.seg button[aria-pressed="true"]{background:rgba(217,180,95,.1)}
+#hud{background:linear-gradient(180deg,rgba(15,40,50,.97),rgba(15,40,50,.9));border-bottom:2px solid var(--line)}
 #hud span{color:var(--mist)}#hud div:nth-child(3) b{color:var(--trk)}#hud div:nth-child(4) b{color:var(--cream)}
-#stage{background:radial-gradient(130% 80% at 50% 0%,#2b3f6e 0%,var(--felt) 50%,var(--felt2) 100%)}
-#stTop,#stBar{background:rgba(20,31,58,.94);border-color:var(--line)}
+#stage{background:radial-gradient(130% 80% at 50% 0%,#245061 0%,var(--felt) 50%,var(--felt2) 100%)}
+#stTop,#stBar{background:rgba(15,40,50,.94);border-color:var(--line)}
 #stF{color:var(--trk);font-family:var(--f-mono);font-size:13px}#stF::before{display:none}
 #stBar{justify-content:flex-end}#stBar:not(:has(button:not([hidden]))){display:none}
 .smCard h2{font-size:26px;text-shadow:none}
 .smCard>p{text-align:left;max-width:none;margin:0}
-.qBlock{background:rgba(20,31,58,.55)}
+.qBlock{background:rgba(15,40,50,.55)}
 .doc{border-top-color:var(--gold);font-family:var(--f-body)}
 .doc h3{font-family:var(--f-disp);font-size:20px}
 
 /* regel uit de tracker */
-.trk{font-family:var(--f-mono);background:#10192f;border:1px solid var(--line);border-left:4px solid var(--trk);border-radius:6px;padding:10px 12px;color:var(--trk);font-size:14px;line-height:1.5;display:flex;flex-direction:column;gap:2px}
+.trk{font-family:var(--f-mono);background:#0b1f27;border:1px solid var(--line);border-left:4px solid var(--trk);border-radius:6px;padding:10px 12px;color:var(--trk);font-size:14px;line-height:1.5;display:flex;flex-direction:column;gap:2px}
 .trk small{color:var(--mist);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .trk b{font-weight:600;color:#fff;font-size:17px}.trk i{font-style:normal;color:var(--gold)}
 .scene{display:flex;flex-direction:column;gap:10px;color:var(--cream);font-size:16.5px;line-height:1.5}
@@ -238,7 +238,7 @@ body{background:var(--felt2)}
 .say.me{align-self:flex-end;background:var(--trk);border-radius:14px 4px 14px 14px;font-weight:600;max-width:90%}
 .askB{display:flex;flex-direction:column;gap:8px}
 .askB .eyebrow{text-align:left}
-.askB button{text-align:left;padding:13px 14px;border:1.5px solid var(--trk);border-radius:10px;color:var(--cream);font-size:16px;background:rgba(88,201,180,.08)}
+.askB button{text-align:left;padding:13px 14px;border:1.5px solid var(--trk);border-radius:10px;color:var(--cream);font-size:16px;background:rgba(127,212,217,.08)}
 .askB .note{color:var(--mist);font-size:13px}
 /* denkvraag */
 .think{display:flex;flex-direction:column;gap:8px}
@@ -246,13 +246,11 @@ body{background:var(--felt2)}
 .think button{text-align:left;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;color:var(--cream);font-size:16px}
 .think button.no{border-color:var(--red);opacity:.55;text-decoration:line-through}
 .think button.ok{border-color:var(--trk);background:var(--trk);color:var(--ink);font-weight:600}
-.think .why{background:rgba(88,201,180,.12);border-left:3px solid var(--trk);padding:10px 12px;border-radius:0 6px 6px 0;color:var(--cream);font-size:15px;line-height:1.45}
+.think .why{background:rgba(127,212,217,.12);border-left:3px solid var(--trk);padding:10px 12px;border-radius:0 6px 6px 0;color:var(--cream);font-size:15px;line-height:1.45}
 .think .warn{color:#ffb4a8;font-size:14px;min-height:1.2em}
 /* prikbord */
-.pin{background:var(--cream);color:var(--ink);padding:12px 14px 12px 34px;border-radius:3px;position:relative;font-size:15.5px;line-height:1.4;box-shadow:0 6px 16px rgba(0,0,0,.3);transform:rotate(-.6deg)}
-.pin:nth-child(even){transform:rotate(.5deg)}
-.pin::before{content:"";position:absolute;left:11px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:1px 2px 0 rgba(0,0,0,.25)}
-.pin em{display:block;font-style:normal;font-family:var(--f-cond);text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--ink2)}
+.pin{background:var(--cream);color:var(--ink);padding:12px 14px;border-radius:2px;border-left:4px solid var(--trk);font-size:15.5px;line-height:1.4;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.pin em{display:block;font-style:normal;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;color:var(--ink2);margin-bottom:3px}
 .evi{border-left-color:var(--gold)}.evi.k-data{border-left-color:var(--trk)}.evi.k-getuige{border-left-color:#d77a8e}.evi.k-beeld{border-left-color:#7f8fe0}
 .evi details summary{font-size:13px;text-decoration:underline;text-underline-offset:3px;color:var(--blue);cursor:pointer;list-style:none}
 .evi details p{margin-top:6px}
@@ -260,21 +258,21 @@ body{background:var(--felt2)}
 .who li.lie{color:#b3261b;font-weight:600}
 /* trackerlog */
 .logT{display:flex;flex-direction:column;gap:3px;font-family:var(--f-mono);font-size:13px}
-.logT div{display:grid;grid-template-columns:22px 46px 1fr 62px;gap:8px;align-items:center;padding:6px 8px;border-radius:5px;background:#10192f;color:var(--mist)}
+.logT div{display:grid;grid-template-columns:22px 46px 1fr 62px;gap:8px;align-items:center;padding:6px 8px;border-radius:5px;background:#0b1f27;color:var(--mist)}
 .logT div.on{color:#fff}.logT div.now{outline:1.5px solid var(--gold)}
 .logT b{color:var(--trk);font-weight:600}.logT span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .logT i{font-style:normal;text-align:right;color:var(--gold)}
 .logT u{display:block;height:4px;border-radius:2px;background:var(--trk);text-decoration:none;margin-top:3px;min-width:2px}
-.paper .logT div{background:#1b2440}
+.paper .logT div{background:#12262e}
 /* tekeningen */
 .art{width:100%;height:auto;border-radius:4px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .lijst{background:#fffdf5;border:1px solid var(--rule);padding:10px 12px;font-size:14px;color:var(--ink)}
 .lijst h4{margin:0 0 6px;font-family:var(--f-disp);font-weight:400;font-size:17px;text-align:center}
 .lijst div{display:grid;grid-template-columns:24px 1fr 80px 1.1fr;gap:6px;align-items:end;border-bottom:1px solid #d9d2bd;padding:5px 0;position:relative}
-.lijst div span:last-child{font-family:var(--f-hand);font-size:21px;line-height:.9;color:#22306b}
+.lijst div span:last-child{font-family:var(--f-hand);font-size:21px;line-height:.9;color:#1d3a4a}
 .lijst .x::after{content:"×";position:absolute;right:-2px;top:0;color:#9a9a9a;font-size:15px;font-family:var(--f-hand)}
 .lijst .b17 span:last-child{font-size:18px;letter-spacing:2.5px;font-weight:700;line-height:1.1}
-.noteP{background:#fffdf5;color:#22306b;font-family:var(--f-hand);font-size:23px;line-height:1.3;padding:16px 16px 18px 22px;border-radius:2px;transform:rotate(-1.2deg);box-shadow:0 8px 22px rgba(0,0,0,.35);background-image:repeating-linear-gradient(transparent 0 29px,rgba(63,111,176,.18) 29px 30px);border-left:3px double #e3a9a0}
+.noteP{background:#fffdf5;color:#1d3a4a;font-family:var(--f-hand);font-size:23px;line-height:1.3;padding:16px 16px 18px 22px;border-radius:2px;transform:rotate(-1.2deg);box-shadow:0 8px 22px rgba(0,0,0,.35);background-image:repeating-linear-gradient(transparent 0 29px,rgba(63,111,176,.18) 29px 30px);border-left:3px double #e3a9a0}
 .noteP p{margin:0}.noteP p:first-child{font-weight:700;text-decoration:underline}.noteP p:nth-last-child(-n+2){margin-top:8px;font-weight:700}
 .msgs{display:flex;flex-direction:column;gap:8px}
 .msgs .say{animation:msgIn .4s both}
@@ -283,13 +281,16 @@ body{background:var(--felt2)}
 @media(prefers-reduced-motion:reduce){.msgs .say{animation:none}}
 
 /* beelden */
-.stPic{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block;box-shadow:0 10px 28px rgba(0,0,0,.4);background:#10192f}
+.stPic{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block;box-shadow:0 10px 28px rgba(0,0,0,.4);background:#0b1f27}
 .stPic.sq{aspect-ratio:16/10;object-position:50% 22%}
 img.av{object-fit:cover;padding:0;border:2px solid var(--gold)}
 .wit img.av{width:52px;height:52px;border-radius:50%;grid-row:span 2}
 .who img.av{width:44px;height:44px;border-radius:50%;grid-row:span 3}
-.picW{position:relative}.picW .art{aspect-ratio:3/2;object-fit:cover;background:#10192f}
+.picW{position:relative}.picW .art{aspect-ratio:3/2;object-fit:cover;background:#0b1f27}
 .picW .ts{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.5);color:#fff;font-family:var(--f-mono);font-size:11px;padding:3px 8px 3px 6px;border-radius:3px;display:flex;align-items:center;gap:6px}
 .picW .ts i{width:8px;height:8px;border-radius:50%;background:var(--red)}
 .picW .rh{position:absolute;left:54%;top:42.5%;transform:translate(-50%,-50%) rotate(11deg);font-family:var(--f-hand);font-weight:700;font-size:clamp(17px,5.4vw,24px);color:#2a2118;letter-spacing:1px;opacity:.85}
 .doc .picW+p,.doc p+.picW{margin-top:2px}
+/* knoppen op de kaart in petrol in plaats van donkerbruin */
+#bar button,#zoom button{background:rgba(15,40,50,.94);border-color:var(--line);color:var(--cream)}
+#radar{background:rgba(15,40,50,.9);border-color:var(--gold);color:var(--gold)}

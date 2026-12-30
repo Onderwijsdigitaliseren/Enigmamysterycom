@@ -1,4 +1,4 @@
-# Artwork De hond kwam alleen thuis
+# Artwork Eenendertig minuten
 
 Compleet aangeleverd door Kellie op 29 dec 2026 (28 beelden). Avondlicht, nachtblauw met lantaarnlicht. Geen tekst in de beelden: tijdstempels en "R.H." zet de pagina erop, zodat NL en EN dezelfde beelden gebruiken.
 
@@ -13,3 +13,6 @@ Compleet aangeleverd door Kellie op 29 dec 2026 (28 beelden). Avondlicht, nachtb
 | `img/ev-handschoen.webp` | de handschoen | aanwijzing stop 11, met "R.H." op het labeltje (`.picW .rh` in game.css) |
 
 Getekend door de pagina (geen beeld nodig): de handtekeningenlijst, de twee handtekeningen en Hannekes blaadje. Het kladje en het politierapport zijn alleen tekst.
+
+## Opnieuw te maken (gevraagd 30 dec 2026)
+Na de ombouw naar een volwassener toon: `hero.webp`, `cover-hw.webp` en `og-hw.jpg` opnieuw, zonder de hond groot in beeld (riem op de stoep, verlicht raam van nr. 17; cover: hek met nr. 17 en de riem om de paal). Optioneel `por-mos.webp` in plaats van `por-woef.webp`. Tot die er zijn staan de eerste versies er nog.

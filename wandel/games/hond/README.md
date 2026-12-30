@@ -1,9 +1,11 @@
-# De hond kwam alleen thuis (`hw`)
+# Eenendertig minuten (`hw`)
 
-Mysteriewandeling met veel punten en weinig puzzels (29 dec 2026). NL en EN (The Dog Came Home Alone). Live op enigmamystery.com sinds 29 dec 2026, bij de klassieke wandelingen.
+Heette tot 30 dec 2026 "De hond kwam alleen thuis" (hond: Woef). Kellie vond het te kinderachtig: nieuwe titel, de hond heet Mos (ook in het Engels), soberder tekst, petrolkleuren, geen pootjes, dossier in plaats van prikbord. De map heet nog `hond`, het id blijft `hw`.
 
-- Shells: `nl/de-hond-kwam-alleen-thuis.html` en `the-dog-came-home-alone.html` . De taalknop wisselt via `D.ALT`. Niet in `shared/catalog.js` en niet op de wandelingenpagina.
-- `data-nl.js` / `data-en.js`: alle tekst, zelfde sleutels. In het Engels blijft de setting Nederlands (namen, nr. 17); alleen de hond heet daar Woof. `ART` = tekst die op een beeld staat. `ST` = de veertien stops in vaste volgorde (log, scène, aanwijzing, getuige met twee vragen, denkvraag, prikbordregel, notities per persoon).
+Mysteriewandeling met veel punten en weinig puzzels (29 dec 2026). NL en EN (Thirty-One Minutes). Live op enigmamystery.com sinds 29 dec 2026, bij de klassieke wandelingen.
+
+- Shells: `nl/eenendertig-minuten.html` en `thirty-one-minutes.html` (de oude adressen `nl/de-hond-kwam-alleen-thuis.html` en `the-dog-came-home-alone.html` sturen door) . De taalknop wisselt via `D.ALT`. Niet in `shared/catalog.js` en niet op de wandelingenpagina.
+- `data-nl.js` / `data-en.js`: alle tekst, zelfde sleutels. In het Engels blijft de setting Nederlands (namen, nr. 17). `ART` = tekst die op een beeld staat. `ST` = de veertien stops in vaste volgorde (log, scène, aanwijzing, getuige met twee vragen, denkvraag, prikbordregel, notities per persoon).
 - `game.js`: verloop op de wandelmotor (`shared/walk.js`, `move.js`, `steps.js`). Per stop bladzijden: stop → aanwijzing → getuige → denkvraag → prikbord.
 - `game.css`: basis uit `games/spellenmaker/game.css`, eigen kleuren en onderdelen onderaan.
 - Standen: Buiten (gps), Binnen (stappen: sensor of vast tempo, de workout), Op de bank (tikken), proefronde (eerste drie stops).
