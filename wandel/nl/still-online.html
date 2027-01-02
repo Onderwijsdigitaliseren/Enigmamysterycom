@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Still Online – mysteriewandeling voor gamers, in tien momenten</title>
+<meta name="description" content="Drie jaar geleden ging het spel Lanternfall voorgoed uit. Die nacht verdween er iets uit de kluis van een gilde van zes. Loop de tien momenten uit het logbestand na in je eigen buurt: een strip, de gildechat en wat het spel zelf opschreef. Alleen of samen op één telefoon, buiten, binnen of op de bank.">
+<link rel="canonical" href="https://www.enigmamystery.com/wandel/nl/still-online.html">
+<link rel="alternate" hreflang="nl" href="https://www.enigmamystery.com/wandel/nl/still-online.html">
+<link rel="alternate" hreflang="en" href="https://www.enigmamystery.com/wandel/still-online.html">
+<link rel="alternate" hreflang="x-default" href="https://www.enigmamystery.com/wandel/still-online.html">
+<meta property="og:site_name" content="Enigma Mystery">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.enigmamystery.com/wandel/nl/still-online.html">
+<meta property="og:title" content="Still Online">
+<meta property="og:description" content="Zes speelden elke avond samen. Twee van hen waren dezelfde.">
+<meta property="og:image" content="https://www.enigmamystery.com/wandel/assets/og-so.jpg">
+<meta name="theme-color" content="#231d5c">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../games/online/fonts/fonts.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../shared/platform.css?v=1">
+<link rel="stylesheet" href="../games/online/game.css?v=4">
+</head>
+<body>
+<div id="app">
+  <section class="screen" id="home">
+    <canvas id="hero" aria-hidden="true"></canvas>
+    <div class="tate" lang="ja" aria-hidden="true">六つの灯り</div>
+    <div class="wrap">
+      <div class="row0"><div class="pills"><a class="pill" id="hub" href="./">◂ Alle wandelingen</a><button type="button" class="pill" id="lang">English</button></div></div>
+      <div class="masthead"><div class="brand">Enigma Mystery</div><h1 id="ttl">Still <em>Online</em></h1><span class="jp" lang="ja" aria-hidden="true">スティル・オンライン</span><span class="cat">10 momenten · ± 60 min</span></div>
+      <div class="tick" aria-hidden="true"><span>MIRAE IS ONLINE<b lang="ja">ミラエ オンライン</b>MIRAE IS ONLINE<b lang="ja">最後の夜</b>MIRAE IS ONLINE<b lang="ja">ミラエ オンライン</b>MIRAE IS ONLINE<b lang="ja">最後の夜</b></span></div>
+      <p class="intro">Drie jaar geleden ging het spel Lanternfall voorgoed uit. Die nacht verdween er iets uit de kluis van een gilde van zes. Vanavond krijg je een melding: Mirae is online.</p>
+      <div class="newBox" id="newBox"><h3>Nieuw hier?</h3><p>Loop eerst de proefronde: de eerste twee momenten, op een getekende kaart en zonder lopen.</p><button type="button" class="btn" id="bTrial">▶ Proefronde</button></div>
+      <button type="button" class="btn" id="bResume" hidden>Ga verder waar je was</button>
+      <div class="sum"><span id="sumT"></span><button type="button" id="sumB" aria-expanded="false">Aanpassen ▾</button></div>
+      <div class="set" id="set" hidden>
+        <div class="lbl">Waar loop je?</div>
+        <div class="seg seg3" id="where"><button type="button" data-w="out" aria-pressed="true">Buiten</button><button type="button" data-w="in" aria-pressed="false">Binnen</button><button type="button" data-w="sofa" aria-pressed="false">Op de bank</button></div>
+        <p class="note" id="whereNote"></p>
+        <div class="lbl" id="lenL">Afstand</div>
+        <div class="seg" id="len"><button type="button" data-r="300" aria-pressed="true">Compact · ± 1,5 km</button><button type="button" data-r="450" aria-pressed="false">Ruim · ± 2,5 km</button></div>
+      </div>
+      <button type="button" class="btn go" id="bStart">Start de wandeling</button>
+      <p class="note" id="status"></p>
+      <button type="button" class="btn ghost" id="bPro" hidden></button>
+      <div class="links"><button type="button" id="bHow">Hoe werkt het?</button><button type="button" id="bSigns">Lantaarns</button><button type="button" id="bWipe">Wissen</button></div>
+      <p class="note safe" id="safe"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="play" hidden>
+    <canvas id="map"></canvas>
+    <div id="hud">
+      <div><b id="hT">0:00</b><span>Tijd</span></div>
+      <div><b id="hS">1/10</b><span>Moment</span></div>
+      <div><b id="hF">0</b><span>Level</span></div>
+      <div><b id="hD">0</b><span>Afstand</span></div>
+    </div>
+    <div id="zoom">
+      <button type="button" id="zM" aria-label="Menu">☰</button>
+      <button type="button" id="zIn" aria-label="Inzoomen">+</button>
+      <button type="button" id="zOut" aria-label="Uitzoomen">−</button>
+      <button type="button" id="zMe" aria-label="Centreer op mij">◎</button>
+      <button type="button" id="zS" aria-label="Geluid aan of uit">♪</button>
+    </div>
+    <div id="low">
+      <div id="radar"></div>
+      <div id="chip" hidden>
+        <div class="row"><b id="cName"></b><span id="cDist"></span></div>
+        <span id="cHint" class="note"></span>
+        <button type="button" class="btn" id="cAct"></button>
+      </div>
+      <div id="bar">
+        <button type="button" id="bDos">Logboek</button>
+        <button type="button" id="bSus">Het gilde</button>
+        <button type="button" id="bLog">Tijdlijn</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="stage" hidden>
+    <div id="stTop"><button type="button" id="stX">◂ Kaart</button><b id="stT"></b><span id="stF"></span></div>
+    <div id="stBody"></div>
+    <div id="stBar"><button type="button" id="stSkip" hidden>Test ⏭</button></div>
+  </div>
+
+  <div class="sheet" id="sheet" hidden><div class="paper" id="sheetBody"></div></div>
+  <div id="load" hidden role="status"><div class="spin"></div><b id="loadT"></b></div>
+  <div id="toast" hidden></div>
+</div>
+<script src="../shared/platform.js?v=9"></script>
+<script src="../shared/catalog.js?v=26"></script>
+<script src="../shared/tiles.js?v=1"></script>
+<script src="../shared/plan.js?v=2"></script>
+<script src="../shared/move.js?v=1"></script>
+<script src="../shared/walk.js?v=6"></script>
+<script src="../shared/steps.js?v=1"></script>
+<script src="../games/online/data-nl.js?v=4"></script>
+<script src="../games/online/game.js?v=5"></script>
+</body>
+</html>

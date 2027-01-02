@@ -1,0 +1,7 @@
+/* Lettertypen voor Still Online, meegeleverd (SIL Open Font License 1.1): Anton, M PLUS Rounded 1c en van Dela Gothic One alleen de Japanse tekens die de pagina gebruikt (nieuw teken in de tekst? Dan het deelbestand opnieuw maken, zie README). */
+@font-face{font-family:'Dela Gothic One';font-style:normal;font-weight:400;font-display:swap;src:url(dela-gothic-one-jp-subset.woff2) format('woff2')}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(anton-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:400;font-display:swap;src:url(m-plus-rounded-1c-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:700;font-display:swap;src:url(m-plus-rounded-1c-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:800;font-display:swap;src:url(m-plus-rounded-1c-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Reggae One';font-style:normal;font-weight:400;font-display:swap;src:url(reggae-one-jp-subset.woff2) format('woff2')}
